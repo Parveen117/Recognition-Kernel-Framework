@@ -9,6 +9,38 @@ composition, observer completion, retained memory and recognition.
 > **Patent pending — rights reserved.** The repository owner confirms filed PCT and/or provisional patent applications in the related invention portfolio. This notice applies to subject matter supported by the applicable pending filings. Public disclosure is not intended to waive patent rights. Existing licences and permissions remain effective. See [PATENT_NOTICE.md](PATENT_NOTICE.md).
 <!-- patent-status-notice:end -->
 
+## One framework, many research directions
+
+**Zero as a cut operator** is the starting operation: it creates a distinction that a selected observer may or may not be able to read. [The zero-as-cut source](mp_gold/07_zero_as_cut_topology.md) develops a concrete cut/join and retained-memory model. **EMK algebra and geometry** then provide order-sensitive transformations, comparison frames and geometric representations. [EMK algebra](https://github.com/Parveen117/Publications/tree/main/papers/emk-ugd-algebra) · [EMK recognition geometry](https://github.com/Parveen117/Publications/tree/main/papers/emk-recognition-geometry)
+
+The research repositories develop this common framework along different routes. The connection to a particular domain is made by an explicit model, operator, readout and evidence contract. Its repository controls the strength of the resulting claim.
+
+| Research route | Where to follow it |
+| --- | --- |
+| Mathematical core, Morphic Algebra and Calculus, recognition and Pāṇini grammar | [This repository](.) · [Morphic Algebra](theorum/morphic_algebra/) · [Morphic Calculus](theorum/morphic_calculus/) · [Pāṇini development](research/panini_grammar/) |
+| Geometry, calculus and cross-domain derivations | [Publications](https://github.com/Parveen117/Publications) · [Recognition-Seam Calculus](https://github.com/Parveen117/recognition-seam-calculus) · [Information–Curvature Duality](https://github.com/Parveen117/Publications/tree/main/papers/curvature-information-duality-corrected) |
+| Quantum computation, photonics and device experiments | [Native Relational Quantum Calculator](https://github.com/Parveen117/quantum-classical-provisional) · [Quantum–Classical Public](https://github.com/Parveen117/Quantum-Classical-public) · [Photonic experiments](https://github.com/Parveen117/quantum-classical-provisional/tree/master/experiments) |
+| RH, Yang–Mills and quantum-gravity research | [RH-Framework](https://github.com/Parveen117/RH-Framework) · [MP](https://github.com/Parveen117/MP) · [Yang–Mills research](https://github.com/Parveen117/Publications/tree/main/papers/yang-mills-certified-benchmark) · [Quantum-gravity programme](https://github.com/Parveen117/Publications/blob/main/QUANTUM_GRAVITY_RESEARCH.md) |
+| Information, cryptography and AI verification | [Information–Entropy Ledger](https://github.com/Parveen117/IEL-Information-Entropy-Ledger) · [Cryptography and ledgers](https://github.com/Parveen117/Cryptography-Recognition-Ledger-Systems) · [AI verification](https://github.com/Parveen117/Artificial-intelligence) · [RNKE-GATE](https://github.com/Parveen117/RNKE-GATE) |
+| Materials and device architecture | [Public materials response](https://github.com/Parveen117/EMK-material-response-public) · [All accessible repositories](https://github.com/Parveen117?tab=repositories). Related device-architecture repositories may require private access. |
+
+### Ask questions across the repositories
+
+An AI assistant connected to GitHub can index the accessible repositories, follow a concept across them and find the source file behind a question. Begin with this repository and [Publications](https://github.com/Parveen117/Publications); add the appropriate domain repositories. A local code assistant can instead clone those repositories. For private work, access must be granted by the owner.
+
+```text
+Read Parveen117/Recognition-Kernel-Framework and Parveen117/Publications.
+Search the relevant accessible Parveen117 repositories for my question.
+Trace how zero-as-cut, recognition and EMK geometry connect to the domain.
+For each conclusion, cite an exact repository path and commit ID.
+Separate mathematical proofs, finite certificates, software demonstrations,
+measured hardware evidence, proposed experiments and open obligations.
+If a source does not establish an answer, identify what remains to be tested.
+Question: [write your question here]
+```
+
+Start with the [Mathematics Index](MATHEMATICS_INDEX.md), the [Operator Workbench](operator_foundation/README.md) and the [profile's repository guide](https://github.com/Parveen117/Parveen117). Each paper and certificate states the assumptions that make its result applicable.
+
 ## Start here
 
 | Goal | Entry point |
