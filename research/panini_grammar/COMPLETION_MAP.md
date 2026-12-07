@@ -12,7 +12,7 @@ stage number measures written packets, not a percentage of Sanskrit grammar.
 | Written stages | PG1–PG1001 in [CURRENT_WORK](CURRENT_WORK.md), with per-stage source and state packets from PG53 | A long auditable construction record; each closure has its own declared domain. |
 | Word-level census | [56,425 finite positions; 27,540 nominal positions and 31,311 nominal readings](trivedis_witnesses_for_the_short_question_and_active_request/STATE.json) | Selected requests and readings, not a denominator for the whole language. |
 | Existing engine | [Operator compiler](../../operator_foundation/PANINIAN_EXTENSION.md), finite earlier theorems and proof-lab controls | Bounded implementations, not an unrestricted Aṣṭādhyāyī parser or generator. |
-| Publication | `codex/panini-grammar-verification` at `7f185fadde6901097883baab507f7cbb273774ce` | The detailed PG1001 corpus is on this review branch. At this snapshot `main` still has the PG1 foundation. Integration is a separate gate. |
+| Publication | `codex/panini-grammar-verification`, PG1001 base `7f185fadde6901097883baab507f7cbb273774ce` | The detailed PG1001 corpus is on this review branch. It reconciled the newer `main` AI/philosophy links at `7f668beb`; `main` still has the PG1 foundation. Integration is a separate gate. |
 
 The [written-stage check](check_written.py) checks contiguous PG labels,
 state baselines, recorded count deltas and navigation links. It does not decide
@@ -28,12 +28,15 @@ whether a Sanskrit derivation or an historical source attribution is correct.
 | Native operator bridge | Local constructions, global bridge Open | For each reused grammar operation, type the full carrier and zero reading, show the specialization equation on its admitted domain and retain source, complementary channel and history. See [native lift](grammar_construction/NATIVE_OPERATOR_LIFT.md) and root [AGENTS.md](../../AGENTS.md). |
 | Execution | Deferred to Claude in the existing [owner workflow](../../AGENTS.md) | Implement a declared relation with explicit unsupported/ambiguous outcomes; preserve affix provenance and visibility. No written census is executable coverage. |
 | Independent validation | Open outside the finite existing tests | Compare forms **and derivation paths** against independent witnesses, including optional and rejected cases. A passing register check alone does not close this gate. |
-| Integration | Open | Bring the PG1001 review branch up to date with `main`, keep the mathematics, AI and philosophy links, run the required Python 3.12 document check, then review and integrate the branch without losing either history. |
+| Integration | Open | The review branch is now reconciled with `main` and the Python 3.12 written/navigation checks passed at that checkpoint. Review the very large branch diff, run the applicable integration checks and integrate without losing either history. GitHub currently reports that the repository owner has disabled opening pull requests, so a draft PR cannot be opened in the current setting. |
 
 ## How to finish without another endless stage counter
 
-1. **Fix the unit of closure.** Choose a stated Classical or Vedic input domain
-   and a rule family, with a literal list of admitted roots/stems, meanings,
+1. **Fix the unit of closure.** Start with the exact [rāmo gacchati cross-family
+   profile](FIRST_VERTICAL_SLICE.md), whose nominal, verbal, semantic and
+   junction paths need to meet at a declared boundary; then choose a stated
+   Classical or Vedic input domain and a rule family, with a literal list of
+   admitted roots/stems, meanings,
    affixes, persons, cases, source policies and exclusions. The broad ambition
    remains open wherever these lists do not reach.
 2. **Complete the written relation.** Resolve its inherited scopes and
