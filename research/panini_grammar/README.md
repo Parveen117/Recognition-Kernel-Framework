@@ -2,9 +2,10 @@
 
 The [completion map](COMPLETION_MAP.md) gives the PG1001 snapshot, branch
 publication status and the exact gates still needed for a finished domain.
-The [first cross-family profile](FIRST_VERTICAL_SLICE.md) specifies a single
-Classical sentence through nominal, verbal, semantic and junction layers,
-with explicit pause and joined readouts. It adds no PG count or word credit.
+The [first cross-family profile](FIRST_VERTICAL_SLICE.md) composes existing
+nominal, verbal, semantic and junction engines for a Classical `rāma + gam`
+agreement frame across singular, dual and plural, with explicit pause and
+joined readouts. It adds no PG count or word credit.
 
 PG1001 · [Trivedī identifies four apparatus witnesses](trivedis_witnesses_for_the_short_question_and_active_request/README.md). The first-volume Critical Notice identifies D, E₃, T₃ and T₄. Vol. II p. 86 gives the complete short conditional and distinguishes editorial preference from the main reading. Zero new word positions/readings. Census 56,425 finite positions, 27,540 nominal positions and 31,311 nominal readings.
 

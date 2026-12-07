@@ -1,10 +1,12 @@
-# First cross-family profile · rāmo gacchati
+# First cross-family profile · rāma + gam across three numbers
 
-7 December 2026 · Written implementation handoff after PG1001. This is **not**
-PG1002, a new word-position credit, an executable generator, or a claim that
-the full grammar is complete. It names one already sourced input on which four
-previously separate layers must agree, and records the acceptance boundary for
-the existing Claude implementation assignment.
+7 December 2026 · First bounded runtime profile after PG1001. This is **not**
+PG1002, a new word-position credit, an unrestricted generator, or a claim that
+the full grammar is complete. It names one sourced input on which four
+previously separate layers must agree. The [runtime](vertical_slice.py) now
+composes their existing engines for singular, dual and plural agent frames;
+the wider implementation work
+and source backlog retain their separate owners and gates.
 
 ## Admitted input and readouts
 
@@ -12,9 +14,15 @@ the existing Claude implementation assignment.
 | --- | --- |
 | Language and task | Classical Sanskrit, **generation** from a supplied semantic frame; unaccented prose, not unrestricted sentence analysis |
 | Lexical inputs | The masculine a-stem `rāma`; the motion root `gam` in the selected bhvādi, parasmaipada policy of [T64](../../theorum/64_ting_lat_parasmaipada_theorem.md) |
-| Event | One explicit singular agent Rāma; ordinary kartari present `laṭ`, third person (`prathama`), singular; no object, destination, preverb or derived stem |
+| Event | An explicit agent `rāma` in singular, dual or plural; matching ordinary kartari present `laṭ` and third person (`prathama`); no object, destination, preverb or derived stem |
 | Boundaries | Nominal `rāma + su`, verbal `gam + śap + tip`, then a **pada** boundary; the joined readout declares saṃhitā before initial `g`; a separate readout declares avasāna after the nominal |
-| Expected outputs | With avasāna, the nominal `rāmaḥ`; the isolated finite form `gacchati`; in the stated joined frame **`rāmo gacchati`**. These are different boundary policies, not three competing readings of the same fully specified input. |
+| Expected outputs | See the exact six readouts below. Avasāna and saṃhitā are different boundary policies, not competing readings of one fully specified input. |
+
+| Agent number | Nominal at avasāna | Finite form | Joined saṃhitā sentence |
+| --- | --- | --- | --- |
+| Singular | `rāmaḥ` | `gacchati` | **`rāmo gacchati`** |
+| Dual | `rāmau` | `gacchataḥ` | **`rāmau gacchataḥ`** |
+| Plural | `rāmāḥ` | `gacchanti` | **`rāmā gacchanti`** |
 
 The output is **not** a lookup from `rāmaḥ + gacchati` to another string.
 Preserve the `su` identity, its markers and underlying pada-final s/ru history
@@ -36,7 +44,7 @@ boundary and rule-relative visibility.
    its avasāna output `rāmaḥ`. [T64](../../theorum/64_ting_lat_parasmaipada_theorem.md)
    supplies `gacchati` under the selected `gam`, śap, `tip` construction.
    Reuse those exact constructions; do not count either form again.
-3. In saṃhitā, preserve the nominal's source-final `s` rather than freezing
+3. In singular saṃhitā, preserve the nominal's source-final `s` rather than freezing
    its pause visarga. The rule-specific dependency is `s` → `ru` under
    **8.2.66**, `ru` → `u` before the voiced `g` under **6.1.114**, and `a+u`
    → `o` under **6.1.87**. This gives `rāmo gacchati`. [T67](../../theorum/67_pada_to_line_external_sandhi_theorem.md)
@@ -47,6 +55,16 @@ boundary and rule-relative visibility.
    displays the exact `rāma + su + gacchati` path. Kielhorn's [printed
    grammar, §35(a)](https://upload.wikimedia.org/wikipedia/commons/e/e0/A_grammar_of_the_Sanskrit_language_%28IA_grammarofsanskri00kiel%29.pdf#page=31)
    independently prints the joined result.
+4. The dual nominative `rāmau` and finite `gacchataḥ` require no external
+   change before the following `g`. For plural, T63's nominative gives
+   pre-pause `rāmās`; 8.2.66 produces `rāmāru`, **8.3.17** changes `ru` to
+   `y` before the admitted voiced `g`, and **8.3.22** deletes that `y` after
+   `ā` before a consonant. This yields `rāmā gacchanti`. The
+   [8.3.17 commentary](https://ashtadhyayi.com/sutraani/8/3/17) and
+   [8.3.22 commentary](https://ashtadhyayi.com/sutraani/8/3/22) print the
+   corresponding `deva` a-stem path. A [Sanskrit Bhāratī teaching table](https://saakalyam.org/media/downloads/sbpr/class1.pdf#page=77)
+   separately records the three Rāma nominatives and agreeing gam forms;
+   the joined plural is also [printed explicitly](https://oursanskrit.com/2017/02/05/lesson-6/).
 
 The `8.2.66` prerequisite comes from the Tripādī while `6.1.114` is in the
 earlier section. The source explicitly treats the dependent `ru` as available
@@ -60,28 +78,42 @@ general priority algorithm for the 3,983 sūtras.
 
 | Request | Required result | Why this matters |
 | --- | --- | --- |
-| The declared agent, `gam` and **saṃhitā** frame | `rāmo gacchati`, with separate nominal, verbal, kāraka and three junction events | Accepted joined path and source ownership |
-| The same nominal with **avasāna** after it | `rāmaḥ` at the pause, with the finite word kept as a different requested segment | Boundary input is load-bearing; it is not a rival joined form |
+| The declared agent, `gam` and **saṃhitā** frame in each number | The three joined outputs above, with separately owned nominal, verbal, kāraka and junction events | Accepted paths, including zero junction events in the dual and three different events in the singular/plural |
+| The same nominal with **avasāna** after it | The matching isolated nominative above, with the finite word kept as a different requested segment | Boundary input is load-bearing; it is not a rival joined form |
 | The joined input after substituting a raw literal `rāmaḥ` with no `su` or derivation history | **Unsupported input**, unless an explicit, separately sourced analysis restores its lexical and boundary history | No reverse inference from a bare surface string |
 | An unlisted stem, root, preverb, lakāra, register or accent | **Unsupported domain**; state the missing feature | This profile says nothing about its forms |
 | One supplied agent marked singular with a requested dual `tiṅ` under this strict frame | **Rejected frame** with the contradictory agreement features | A genuinely inconsistent input differs from missing lexical evidence |
 | A source-qualified input with two admitted histories but one visible spelling | Keep **both licensed analyses** and their provenance, do not collapse them by output string | Branch identity is not surface equality; the present one-path profile does not supply a second history |
 
-The implementation should return structured status (`licensed`, `rejected`,
-`unsupported`, or `ambiguous`), output and source-annotated event path. In a
-larger parser, ambiguity can arise from another admitted lexical analysis;
-this generation profile supplies only the declared input. The path should
-retain the exact source-final `s`, ru substitution, boundary and selected
-readout even when the output surface is `rāmo`.
+The runtime returns a structured status (`licensed`, `rejected` or
+`unsupported`), output and source-annotated event path. `ambiguous` is reserved
+for a later multi-analysis domain; this generation profile supplies one
+lexical input. The path retains the exact source-final `s`, ru substitution,
+boundary and selected readout even when the output surface is `rāmo`.
+
+Run `python3.12 -m research.panini_grammar.vertical_slice` for the admitted
+joined frame. A complete JSON request can be supplied with `--request FILE`;
+the module exposes `DEFAULT_REQUEST` as the exact schema. Changing
+`boundary` to `avasana` produces the separate pause readout. Set both
+`agent_number` and `verb_number` to `dual` or `plural` for the other two
+admitted frames. The code calls
+T63's resolver before pause rules, T64's verbal derivation, T68's role/case
+assignment and T67's junction rules, with two locally scoped additions for
+8.3.17 and 8.3.22. It computes forms through those paths and checks them
+against the six cited source readouts. The source oracle is an acceptance
+check, not the generator. [Focused controls](test_vertical_slice.py) cover the
+pause distinction, incompatible agreement, outside-domain inputs and
+deliberate removal of 6.1.114 or 8.3.22.
 
 ## Closure ledger
 
 | Gate | State for this profile |
 | --- | --- |
 | Four source components | Inherited from T63, T64, T68 and T67 with their original claim boundaries; the joined output has a direct rule explanation and a separate printed grammar example. |
-| Written cross-family interface | **Specified** for this one frame and two boundary policies. Rule-wide scope, independent full path comparison and other sentence frames stay Open. |
+| Written cross-family interface | **Specified** for three agreement frames and two boundary policies. Rule-wide scope, independent full path comparison and other sentence frames stay Open. |
 | Native full-family lift | **Open** for the newly composed sentence path. The inherited native constructions do not automatically prove one global specialization equation for the combined carrier. Preserve source, complementary channels and history when constructing it. |
-| Runtime and independent validation | **Open.** Claude's assigned implementation must realize the relation and statuses; compare both output and event path with independent source evidence. Existing finite certificates did not run this composed profile. |
+| Runtime | **Implemented for the three declared numbers only** by composing T63/T64/T68/T67 and two guarded plural junction events. Its history trace includes raw `ru` and tests refuse a missing junction rule. Broader grammar implementation remains Open. |
+| Independent validation | The six readouts agree with the cited independent teaching/printed examples and the singular/plural junction paths with the named commentarial explanations. A wider independent review of all four source paths, other sentence frames and implementation soundness remains Open. |
 
 This is the first vertical integration target, not a declaration that the
 eight [remaining grammar packages](COVERAGE_AND_GATES.md#remaining-grammar-work-in-dependency-order)

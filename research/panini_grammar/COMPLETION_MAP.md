@@ -26,13 +26,13 @@ whether a Sanskrit derivation or an historical source attribution is correct.
 | Source and transmission S1–S7 | Partly resolved, still Open | S1: a manuscript bearing the separate Bhaṭṭi VII.103 command and its mood. S2: the pre-2018 assignment of two commentary fields. S3: the direct 2023 transfer intermediary and corrected live reader delivery, with upstream aggregate/commit-pinned correction already located. S4: Pāṇinian entitlement for 45 middle-san perfect requests. S5: four remaining Uṇādi 4.105 lexical assignments after the 99/103 register. S6: an independent 5.56 k-it effect. S7: attributed reading, manuscript and policy reconciliation. See [live backlog](WRITTEN_BACKLOG.md) and the [upstream source-editor response](https://github.com/ashtadhyayi-com/data/issues/338). |
 | Domain breadth | Open | Work through the [eight dependency packages](COVERAGE_AND_GATES.md#remaining-grammar-work-in-dependency-order): lexica, scope/priority, nominal classes, verbal classes, kṛt/taddhita, compounds/syntax, sandhi and accent/Vedic extension. State the input domain and negative controls before crediting another grid. |
 | Native operator bridge | Local constructions, global bridge Open | For each reused grammar operation, type the full carrier and zero reading, show the specialization equation on its admitted domain and retain source, complementary channel and history. See [native lift](grammar_construction/NATIVE_OPERATOR_LIFT.md) and root [AGENTS.md](../../AGENTS.md). |
-| Execution | Deferred to Claude in the existing [owner workflow](../../AGENTS.md) | Implement a declared relation with explicit unsupported/ambiguous outcomes; preserve affix provenance and visibility. No written census is executable coverage. |
+| Execution | One bounded [cross-family runtime](FIRST_VERTICAL_SLICE.md) now implemented; broader work Open | The `rāma + gam` profile composes T63/T64/T68/T67 for three agreement numbers and two boundary policies, with explicit unsupported and rejected results. The earlier Claude assignment still covers broader generator/test/replay work. No written census is executable coverage. |
 | Independent validation | Open outside the finite existing tests | Compare forms **and derivation paths** against independent witnesses, including optional and rejected cases. A passing register check alone does not close this gate. |
 | Integration | Open | The review branch is now reconciled with `main` and the Python 3.12 written/navigation checks passed at that checkpoint. Review the very large branch diff, run the applicable integration checks and integrate without losing either history. GitHub currently reports that the repository owner has disabled opening pull requests, so a draft PR cannot be opened in the current setting. |
 
 ## How to finish without another endless stage counter
 
-1. **Fix the unit of closure.** Start with the exact [rāmo gacchati cross-family
+1. **Fix the unit of closure.** Start with the exact [rāma + gam cross-family
    profile](FIRST_VERTICAL_SLICE.md), whose nominal, verbal, semantic and
    junction paths need to meet at a declared boundary; then choose a stated
    Classical or Vedic input domain and a rule family, with a literal list of
@@ -46,10 +46,10 @@ whether a Sanskrit derivation or an historical source attribution is correct.
 3. **Close the cross-family seams.** Exercise the same input through competing
    morphology, nominal agreement, syntax, sandhi and accent where admitted.
    Record each unresolved source reading instead of silently choosing one.
-4. **Deliver an executable profile.** Once its written domain closes, implement
-   the declared relation, verify positive and negative paths and publish its
-   unsupported boundary. The existing Claude assignment stays explicit until
-   an owner changes it.
+4. **Extend the executable profile.** The first declared frame now has a
+   runnable path, positive and negative controls and an unsupported boundary.
+   Review its remaining source-path and native-lift gaps, then repeat for the
+   next admitted relation. The wider Claude assignment stays explicit.
 5. **Integrate and validate.** Review the 1,001 stages as a branch, reconcile
    with current `main`, run the applicable checks once and publish the exact
    supported domain. Extend to the next domain with the same gates. “Full
