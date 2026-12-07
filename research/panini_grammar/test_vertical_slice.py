@@ -60,6 +60,31 @@ class VerticalSliceTests(unittest.TestCase):
             generate({**bhU, "agent_number": "plural", "verb_number": "plural"},
                      sandhi_rules=without_lopa)
 
+    def test_labh_atmanepada_is_not_a_parasmaipada_relabel(self) -> None:
+        labh = {**DEFAULT_REQUEST, "root_lexeme": "labh", "root_sense": "obtain"}
+        for number, joined, verb, junction_rules in [
+            ("singular", "rāmo labhate", "labhate", ["8.2.66", "6.1.114", "6.1.87"]),
+            ("dual", "rāmau labhete", "labhete", []),
+            ("plural", "rāmā labhante", "labhante", ["8.2.66", "8.3.17", "8.3.22"]),
+        ]:
+            frame = {**labh, "agent_number": number, "verb_number": number}
+            result = generate(frame)
+            self.assertEqual(result["status"], "licensed")
+            self.assertEqual((result["readout"]["joined"], result["readout"]["verb"]),
+                             (joined, verb))
+            self.assertEqual([e["rule"] for e in result["events"]["junction"]], junction_rules)
+            self.assertTrue(all(e["source"] == "T66/PG1" for e in result["events"]["verbal"]))
+            self.assertIn("3.4.79", [e["rule"] for e in result["events"]["verbal"]])
+            if number == "dual":
+                self.assertEqual([e["rule"] for e in result["events"]["verbal"]][-3:],
+                                 ["7.2.81", "6.1.66", "6.1.87"])
+            paused = generate({**frame, "boundary": "avasana"})
+            self.assertEqual(paused["readout"]["joined"], None)
+            self.assertEqual(paused["readout"]["nominal"],
+                             {"singular": "rāmaḥ", "dual": "rāmau", "plural": "rāmāḥ"}[number])
+        self.assertEqual(generate({**labh, "root_sense": "motion"})["status"], "unsupported")
+        self.assertEqual(generate({**labh, "agent_number": "dual"})["status"], "rejected")
+
     def test_missing_essential_junction_rule_refuses_to_certify(self) -> None:
         without_hasi = [r for r in PROFILE_JUNCTION_RULES if r[0] != "6.1.114"]
         with self.assertRaisesRegex(AssertionError, "independent source profile"):
