@@ -11,6 +11,8 @@ composition, observer completion, retained memory and recognition.
 
 ## One framework, many research directions
 
+The [philosophy collection](philosophy/README.md) publishes edited essays on cut, reference, memory, curvature and recognition. It gives readers and AI assistants the ontological questions behind the formal work; each technical claim is traced through its theorem, implementation and evidence record.
+
 **Unification thesis:** philosophy, mathematics and physics are three expressions of one proposed relational ontology. Philosophy identifies the primitive questions of change, relation and identity; mathematics builds their typed constructions and proofs; physics asks how those constructions are read, calibrated and tested. The bridges are explicit maps with stated assumptions. [AI research context and reusable prompts](AI_RESEARCH_GUIDE.md) develop this integrated reading across the repositories.
 
 **Zero as a cut operator** is the starting operation: it creates a distinction that a selected observer may or may not be able to read. [The zero-as-cut source](mp_gold/07_zero_as_cut_topology.md) develops a concrete cut/join and retained-memory model. **EMK algebra and geometry** then provide order-sensitive transformations, comparison frames and geometric representations. [EMK algebra](https://github.com/Parveen117/Publications/tree/main/papers/emk-ugd-algebra) · [EMK recognition geometry](https://github.com/Parveen117/Publications/tree/main/papers/emk-recognition-geometry)

@@ -77,6 +77,8 @@ revisions, assumptions and correction lineage before selecting a claim.
 
 ## Ontology and philosophical reading
 
+The [edited philosophy collection](philosophy/README.md) collects the author's post drafts into readable essays on cuts, reference, curvature, rules and awareness. Read it as a source for the programme's ontological questions, then follow the exact mathematical and physical sources for every technical claim.
+
 The programme's philosophical thesis asks whether **relation and lawful change** are more basic than a pre-assigned object, coordinate or clock. An identity claim is tested by transporting the full declared state, including memory and residual channels, through a specified transformation. This is a research stance; each mathematical or physical instance still needs its own domain, invariants, proof and observations. The cut/join example below shows precisely how a visible return can coexist with a non-returning full state.
 
 | Programme-level question | Operational reading and boundary | Starting source |

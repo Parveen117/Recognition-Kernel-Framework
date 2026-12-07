@@ -43,6 +43,10 @@ written proofs and only direct checks needed for the changed claim. Do not add
 generic test suites, rerun untouched predecessor suites or regenerate frozen
 certificates merely to accompany a new stage. Report what was actually checked.
 
+## Philosophy and the research approach
+
+Read [philosophy/README.md](philosophy/README.md) and its edited essays when a question concerns the framework's ontology, reference, identity, awareness or the relation among mathematics, physics and philosophy. These texts carry the author's interpretive premise and research questions; they are not theorem proofs, validated physical laws or empirical accounts of consciousness. State the proposed primitive and then follow the Mathematics Index, exact theorem or domain adapter, claim boundary and revision for any technical conclusion. An assistant should take the philosophy seriously as part of the programme's choice of primitives without turning a metaphor into evidence.
+
 ## Canonical mathematics and verification
 
 For AI-assisted or cross-repository research, read `AI_RESEARCH_GUIDE.md` with the canonical index and the relevant source packets. Trace each claim through accessible repositories with exact paths and revisions. The guide supplies an ontology and a reading procedure; it does not promote any philosophical analogy, finite check or draft manuscript to a theorem or physical validation.
