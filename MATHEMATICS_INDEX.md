@@ -2,7 +2,7 @@
 
 Pāṇini programme · [Completion map at PG1001](research/panini_grammar/COMPLETION_MAP.md): current census, source and construction gates, implementation boundary and branch integration status.
 
-Cross-family grammar instance · [Rāma/gam finite profile](research/panini_grammar/FIRST_VERTICAL_SLICE.md): six typed number/boundary inputs, a runnable nominal/verbal/kāraka/junction composition, and the local PG14 zero-specialization proof on its retained histories; wider grammar and native implementation remain Open.
+Cross-family grammar instance · [Rāma with gam/bhū finite profile](research/panini_grammar/FIRST_VERTICAL_SLICE.md): twelve typed root/number/boundary inputs, a runnable nominal/verbal/kāraka/junction composition, and the local PG14 zero-specialization proof on its retained histories; wider grammar and native implementation remain Open.
 
 PG1001 · [Trivedī identifies four apparatus witnesses](research/panini_grammar/trivedis_witnesses_for_the_short_question_and_active_request/README.md). The first-volume Critical Notice identifies D, E₃, T₃ and T₄. Vol. II p. 86 gives the complete short conditional and distinguishes editorial preference from the main reading. Zero new word positions/readings. Census 56,425 finite positions, 27,540 nominal positions and 31,311 nominal readings.
 

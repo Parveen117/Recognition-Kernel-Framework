@@ -19,30 +19,31 @@ from proof_lab import sup_vibhakti_resolver_ladder as nominal
 from proof_lab import ting_lat_parasmaipada as verbal
 
 NUMBER_SLOTS = {"singular": ("1s", "3s"), "dual": ("1d", "3d"), "plural": ("1p", "3p")}
+ADMITTED_VOICED_ONSETS = {"g", "bh"}  # gam and bhU in this profile only
 
 
-def _r_8_3_17_long_a_before_g(line: junction.Line) -> junction.Line | None:
-    """The ru → y edge of 8.3.17, only for this long-ā + voiced-g seam."""
+def _r_8_3_17_long_a_before_selected_onset(line: junction.Line) -> junction.Line | None:
+    """The ru → y edge of 8.3.17, only for the two selected voiced onsets."""
     for i, pada in enumerate(line[:-1]):
-        if pada[-2:] == ("A", "ru") and line[i + 1][:1] == ("g",):
+        if pada[-2:] == ("A", "ru") and line[i + 1][:1] and line[i + 1][0] in ADMITTED_VOICED_ONSETS:
             return line[:i] + (pada[:-1] + ("y",),) + line[i + 1:]
     return None
 
 
-def _r_8_3_22_long_a_before_g(line: junction.Line) -> junction.Line | None:
-    """The following y-lopa under 8.3.22, on that same admitted seam."""
+def _r_8_3_22_long_a_before_selected_onset(line: junction.Line) -> junction.Line | None:
+    """The following y-lopa under 8.3.22, on those two admitted seams."""
     for i, pada in enumerate(line[:-1]):
-        if pada[-2:] == ("A", "y") and line[i + 1][:1] == ("g",):
+        if pada[-2:] == ("A", "y") and line[i + 1][:1] and line[i + 1][0] in ADMITTED_VOICED_ONSETS:
             return line[:i] + (pada[:-1],) + line[i + 1:]
     return None
 
 
 PROFILE_JUNCTION_RULES = junction.RULES + [
-    ("8.3.17", _r_8_3_17_long_a_before_g),
-    ("8.3.22", _r_8_3_22_long_a_before_g),
+    ("8.3.17", _r_8_3_17_long_a_before_selected_onset),
+    ("8.3.22", _r_8_3_22_long_a_before_selected_onset),
 ]
 
-SOURCE_ORACLE = {
+_GAM_ORACLE = {
     # The code derives these independently. They check the finite source
     # contract, and a failed comparison refuses the licensed result.
     "singular": {"pre": "rAmas", "pause": "rAmaH", "verb": "gacchati",
@@ -51,6 +52,17 @@ SOURCE_ORACLE = {
              "joined": "rAmau gacchataH", "junction": []},
     "plural": {"pre": "rAmAs", "pause": "rAmAH", "verb": "gacchanti",
                "joined": "rAmA gacchanti", "junction": ["8.2.66", "8.3.17", "8.3.22"]},
+}
+SOURCE_ORACLE = {
+    "gam": _GAM_ORACLE,
+    "bhU": {
+        "singular": {"pre": "rAmas", "pause": "rAmaH", "verb": "bhavati",
+                     "joined": "rAmo bhavati", "junction": ["8.2.66", "6.1.114", "6.1.87"]},
+        "dual": {"pre": "rAmau", "pause": "rAmau", "verb": "bhavataH",
+                 "joined": "rAmau bhavataH", "junction": []},
+        "plural": {"pre": "rAmAs", "pause": "rAmAH", "verb": "bhavanti",
+                   "joined": "rAmA bhavanti", "junction": ["8.2.66", "8.3.17", "8.3.22"]},
+    },
 }
 
 
@@ -129,8 +141,10 @@ def generate(request: dict[str, Any], *,
     if request["input_kind"] != "lexical_frame":
         return _result("unsupported", "surface analysis is outside this generation profile", request)
     for field, admitted in DEFAULT_REQUEST.items():
-        if field not in {"boundary", "agent_number", "verb_number"} and request[field] != admitted:
+        if field not in {"boundary", "agent_number", "verb_number", "root_lexeme", "root_sense"} and request[field] != admitted:
             return _result("unsupported", f"{field}={request[field]!r} is outside this profile", request)
+    if (request["root_lexeme"], request["root_sense"]) not in {("gam", "motion"), ("bhU", "being")}:
+        return _result("unsupported", "root and sense must be the selected gam/motion or bhU/being pair", request)
     if request["agent_number"] not in {"singular", "dual", "plural"} or request["verb_number"] not in {"singular", "dual", "plural"}:
         return _result("unsupported", "number must be singular, dual or plural", request)
     if request["agent_number"] != request["verb_number"]:
@@ -139,10 +153,10 @@ def generate(request: dict[str, Any], *,
         return _result("unsupported", "boundary must be samhita or avasana", request)
     number = request["agent_number"]
     noun_slot, verb_slot = NUMBER_SLOTS[number]
-    oracle = SOURCE_ORACLE[number]
+    oracle = SOURCE_ORACLE[request["root_lexeme"]][number]
 
     role_frame = {
-        "verb": {"form": "selected gam laT", "voice": "kartari", "person": "prathama"},
+        "verb": {"form": f"selected {request['root_lexeme']} laT", "voice": "kartari", "person": "prathama"},
         "nominals": [{"stem": request["agent_lexeme"], "rel": request["agent_role"]}],
     }
     role = karaka.assign(role_frame)["rAma"]
@@ -158,13 +172,13 @@ def generate(request: dict[str, Any], *,
     if noun_pre != noun_replayed or nominal.surface(noun_pre) != oracle["pre"]:
         raise AssertionError("the nominative has lost its pre-pause su history")
 
-    verb_initial = verbal.inputs()[f"gam:{verb_slot}"]
+    verb_initial = verbal.inputs()[f"{request['root_lexeme']}:{verb_slot}"]
     domains = verbal.grammar_wide_domains(verbal.inputs(), nominal)
     verb, verb_path = verbal.derive(verb_initial, verbal.RULES, dom=domains)
     verb_replayed, verb_events = _replay(verb_initial, verbal.RULES, verb_path,
                                         verbal.surface, "T64/PG1")
     if verb != verb_replayed or verbal.surface(verb) != oracle["verb"]:
-        raise AssertionError("the selected gam present derivation changed")
+        raise AssertionError("the selected present derivation changed")
 
     event_paths = {
         "karaka": [
@@ -205,7 +219,7 @@ def generate(request: dict[str, Any], *,
     return {
         "status": "licensed", "request": request, "readout": readout,
         "events": event_paths,
-        "source_boundary": "T63/T64/T68/T67 on the single declared Classical frame; no parser or global grammar claim",
+        "source_boundary": "T63/T64/T68/T67 on two declared Classical roots; no parser or global grammar claim",
     }
 
 

@@ -36,6 +36,30 @@ class VerticalSliceTests(unittest.TestCase):
                          ["8.2.66", "8.3.17", "8.3.22"])
         self.assertEqual(plural["events"]["junction"][0]["after"]["padas"][0][-1], "ru")
 
+    def test_bhu_uses_same_nominal_but_a_different_verbal_path_and_onset(self) -> None:
+        # T64 independently constructs the bhU paradigm, while 6.1.114
+        # admits the bh onset and 8.3.17/22 admit the long-a plural seam.
+        bhU = {**DEFAULT_REQUEST, "root_lexeme": "bhU", "root_sense": "being"}
+        expected = {
+            "singular": ("rāmo bhavati", ["8.2.66", "6.1.114", "6.1.87"]),
+            "dual": ("rāmau bhavataḥ", []),
+            "plural": ("rāmā bhavanti", ["8.2.66", "8.3.17", "8.3.22"]),
+        }
+        for number, (joined, path) in expected.items():
+            result = generate({**bhU, "agent_number": number, "verb_number": number})
+            self.assertEqual(result["status"], "licensed")
+            self.assertEqual(result["readout"]["joined"], joined)
+            self.assertEqual([event["rule"] for event in result["events"]["junction"]], path)
+            paused = generate({**bhU, "agent_number": number, "verb_number": number,
+                               "boundary": "avasana"})
+            self.assertEqual(paused["readout"]["joined"], None)
+            self.assertEqual(paused["readout"]["nominal"],
+                             {"singular": "rāmaḥ", "dual": "rāmau", "plural": "rāmāḥ"}[number])
+        without_lopa = [r for r in PROFILE_JUNCTION_RULES if r[0] != "8.3.22"]
+        with self.assertRaisesRegex(AssertionError, "independent source profile"):
+            generate({**bhU, "agent_number": "plural", "verb_number": "plural"},
+                     sandhi_rules=without_lopa)
+
     def test_missing_essential_junction_rule_refuses_to_certify(self) -> None:
         without_hasi = [r for r in PROFILE_JUNCTION_RULES if r[0] != "6.1.114"]
         with self.assertRaisesRegex(AssertionError, "independent source profile"):
@@ -48,6 +72,7 @@ class VerticalSliceTests(unittest.TestCase):
     def test_unsupported_and_rejected_are_separate(self) -> None:
         self.assertEqual(generate({**DEFAULT_REQUEST, "input_kind": "surface"})["status"], "unsupported")
         self.assertEqual(generate({**DEFAULT_REQUEST, "root_lexeme": "bhU"})["status"], "unsupported")
+        self.assertEqual(generate({**DEFAULT_REQUEST, "root_lexeme": "bhU", "root_sense": "being"})["status"], "licensed")
         self.assertEqual(generate({**DEFAULT_REQUEST, "verb_number": "dual"})["status"], "rejected")
         self.assertEqual(generate({**DEFAULT_REQUEST, "agent_number": "many"})["status"], "unsupported")
         self.assertEqual(generate({**DEFAULT_REQUEST, "boundary": ["samhita"]})["status"], "unsupported")

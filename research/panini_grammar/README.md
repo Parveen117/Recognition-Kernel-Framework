@@ -3,7 +3,7 @@
 The [completion map](COMPLETION_MAP.md) gives the PG1001 snapshot, branch
 publication status and the exact gates still needed for a finished domain.
 The [first cross-family profile](FIRST_VERTICAL_SLICE.md) composes existing
-nominal, verbal, semantic and junction engines for a Classical `rāma + gam`
+nominal, verbal, semantic and junction engines for Classical `rāma + gam/bhū`
 agreement frame across singular, dual and plural, with explicit pause and
 joined readouts. It adds no PG count or word credit.
 
