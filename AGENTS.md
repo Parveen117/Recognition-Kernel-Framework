@@ -55,7 +55,17 @@ implementation work. Any Python checks or tests that are run must use Python
 3.12 only, with an explicit runtime check; do not also run 3.11 or fall back to
 it. If 3.12 is unavailable, report that limitation rather than claiming a pass.
 
+For the current completion state, read
+`research/panini_grammar/COMPLETION_MAP.md` before adding another PG stage.
+Keep its source, construction, implementation and publication gates distinct.
+
+## Philosophy and the research approach
+
+Read [philosophy/README.md](philosophy/README.md) and its edited essays when a question concerns the framework's ontology, reference, identity, awareness or the relation among mathematics, physics and philosophy. These texts carry the author's interpretive premise and research questions; they are not theorem proofs, validated physical laws or empirical accounts of consciousness. State the proposed primitive and then follow the Mathematics Index, exact theorem or domain adapter, claim boundary and revision for any technical conclusion. An assistant should take the philosophy seriously as part of the programme's choice of primitives without turning a metaphor into evidence.
+
 ## Canonical mathematics and verification
+
+For AI-assisted or cross-repository research, read `AI_RESEARCH_GUIDE.md` with the canonical index and the relevant source packets. Trace each claim through accessible repositories with exact paths and revisions. The guide supplies an ontology and a reading procedure; it does not promote any philosophical analogy, finite check or draft manuscript to a theorem or physical validation.
 
 Owner clarification during YC26: lambda-space means an operator carrier.
 The researcher chooses and justifies its admitted operators, domains,

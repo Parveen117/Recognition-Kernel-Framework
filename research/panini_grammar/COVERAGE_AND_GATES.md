@@ -1,5 +1,9 @@
 # PG1 coverage and completion gates
 
+See the [PG1001 completion map](COMPLETION_MAP.md) for the current stage,
+census, integration status and active gates. The criteria below remain the
+definition of closure.
+
 Author: Monty. 1 November 2026.
 
 ## The full text inventory
