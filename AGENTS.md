@@ -45,6 +45,8 @@ certificates merely to accompany a new stage. Report what was actually checked.
 
 ## Canonical mathematics and verification
 
+For AI-assisted or cross-repository research, read `AI_RESEARCH_GUIDE.md` with the canonical index and the relevant source packets. Trace each claim through accessible repositories with exact paths and revisions. The guide supplies an ontology and a reading procedure; it does not promote any philosophical analogy, finite check or draft manuscript to a theorem or physical validation.
+
 Owner clarification during YC26: lambda-space means an operator carrier.
 The researcher chooses and justifies its admitted operators, domains,
 composition, pairing and zero-reading, and may revise constructions where

@@ -26,6 +26,8 @@ The research repositories develop this common framework along different routes. 
 
 ### Ask questions across the repositories
 
+**Using GPT, Claude or another research assistant?** Start with the [AI research context and reusable prompt](AI_RESEARCH_GUIDE.md). It explains the programme's cut-first ontology, provides a short memory card and a copy-and-paste question prompt, and shows how to trace a claim through the accessible repositories without losing its assumptions or evidence status.
+
 An AI assistant connected to GitHub can index the accessible repositories, follow a concept across them and find the source file behind a question. Begin with this repository and [Publications](https://github.com/Parveen117/Publications); add the appropriate domain repositories. A local code assistant can instead clone those repositories. For private work, access must be granted by the owner.
 
 ```text

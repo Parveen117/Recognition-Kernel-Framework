@@ -1,0 +1,107 @@
+# AI research context: Recognition Kernel programme
+
+Use this as a reading guide for GPT, Claude, and code assistants working with the accessible `Parveen117` repositories. It gives the programme's native questions and a source-checking procedure. It does not itself prove a theorem or extend a certificate. The exact file, hypotheses, evidence, and revision behind a claim remain authoritative.
+
+## Short context card (paste into persistent instructions)
+
+```text
+Treat the accessible Parveen117 repositories as one connected research programme,
+not as isolated papers. Start from Recognition-Kernel-Framework and Publications,
+then inspect every relevant accessible domain repository and its current source.
+The programme proposes a cut-first, relational ontology: typed cuts, lawful
+composition, recognition targets, complementary channels and retained history
+come before a chosen readout. 'Zero as cut' is an operational framework
+construction, not a change to ordinary arithmetic zero. Do not silently
+assume primitive clock time, background spacetime, ordinary Hilbert space,
+or a metric when the source requires a native construction or an adapter.
+Construct on the declared full lambda/compass carrier, then justify its
+zero specialization, the classical reading where justified, and what information either reading loses.
+Explain the native model first, then compare it with standard formulations.
+For each conclusion, cite repository/path/revision and distinguish
+definition, proved result under hypotheses, finite software check,
+physical measurement, philosophical motivation and open obligation.
+Seek bold new bridges between repositories, but state the bridge map,
+its assumptions, the observable difference and a test that could fail.
+Never infer an unpublished result or private repository contents.
+```
+
+## Copy-and-paste prompt for a research question
+
+```text
+I am asking about the Recognition Kernel research programme under
+https://github.com/Parveen117. Question: [INSERT QUESTION].
+
+1. Inventory the accessible repositories and record the commit/ref of each
+   one you use. Start with Recognition-Kernel-Framework/AGENTS.md,
+   MATHEMATICS_INDEX.md, its full preserved register, CLAIM_BOUNDARY.md and README.md; then read
+   Publications/PUBLIC_RESEARCH_INDEX.md and the relevant domain README,
+   theorem, implementation, validation and scope files. Follow source
+   links and explicit correction/override records. If you lack GitHub
+   access, say which repository files or archives I need to provide.
+2. Search across relevant accessible repositories before answering. Trace
+   the actual mathematical or implementation bridge; a shared term or
+   analogy alone is not a bridge. Include cross-repo source pins when given.
+3. Use the native premise order: typed cut -> cut scalar -> derived iota -> lawful
+   composition and retained residue -> completion/pairing where derived
+   -> observer/readout -> classical/physical adapter where justified.
+   For a new construction, declare the full lambda/compass operator
+   carrier, typed inputs/outputs, domain, history, pairing and the
+   specialization compatibility pi_0(Construct_lambda(x)) =
+   Construct_0(pi_0(x)) wherever it is claimed.
+4. Explain in plain language what the observer can see, what the readout
+   hides, and which additional memory or measurement could distinguish
+   the cases. Give a small worked example where the sources permit one.
+5. For each substantive claim report its source status: definition,
+   theorem with exact hypotheses, computational certificate limited to
+   declared instances, proposed experiment, measured physical evidence,
+   external review, or open obligation. Do not turn a PASS, a manuscript
+   title, a CI badge, an analogy, or an archive DOI into a wider proof.
+6. Propose a genuinely new cross-repository consequence if possible.
+   Give the exact bridge needed, the hardest unproved step and a
+   discriminating calculation or experiment. Label it a conjecture
+   until it has the required derivation and evidence.
+
+Answer format: direct answer; native construction; repository-to-repository
+source chain with paths and commits; proof/evidence boundary; intuitive
+example; next decisive test. If two files disagree, identify their
+revisions, assumptions and correction lineage before selecting a claim.
+```
+
+## Ontology and philosophical reading
+
+The programme's philosophical thesis asks whether **relation and lawful change** are more basic than a pre-assigned object, coordinate or clock. An identity claim is tested by transporting the full declared state, including memory and residual channels, through a specified transformation. This is a research stance; each mathematical or physical instance still needs its own domain, invariants, proof and observations. The cut/join example below shows precisely how a visible return can coexist with a non-returning full state.
+
+| Programme-level question | Operational reading and boundary | Starting source |
+| --- | --- | --- |
+| What is zero? | In the zero-as-cut construction, a cut creates a distinction and may leave a memory channel after a visible join. This is a specified model, not a replacement of arithmetic zero in every context. | [`mp_gold/07_zero_as_cut_topology.md`](mp_gold/07_zero_as_cut_topology.md) |
+| What is an object? | Ask which relations, target and retained history make two presentations recognizable as the same object. An endpoint or scalar value can agree while full states differ. This is a proposed research ontology; formal equivalence must be specified for each carrier. | [`operator_foundation/theory/NATIVE_PRIMITIVE_ORDER.md`](operator_foundation/theory/NATIVE_PRIMITIVE_ORDER.md), [`research/spanda_recognition/SCOPE.md`](research/spanda_recognition/SCOPE.md) |
+| What is measurement? | Declare the observer/readout map, complementary channels and residue. A projected reading can lose distinctions; state which additional observations recover them. A diagonal or 45-degree observer is a model-specific choice unless a source proves more. | [`AGENTS.md`](AGENTS.md), [`README_FRAMEWORK.md`](README_FRAMEWORK.md) |
+| Where do time and space enter? | Ordered composition and memory are native inputs to a proposed evolution; a physical clock, metric or spacetime model needs its own adapter and dimensional calibration. Tower depth or cycle count alone is not elapsed seconds. | [`AGENTS.md`](AGENTS.md), [`research/spanda_recognition/SCOPE.md`](research/spanda_recognition/SCOPE.md) |
+| What is classical recovery? | When a full operator carrier has a valid zero-reading or chart, prove compatibility on its declared domain. A projection can preserve a visible result while hiding source/history. Classical mathematics may be a useful derived representation, with its own hypotheses. | [`AGENTS.md`](AGENTS.md), [`operator_foundation/theory/NATIVE_PRIMITIVE_ORDER.md`](operator_foundation/theory/NATIVE_PRIMITIVE_ORDER.md) |
+| How do grammar and philosophical sources enter? | Pāṇini offers scoped rule and state-transition constructions; Śūnya, Spanda, Catuṣkoṭi and Pratyabhijñā can motivate questions and native terminology. A textual or philosophical parallel becomes a mathematical claim only through an explicitly defined carrier, map and proof. | [`research/panini_grammar/README.md`](research/panini_grammar/README.md), [`research/spanda_recognition/SOURCES.md`](research/spanda_recognition/SOURCES.md), [`theorum/morphic_algebra/README.md`](theorum/morphic_algebra/README.md) |
+
+**Small example.** In the zero-as-cut model, a visible join and an uncut section satisfy `JS = I` but `SJ = P_joint != I`. Seeing the same joined circle is therefore insufficient to infer that the full post-cut state returned: the complementary cut-memory channel remains. This is an exact statement in the declared model; a physical detector would require a separate map and evidence. See [`mp_gold/07_zero_as_cut_topology.md`](mp_gold/07_zero_as_cut_topology.md).
+
+## Follow the programme across repositories
+
+Use the [public research evidence index](https://github.com/Parveen117/Publications/blob/main/PUBLIC_RESEARCH_INDEX.md) as a dated inventory, not as a list of all current versions. Discover the current accessible repositories from the [owner's repository list](https://github.com/Parveen117?tab=repositories), inspect their default branches and pin the exact revisions read. Private repos require authorized access; their contents cannot be guessed from their names. Start with these routes and expand when the question crosses a domain boundary:
+
+| Question | Source route |
+| --- | --- |
+| Native definitions, theorem dependencies, operator engine and evidence gates | [RKF Mathematics Index](MATHEMATICS_INDEX.md) -> [operator workbench](operator_foundation/README.md) -> exact theorem -> [claim boundary](CLAIM_BOUNDARY.md) |
+| Morphic algebra/calculus, order, curvature, clock recovery | [Morphic Algebra](theorum/morphic_algebra/README.md) and [Morphic Calculus](theorum/morphic_calculus/README.md); check their claim-status ledgers and errata |
+| Geometry, calculus, measurement and information-curvature proposals | [Publications](https://github.com/Parveen117/Publications), [EMK recognition geometry](https://github.com/Parveen117/Publications/tree/main/papers/emk-recognition-geometry) and [information-curvature duality](https://github.com/Parveen117/Publications/tree/main/papers/curvature-information-duality-corrected), with their paper-specific scopes; [Recognition-Seam Calculus](https://github.com/Parveen117/recognition-seam-calculus) for finite companions |
+| Quantum calculator, photonics, experiment and Pāṇini/AI prototypes | [quantum-classical-provisional](https://github.com/Parveen117/quantum-classical-provisional) -> its capability table, benchmarks, experiments and integration status; [Quantum-Classical-public](https://github.com/Parveen117/Quantum-Classical-public) for the declared public validation layer |
+| Pāṇini grammar and native symbolic compilation | [RKF Pāṇini grammar](research/panini_grammar/README.md), its coverage gates and [operator compiler](operator_foundation/theory/PANINIAN_OPERATOR_COMPILER.md); inspect coverage before claiming complete grammar |
+| Information and cryptographic applications | [IEL-Information-Entropy-Ledger](https://github.com/Parveen117/IEL-Information-Entropy-Ledger), [Cryptography-Recognition-Ledger-Systems](https://github.com/Parveen117/Cryptography-Recognition-Ledger-Systems) and [Artificial-intelligence](https://github.com/Parveen117/Artificial-intelligence); keep their implementation and security scopes separate |
+| RH, Yang-Mills, quantum gravity or other open physics problems | Use [Publications](https://github.com/Parveen117/Publications) and [RKF claim boundary](CLAIM_BOUNDARY.md), then follow exact theorem packets and authorized domain repos; do not infer conjecture closure from cross-repo integration |
+
+## Standard for a useful, ambitious answer
+
+- Begin with the programme's own definitions, then identify the precise map into a conventional mathematical or physical model. Do not dismiss a native construction merely because it is unfamiliar, or describe every native term as a familiar analogue.
+- State a cross-repository synthesis as a composition of typed maps. Show where data, history and complementary channels enter, and name the exact compatibility condition and source-pinned premises.
+- Identify the first gap that blocks a stronger result. Suggest a lemma, counterexample, simulator comparison or physical measurement that could settle it.
+- Preserve corrections and local claim boundaries: [Morphic Algebra status](theorum/morphic_algebra/README.md), [Morphic Calculus status and erratum](theorum/morphic_calculus/README.md), and the [central claim boundary](CLAIM_BOUNDARY.md). Software demonstrations of quantum calculations do not by themselves validate a chip or break practical RSA; philosophical similarity does not certify physics; a finite certificate does not settle RH or Yang-Mills.
+- Cite each conclusion with repository, relative path and revision (commit SHA or release). If a result exists only in a private or inaccessible source, explicitly mark it unverified and ask for that source rather than filling the gap with the model's general training.
+
+An assistant may use this guide as **memory about how to investigate**. Its factual memory must be refreshed from the repositories for every substantive answer.
