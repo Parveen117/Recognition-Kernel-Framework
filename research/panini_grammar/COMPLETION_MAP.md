@@ -12,7 +12,7 @@ stage number measures written packets, not a percentage of Sanskrit grammar.
 | Written stages | PG1–PG1001 in [CURRENT_WORK](CURRENT_WORK.md), with per-stage source and state packets from PG53 | A long auditable construction record; each closure has its own declared domain. |
 | Word-level census | [56,425 finite positions; 27,540 nominal positions and 31,311 nominal readings](trivedis_witnesses_for_the_short_question_and_active_request/STATE.json) | Selected requests and readings, not a denominator for the whole language. |
 | Existing engine | [Operator compiler](../../operator_foundation/PANINIAN_EXTENSION.md), finite earlier theorems and proof-lab controls | Bounded implementations, not an unrestricted Aṣṭādhyāyī parser or generator. |
-| Publication | `codex/panini-grammar-verification`, PG1001 base `7f185fadde6901097883baab507f7cbb273774ce` | The detailed PG1001 corpus is on this review branch. It reconciled the newer `main` AI/philosophy links at `7f668beb`; `main` still has the PG1 foundation. Integration is a separate gate. |
+| Publication | `main` and `codex/panini-grammar-verification` at `7830f72bbf7cafc3e0671e09f6744c91ca3551d4` | The detailed PG1001 corpus, newer AI/philosophy links and the bounded cross-family runtime were integrated by a fast-forward after the branch's scoped Python 3.12 workflow passed. Publication of the written corpus does not close the linguistic and source gates below. |
 
 The [written-stage check](check_written.py) checks contiguous PG labels,
 state baselines, recorded count deltas and navigation links. It does not decide
@@ -28,7 +28,7 @@ whether a Sanskrit derivation or an historical source attribution is correct.
 | Native operator bridge | Local constructions, global bridge Open | For each reused grammar operation, type the full carrier and zero reading, show the specialization equation on its admitted domain and retain source, complementary channel and history. See [native lift](grammar_construction/NATIVE_OPERATOR_LIFT.md) and root [AGENTS.md](../../AGENTS.md). |
 | Execution | One bounded [cross-family runtime](FIRST_VERTICAL_SLICE.md) now implemented; broader work Open | The `rāma + gam` profile composes T63/T64/T68/T67 for three agreement numbers and two boundary policies, with explicit unsupported and rejected results. The earlier Claude assignment still covers broader generator/test/replay work. No written census is executable coverage. |
 | Independent validation | Open outside the finite existing tests | Compare forms **and derivation paths** against independent witnesses, including optional and rejected cases. A passing register check alone does not close this gate. |
-| Integration | Open | The review branch is now reconciled with `main` and the Python 3.12 written/navigation checks passed at that checkpoint. Review the very large branch diff, run the applicable integration checks and integrate without losing either history. GitHub currently reports that the repository owner has disabled opening pull requests, so a draft PR cannot be opened in the current setting. |
+| Integration of PG1–PG1001 corpus | **Complete at the stated commit** | The branch reconciled newer `main`, passed its Repository checks workflow, and fast-forwarded `main` without deleting a file. Subsequent source, semantic and runtime additions remain separate completion work. |
 
 ## How to finish without another endless stage counter
 
@@ -50,9 +50,9 @@ whether a Sanskrit derivation or an historical source attribution is correct.
    runnable path, positive and negative controls and an unsupported boundary.
    Review its remaining source-path and native-lift gaps, then repeat for the
    next admitted relation. The wider Claude assignment stays explicit.
-5. **Integrate and validate.** Review the 1,001 stages as a branch, reconcile
-   with current `main`, run the applicable checks once and publish the exact
-   supported domain. Extend to the next domain with the same gates. “Full
+5. **Integrate and validate further domains.** The 1,001-stage corpus has
+   reached `main`. For each next bounded domain, review its source and paths,
+   run the applicable checks and publish the exact supported boundary. “Full
    Aṣṭādhyāyī complete” requires closing the remaining domains and evidence,
    not reaching a round PG number.
 
