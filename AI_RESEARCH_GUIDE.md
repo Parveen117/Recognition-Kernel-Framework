@@ -2,12 +2,18 @@
 
 Use this as a reading guide for GPT, Claude, and code assistants working with the accessible `Parveen117` repositories. It gives the programme's native questions and a source-checking procedure. It does not itself prove a theorem or extend a certificate. The exact file, hypotheses, evidence, and revision behind a claim remain authoritative.
 
+## Unification thesis
+
+The programme's intended unification treats philosophy, mathematics and physics as **three expressions of one proposed relational ontology**. Philosophy asks what is primitive and what counts as identity. Mathematics constructs typed cuts, lawful relations, transformations, invariants, residues and proofs from those choices. Physics defines observers, instruments, calibration and empirical consequences that can support or challenge the construction. A philosophical premise shapes the mathematical carrier; a physical readout constrains the proposed interpretation. The connection must be specified by actual maps and domain assumptions at each step. This is the programme's organizing thesis; each claimed cross-domain result has its own proof and evidence status.
+
 ## Short context card (paste into persistent instructions)
 
 ```text
 Treat the accessible Parveen117 repositories as one connected research programme,
 not as isolated papers. Start from Recognition-Kernel-Framework and Publications,
 then inspect every relevant accessible domain repository and its current source.
+Read philosophy, mathematics and physics as linked expressions of one
+proposed ontology, from primitive choice to formalism to measurement.
 The programme proposes a cut-first, relational ontology: typed cuts, lawful
 composition, recognition targets, complementary channels and retained history
 come before a chosen readout. 'Zero as cut' is an operational framework
@@ -48,7 +54,9 @@ https://github.com/Parveen117. Question: [INSERT QUESTION].
    carrier, typed inputs/outputs, domain, history, pairing and the
    specialization compatibility pi_0(Construct_lambda(x)) =
    Construct_0(pi_0(x)) wherever it is claimed.
-4. Explain in plain language what the observer can see, what the readout
+4. Trace the same question through its philosophical primitive, formal
+   mathematical construction and physical measurement map. Explain in plain
+   language what the observer can see, what the readout
    hides, and which additional memory or measurement could distinguish
    the cases. Give a small worked example where the sources permit one.
 5. For each substantive claim report its source status: definition,
@@ -78,7 +86,7 @@ The programme's philosophical thesis asks whether **relation and lawful change**
 | What is measurement? | Declare the observer/readout map, complementary channels and residue. A projected reading can lose distinctions; state which additional observations recover them. A diagonal or 45-degree observer is a model-specific choice unless a source proves more. | [`AGENTS.md`](AGENTS.md), [`README_FRAMEWORK.md`](README_FRAMEWORK.md) |
 | Where do time and space enter? | Ordered composition and memory are native inputs to a proposed evolution; a physical clock, metric or spacetime model needs its own adapter and dimensional calibration. Tower depth or cycle count alone is not elapsed seconds. | [`AGENTS.md`](AGENTS.md), [`research/spanda_recognition/SCOPE.md`](research/spanda_recognition/SCOPE.md) |
 | What is classical recovery? | When a full operator carrier has a valid zero-reading or chart, prove compatibility on its declared domain. A projection can preserve a visible result while hiding source/history. Classical mathematics may be a useful derived representation, with its own hypotheses. | [`AGENTS.md`](AGENTS.md), [`operator_foundation/theory/NATIVE_PRIMITIVE_ORDER.md`](operator_foundation/theory/NATIVE_PRIMITIVE_ORDER.md) |
-| How do grammar and philosophical sources enter? | Pāṇini offers scoped rule and state-transition constructions; Śūnya, Spanda, Catuṣkoṭi and Pratyabhijñā can motivate questions and native terminology. A textual or philosophical parallel becomes a mathematical claim only through an explicitly defined carrier, map and proof. | [`research/panini_grammar/README.md`](research/panini_grammar/README.md), [`research/spanda_recognition/SOURCES.md`](research/spanda_recognition/SOURCES.md), [`theorum/morphic_algebra/README.md`](theorum/morphic_algebra/README.md) |
+| How do grammar and philosophical sources enter? | Pāṇini offers scoped rule and state-transition constructions; Śūnya, Spanda, Catuṣkoṭi and Pratyabhijñā can inform questions about primitives, identity, change and native terminology. Philosophical choices belong to the programme's ontology; a specific textual parallel becomes a mathematical claim through an explicitly defined carrier, map and proof. | [`research/panini_grammar/README.md`](research/panini_grammar/README.md), [`research/spanda_recognition/SOURCES.md`](research/spanda_recognition/SOURCES.md), [`theorum/morphic_algebra/README.md`](theorum/morphic_algebra/README.md) |
 
 **Small example.** In the zero-as-cut model, a visible join and an uncut section satisfy `JS = I` but `SJ = P_joint != I`. Seeing the same joined circle is therefore insufficient to infer that the full post-cut state returned: the complementary cut-memory channel remains. This is an exact statement in the declared model; a physical detector would require a separate map and evidence. See [`mp_gold/07_zero_as_cut_topology.md`](mp_gold/07_zero_as_cut_topology.md).
 
