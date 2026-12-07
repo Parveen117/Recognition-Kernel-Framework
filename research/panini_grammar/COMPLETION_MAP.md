@@ -12,7 +12,7 @@ stage number measures written packets, not a percentage of Sanskrit grammar.
 | Written stages | PG1–PG1001 in [CURRENT_WORK](CURRENT_WORK.md), with per-stage source and state packets from PG53 | A long auditable construction record; each closure has its own declared domain. |
 | Word-level census | [56,425 finite positions; 27,540 nominal positions and 31,311 nominal readings](trivedis_witnesses_for_the_short_question_and_active_request/STATE.json) | Selected requests and readings, not a denominator for the whole language. |
 | Existing engine | [Operator compiler](../../operator_foundation/PANINIAN_EXTENSION.md), finite earlier theorems and proof-lab controls | Bounded implementations, not an unrestricted Aṣṭādhyāyī parser or generator. |
-| Publication | `main` and `codex/panini-grammar-verification` at `7830f72bbf7cafc3e0671e09f6744c91ca3551d4` | The detailed PG1001 corpus, newer AI/philosophy links and the bounded cross-family runtime were integrated by a fast-forward after the branch's scoped Python 3.12 workflow passed. Publication of the written corpus does not close the linguistic and source gates below. |
+| Publication | PG1–PG1001 corpus integrated on `main` at `7830f72bbf7cafc3e0671e09f6744c91ca3551d4`; subsequent bounded-profile commits are also on `main` and `codex/panini-grammar-verification` | The corpus and the later executable profile passed the applicable Python 3.12 checks. This entry is a historical integration pin, not an assertion that the branch head remains at that hash. Publication of written stages does not close the linguistic and source gates below. |
 
 The [written-stage check](check_written.py) checks contiguous PG labels,
 state baselines, recorded count deltas and navigation links. It does not decide
