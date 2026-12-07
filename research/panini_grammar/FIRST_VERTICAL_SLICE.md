@@ -105,13 +105,60 @@ check, not the generator. [Focused controls](test_vertical_slice.py) cover the
 pause distinction, incompatible agreement, outside-domain inputs and
 deliberate removal of 6.1.114 or 8.3.22.
 
+## Local native specialization on the composed path
+
+This is a finite instance of [PG14's constructed cut-path
+carrier](grammar_construction/NATIVE_OPERATOR_LIFT.md), with its exact
+assumptions. Let `I` be the six admitted `(agent number, boundary)` inputs.
+For each, let a history label retain the source lexical IDs, kāraka and
+agreement features, nominal and verbal affix identities, each before/after
+sound state, selected boundary, rule IDs and source witnesses. Let `H` contain
+the finite prefixes of the six runtime event paths. The rejected mismatched
+number and unsupported bare-surface examples can occupy two further input
+grades; they have no licensed sound-derivation edge. This finite selected
+carrier is not a partition of every possible Sanskrit request.
+
+Use PG14's native cut field `C`, involution and free finite path algebra
+`B = C⟨z_e,z_e* : e in E⟩` for the **typed events of these histories**. Its
+empty-word homomorphism `ε: B → C` sends each residue letter to zero. For a
+source/target history edge `e: h → k`, the admitted right-module action is
+`T_e,λ(e_h a) = e_k (1 + z_e)a`; its zero-reading has scalar payload one.
+Coordinate cuts on the six input grades, on their boundary choices and on
+the two refusal grades have the complementary cuts declared in PG14. A rule
+guard reads the retained grade and source history, not a residue coefficient.
+
+For one edge, the typed specialization equation is
+
+`π_0,k T_e,λ(e_h a) = e_k ε((1+z_e)a) = e_k ε(a) = T_e,0 π_0,h(e_h a)`.
+
+The runtime orders semantic assignment, nominal construction, verbal
+construction and then the boundary-dependent junction. Represent their
+intermediate records as a tuple, updating one component at each event while
+carrying the others unchanged. The displayed equality composes through that
+finite sequence because `ε` preserves products and sums, and every chosen
+guard sees the same history before and after specialization. Thus on each
+declared input/output type, `π_0,Z F_λ = F_0 π_0,I`. On a unit input each
+event payload has constant coefficient one, so none of the six labelled
+accepted paths vanishes. The refusal cuts remain distinct from accepted
+paths. This is **exact labelled-path recovery inside this chosen algebraic
+instance**, not a proof that the Python program implements `B`.
+
+The boundary is load-bearing. A map that first freezes the avasāna surface
+`rāmaḥ` and then attempts to join the next word has discarded the `su/s/ru`
+history needed at 6.1.114. For plural the `rāmās → rāmāru → rāmāy → rāmā`
+sequence similarly retains the dropped `y` as an event. The PG14 projection
+retains both histories; a projection to visible letters alone does not obey
+this chosen grammar specialization contract. No Hilbert representation,
+physical clock, new general rule-priority theorem or global Sanskrit
+correctness follows from this six-input construction.
+
 ## Closure ledger
 
 | Gate | State for this profile |
 | --- | --- |
 | Four source components | Inherited from T63, T64, T68 and T67 with their original claim boundaries; the joined output has a direct rule explanation and a separate printed grammar example. |
 | Written cross-family interface | **Specified** for three agreement frames and two boundary policies. Rule-wide scope, independent full path comparison and other sentence frames stay Open. |
-| Native full-family lift | **Open** for the newly composed sentence path. The inherited native constructions do not automatically prove one global specialization equation for the combined carrier. Preserve source, complementary channels and history when constructing it. |
+| Native full-family lift | **Written for these six finite inputs** as an instance of PG14's declared algebra and history grades. A runtime realization of the native algebra and a global grammar bridge remain Open. |
 | Runtime | **Implemented for the three declared numbers only** by composing T63/T64/T68/T67 and two guarded plural junction events. Its history trace includes raw `ru` and tests refuse a missing junction rule. Broader grammar implementation remains Open. |
 | Independent validation | The six readouts agree with the cited independent teaching/printed examples and the singular/plural junction paths with the named commentarial explanations. A wider independent review of all four source paths, other sentence frames and implementation soundness remains Open. |
 
