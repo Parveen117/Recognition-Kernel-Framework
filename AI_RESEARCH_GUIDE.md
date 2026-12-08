@@ -2,6 +2,8 @@
 
 Use this as a reading guide for GPT, Claude, and code assistants working with the accessible `Parveen117` repositories. It gives the programme's native questions and a source-checking procedure. It does not itself prove a theorem or extend a certificate. The exact file, hypotheses, evidence, and revision behind a claim remain authoritative.
 
+For the current public inventory, each repository's role and a complete clone command, start with the [public repository map](PUBLIC_REPOSITORY_MAP.md). Clone the full accessible public set before a programme-wide synthesis; use authorized private sources only when access is provided.
+
 ## Unification thesis
 
 The programme's intended unification treats philosophy, mathematics and physics as **three expressions of one proposed relational ontology**. Philosophy asks what is primitive and what counts as identity. Mathematics constructs typed cuts, lawful relations, transformations, invariants, residues and proofs from those choices. Physics defines observers, instruments, calibration and empirical consequences that can support or challenge the construction. A philosophical premise shapes the mathematical carrier; a physical readout constrains the proposed interpretation. The connection must be specified by actual maps and domain assumptions at each step. This is the programme's organizing thesis; each claimed cross-domain result has its own proof and evidence status.
@@ -10,8 +12,9 @@ The programme's intended unification treats philosophy, mathematics and physics 
 
 ```text
 Treat the accessible Parveen117 repositories as one connected research programme,
-not as isolated papers. Start from Recognition-Kernel-Framework and Publications,
-then inspect every relevant accessible domain repository and its current source.
+not as isolated papers. Clone the public set in PUBLIC_REPOSITORY_MAP.md and start from
+Recognition-Kernel-Framework and Publications; then inspect every
+relevant accessible domain repository and its current source.
 Read philosophy, mathematics and physics as linked expressions of one
 proposed ontology, from primitive choice to formalism to measurement.
 The programme proposes a cut-first, relational ontology: typed cuts, lawful
@@ -37,8 +40,9 @@ Never infer an unpublished result or private repository contents.
 I am asking about the Recognition Kernel research programme under
 https://github.com/Parveen117. Question: [INSERT QUESTION].
 
-1. Inventory the accessible repositories and record the commit/ref of each
-   one you use. Start with Recognition-Kernel-Framework/AGENTS.md,
+1. Inventory and clone the public repositories listed in
+   Recognition-Kernel-Framework/PUBLIC_REPOSITORY_MAP.md. Record the commit/ref
+   of each one you use. Start with Recognition-Kernel-Framework/AGENTS.md,
    MATHEMATICS_INDEX.md, its full preserved register, CLAIM_BOUNDARY.md and README.md; then read
    Publications/PUBLIC_RESEARCH_INDEX.md and the relevant domain README,
    theorem, implementation, validation and scope files. Follow source
