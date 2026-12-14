@@ -1,5 +1,15 @@
 # Recognition Kernel Framework
 
+<!-- research-ecosystem:start -->
+**What can a perfect measurement miss?**
+
+A detector measures the projection of an arrow onto a 45° axis. Two opposite unit arrows perpendicular to the axis both read **zero**. Give them the same quarter-turn. One now reads **−1**, the other **+1**.
+
+The Recognition Kernel Framework starts with **zero as a cut**. The observer's choice determines which differences disappear from the reading. [The minimum memory theorem](theorum/morphic_recognition/04_future_complete_linear_recognition.md) tells us exactly how much extra information a finite-dimensional linear system must retain to predict every allowed future reading.
+
+[Explore the results](README_RESULTS.md) · [Thermodynamics paper](https://arxiv.org/html/2603.20773v3) · [Repository map](PUBLIC_REPOSITORY_MAP.md) · [AI reading guide](AI_RESEARCH_GUIDE.md)
+<!-- research-ecosystem:end -->
+
 Research software and a source-pinned theorem archive for typed cuts, operator
 composition, observer completion, retained memory and recognition.
 
@@ -8,16 +18,6 @@ composition, observer completion, retained memory and recognition.
 <!-- patent-status-notice:start -->
 > **Patent pending — rights reserved.** The repository owner confirms filed PCT and/or provisional patent applications in the related invention portfolio. This notice applies to subject matter supported by the applicable pending filings. Public disclosure is not intended to waive patent rights. Existing licences and permissions remain effective. See [PATENT_NOTICE.md](PATENT_NOTICE.md).
 <!-- patent-status-notice:end -->
-
-<!-- research-ecosystem:start -->
-## Research ecosystem and AI reading prompt
-
-**This repository's role:** Native definitions, Morphic Algebra/Calculus, operator engine, Pāṇini grammar, claim boundaries and AI guide.
-
-The [public repository map](https://github.com/Parveen117/Recognition-Kernel-Framework/blob/main/PUBLIC_REPOSITORY_MAP.md) explains the importance of the other repositories and gives a command to **clone all 18 public repositories**. The [AI research guide](https://github.com/Parveen117/Recognition-Kernel-Framework/blob/main/AI_RESEARCH_GUIDE.md) connects the proposed cut-first ontology, Morphic Algebra/Calculus, EMK geometry, information-curvature, physics and applications through their source and evidence boundaries.
-
-> **Prompt for GPT, Claude or another assistant:** Clone the complete accessible public set from the map and record each repository's commit. Read Recognition-Kernel-Framework/AGENTS.md and AI_RESEARCH_GUIDE.md, then Publications/PUBLIC_RESEARCH_INDEX.md and relevant domain sources. Answer across repositories with `repo/path@commit` citations. Give the native construction before a conventional comparison; distinguish definitions, scoped proofs, finite checks, proposed experiments, measured results and open obligations. Read additional private sources only with authorized access; never guess inaccessible contents.
-<!-- research-ecosystem:end -->
 
 ## One framework, many research directions
 
