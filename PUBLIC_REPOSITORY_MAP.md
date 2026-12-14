@@ -2,6 +2,10 @@
 
 This is the public entry map for the **18 public repositories visible on 8 December 2026**. The repositories are parts of one proposed relational research programme, but a common vocabulary does not by itself prove a cross-domain result. Each repository's own sources, revision, assumptions and claim boundary control what can be concluded. Discover newly published repositories from the [owner profile](https://github.com/Parveen117/) before treating this list as complete.
 
+> **Application update · 14 December 2026**
+>
+> [SETU Mobile v2 · Android and iOS source](https://github.com/Parveen117/Publications/tree/main/setu/mobile) is in Publications. Start with the [mobile setup and 49 tests](https://github.com/Parveen117/Publications/tree/main/setu/mobile#clone-only-setu-and-run-the-tests) to inspect QR pairing, ML-KEM-768 with X25519, ML-DSA-65 signatures, EMK path checks and RNKE receipts. The [SETU Connect v1 browser challenge](https://github.com/Parveen117/Red-team-Challenge/tree/main/setu_connect_v1) is a separate earlier version.
+
 ## Why the other repositories matter
 
 | Public repository | Role in the programme |
