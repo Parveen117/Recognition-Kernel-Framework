@@ -287,7 +287,7 @@ of eigenvalue ordering, and vanishes exactly when one eigenvalue vanishes.
 `e^{-w^2}` once per mode does not regularize arbitrary eigenvalue growth.  A
 Fredholm, zeta, or relative determinant requires its own operator domain,
 summability theorem, and regularization independence.  The proposed
-Dabas--Euler contour identity remains `OPEN`.
+Generalized Euler contour identity remains `OPEN`.
 
 ---
 
@@ -628,7 +628,7 @@ closed subvariety.  ∎
 | O04 | Cyclic tensor | cyclic input invariance and trace | claimed zero component sum |
 | O05 | Prime lattice | injection and local finiteness | zeta Fourier identity/spacing |
 | O06 | Cut character | finite-support sinc character | unit orthogonality/infinite Haar form |
-| O07 | Seam determinant | finite carrier | infinite product and Dabas--Euler identity |
+| O07 | Seam determinant | finite carrier | infinite product and Generalized Euler identity |
 | O08 | Lambda residue | weighted residue theorem | source normalization without weights |
 | O09 | Cut Fourier | log-Fourier/Mellin chart | source zeta distribution identity |
 | O10 | Soliton winding | nonvanishing-loop homotopy invariant | passage through kink zero |
