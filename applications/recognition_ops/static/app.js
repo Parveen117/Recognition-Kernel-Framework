@@ -7,10 +7,14 @@ const state = {
   recordFields: [], policyFields: [], offset: 0, total: 0, limit: 50,
   filters: {app_id: "", status: ""}, detail: null,
   pendingRecord: null, pendingImport: null, completion: null, compatibilityLimited: false,
+  pilots: [], selectedPilotId: null, pilotReport: null, pilotPresentation: null,
+  pilotLoadGeneration: 0, pendingPilotImport: null, pilotCellOffset: 0,
+  pilotCellFilters: {status: "", subject: ""},
 };
 
 const $ = (id) => document.getElementById(id);
 const dataTools = globalThis.RecognitionData;
+const pilotTools = globalThis.RecognitionPilotData;
 const labels = {
   accepted: "Within configured rule",
   needs_review: "Needs review",
@@ -20,7 +24,7 @@ const labels = {
   resolved: "Resolved",
 };
 const viewNames = {
-  overview: "Overview", applications: "Applications", records: "Records & review",
+  overview: "Overview", pilots: "Power grid pilots", applications: "Applications", records: "Records & review",
   setup: "Sources & profiles", transfer: "Import & export",
 };
 
@@ -197,14 +201,20 @@ function updatePermissions() {
   $("review-fields").disabled = !writer || !state.detail;
   $("review-role-note").textContent = writer ? `Recorded under the ${state.role} role.` : "Operator or administrator access is required.";
   $("complete-record-button").disabled = !writer;
+  $("pilot-plan-fields").disabled = !adminWrites;
+  $("pilot-select").disabled = !connected || !state.pilots.length;
+  $("pilot-refresh").disabled = !connected || !state.selectedPilotId || $("pilot-refresh").getAttribute("aria-busy") === "true";
+  $("pilot-export").disabled = !connected || !state.selectedPilotId || state.audit?.ok === false || $("pilot-export").getAttribute("aria-busy") === "true";
+  $("pilot-import-fields").disabled = !writer || !state.selectedPilotId;
+  $("pilot-import-submit").disabled = !writer || !state.pendingPilotImport || state.pendingPilotImport.pilotId !== state.selectedPilotId || $("pilot-import-submit").getAttribute("aria-busy") === "true";
 }
 
 async function loadWorkspace() {
   const session = await api("/api/session");
   state.role = session.role;
   updatePermissions();
-  const [catalog, profiles, sources, summary, audit] = await Promise.all([
-    api("/api/catalog"), api("/api/profiles"), api("/api/sources"), api("/api/summary"), api("/api/audit"),
+  const [catalog, profiles, sources, summary, audit, pilots] = await Promise.all([
+    api("/api/catalog"), api("/api/profiles"), api("/api/sources"), api("/api/summary"), api("/api/audit"), api("/api/pilots"),
   ]);
   state.compatibilityLimited = false;
   state.catalog = Array.isArray(catalog.applications) ? catalog.applications : [];
@@ -212,9 +222,11 @@ async function loadWorkspace() {
   state.sources = Array.isArray(sources.items) ? sources.items : [];
   state.summary = summary;
   state.audit = audit;
+  state.pilots = Array.isArray(pilots.items) ? pilots.items : [];
   renderCatalog(); renderRegistry(); renderSummary(); renderAudit();
+  renderPilotOptions();
   updateProfileOptions(); updateSourceOptions(); updatePermissions();
-  await loadRecords();
+  await Promise.all([loadRecords(), loadPilotReport()]);
 }
 
 function disconnect() {
@@ -224,8 +236,11 @@ function disconnect() {
   state.recordFields = []; state.policyFields = []; state.detail = null; state.pendingRecord = null;
   state.pendingImport = null; state.completion = null; state.offset = 0; state.total = 0;
   state.compatibilityLimited = false;
+  state.pilots = []; state.selectedPilotId = null; state.pilotReport = null; state.pilotPresentation = null;
+  state.pilotLoadGeneration += 1; state.pendingPilotImport = null; state.pilotCellOffset = 0;
+  state.pilotCellFilters = {status: "", subject: ""};
   $("access-token").value = "";
-  for (const id of ["record-form", "source-form", "profile-form", "import-form", "review-form"]) $(id).reset();
+  for (const id of ["record-form", "source-form", "profile-form", "import-form", "review-form", "pilot-plan-form", "pilot-import-form", "pilot-filter-form"]) $(id).reset();
   $("record-inputs").replaceChildren(); $("profile-policy-fields").replaceChildren();
   $("application-content").hidden = true; $("application-empty").hidden = false;
   $("submission-result").replaceChildren(); $("submission-result").hidden = true;
@@ -235,6 +250,8 @@ function disconnect() {
   $("application-search").value = "";
   state.filters = {app_id: "", status: ""}; $("filter-status").value = "";
   renderCatalog(); renderRegistry(); renderSummary(); renderAudit(); renderRecords();
+  resetPilotImport(); renderPilotOptions(); renderPilotReport();
+  $("pilot-report-message").textContent = ""; $("pilot-report-message").hidden = true;
   updateProfileOptions(); updateSourceOptions(); updatePermissions(); clearMessage();
 }
 
@@ -523,6 +540,246 @@ function renderRegistry() {
     profiles.append(item);
   }
   if (!state.profiles.length) profiles.append(element("p", state.token ? "No profiles created. Define an explicit operating profile for the intended application." : "Connect to load operating profiles.", "empty-state"));
+  updatePilotSetupChoices();
+}
+
+function currentPilot() { return state.pilots.find((plan) => plan.id === state.selectedPilotId); }
+
+function updatePilotSetupChoices() {
+  const profileSelect = $("pilot-profile"); const priorProfile = profileSelect.value;
+  const profiles = state.profiles.filter((profile) => profile.app_id === "grid.warning_outcome");
+  profileSelect.replaceChildren(new Option(profiles.length ? "Select an explicit grid profile" : "Create a grid warning profile first", ""));
+  for (const profile of profiles) profileSelect.add(new Option(`${profile.name} · ${profile.id}`, profile.id));
+  if (profiles.some((profile) => profile.id === priorProfile)) profileSelect.value = priorProfile;
+  for (const [id, kinds, placeholder] of [
+    ["pilot-forecast-source", new Set(["forecast"]), "Select a registered forecast source"],
+    ["pilot-observation-source", new Set(["observation", "sensor", "report"]), "Select a distinct observation reference"],
+  ]) {
+    const select = $(id); const prior = select.value;
+    const sources = state.sources.filter((source) => kinds.has(source.kind));
+    select.replaceChildren(new Option(sources.length ? placeholder : "Register an appropriate source first", ""));
+    for (const source of sources) select.add(new Option(`${source.id} · ${humanize(source.kind)}${source.subject ? ` · ${source.subject}` : ""}`, source.id));
+    if (sources.some((source) => source.id === prior)) select.value = prior;
+  }
+  renderPilotProfilePreview();
+}
+
+function renderPilotProfilePreview() {
+  const profile = state.profiles.find((item) => item.id === $("pilot-profile").value);
+  const preview = $("pilot-profile-preview"); preview.replaceChildren(); preview.hidden = !profile;
+  if (!profile) return;
+  preview.append(element("strong", `Retained operating profile · ${profile.id}`));
+  const list = element("ul");
+  for (const [name, value] of Object.entries(profile.policy || {})) list.append(element("li", `${humanize(name)}: ${formatValue(value)}`));
+  preview.append(list);
+}
+
+function resetPilotImport() {
+  state.pendingPilotImport = null;
+  $("pilot-import-form").reset();
+  $("pilot-import-preview").replaceChildren(); $("pilot-import-preview").hidden = true;
+  $("pilot-import-result").replaceChildren(); $("pilot-import-result").hidden = true;
+}
+
+function renderPilotOptions(preferredId = state.selectedPilotId) {
+  const select = $("pilot-select");
+  select.replaceChildren(new Option(state.pilots.length ? "Select a registered pilot" : (state.token ? "No pilot plans registered" : "Connect to load pilot plans"), ""));
+  for (const plan of state.pilots) select.add(new Option(`${plan.name} · ${plan.id}`, plan.id));
+  const next = state.pilots.some((plan) => plan.id === preferredId) ? preferredId : state.pilots[0]?.id || null;
+  if (next !== state.selectedPilotId) {
+    state.pilotLoadGeneration += 1; state.pilotReport = null; state.pilotPresentation = null;
+    state.pilotCellOffset = 0; state.pilotCellFilters = {status: "", subject: ""};
+    $("pilot-filter-form").reset(); resetPilotImport();
+  }
+  state.selectedPilotId = next; select.value = next || "";
+  if (!state.pilots.length && state.role === "admin") $("pilot-create-panel").open = true;
+  renderPilotReport(); updatePermissions();
+}
+
+async function loadPilots(preferredId = state.selectedPilotId) {
+  const response = await api("/api/pilots");
+  state.pilots = Array.isArray(response.items) ? response.items : [];
+  renderPilotOptions(preferredId);
+  await loadPilotReport();
+}
+
+async function loadPilotReport() {
+  const id = state.selectedPilotId;
+  const generation = ++state.pilotLoadGeneration;
+  state.pilotReport = null; state.pilotPresentation = null; renderPilotReport();
+  const message = $("pilot-report-message");
+  message.hidden = !id; message.className = "message info";
+  message.textContent = id ? "Loading the full registered cohort…" : "";
+  if (!id || !state.token) return;
+  try {
+    const report = await api(`/api/pilots/${encodeURIComponent(id)}/report`);
+    if (generation !== state.pilotLoadGeneration || id !== state.selectedPilotId) return;
+    if (report.pilot?.id !== id) throw new Error("The report does not match the selected pilot.");
+    const presentation = pilotTools.presentReport(report);
+    state.pilotReport = report; state.pilotPresentation = presentation;
+    message.hidden = true; message.textContent = "";
+    renderPilotReport();
+  } catch (error) {
+    if (error instanceof StaleSessionError || generation !== state.pilotLoadGeneration || id !== state.selectedPilotId) return;
+    state.pilotReport = null; state.pilotPresentation = null; renderPilotReport();
+    message.className = "message error";
+    message.textContent = `Cohort report unavailable. ${error.message || "Refresh to retry."}`;
+    message.hidden = false;
+    if (error.code === "unsafe_integer_browser") throw error;
+  }
+}
+
+function pilotChip(text, kind = "") { return element("span", text, `pilot-chip ${kind}`); }
+
+function appendDefinition(container, title, value, asCode = false) {
+  const pair = element("div"); const description = element("dd");
+  description.append(element(asCode ? "code" : "span", value ?? "—"));
+  pair.append(element("dt", title), description); container.append(pair);
+}
+
+function renderPilotReport() {
+  const report = state.pilotReport; const presentation = state.pilotPresentation;
+  $("pilot-report-content").hidden = !report || !presentation;
+  $("pilot-empty").hidden = Boolean(report && presentation);
+  for (const id of ["pilot-plan-badges", "pilot-plan-details", "pilot-commitments", "pilot-exclusions", "pilot-gates"]) $(id).replaceChildren();
+  $("pilot-report-title").textContent = ""; $("pilot-event-summary").textContent = ""; $("pilot-population").textContent = ""; $("pilot-generated-at").textContent = "";
+  for (const name of ["planned", "due", "evaluated", "missing", "pending", "scheduled"]) $(`pilot-count-${name}`).textContent = "—";
+  for (const name of Object.keys(pilotTools.OUTCOMES)) $(`pilot-outcome-${name}`).textContent = "—";
+  for (const name of ["coverage", "precision", "recall"]) { $(`pilot-ratio-${name}`).textContent = "—"; $(`pilot-fraction-${name}`).textContent = "—"; }
+  if (!report || !presentation) { renderPilotCells(); updatePermissions(); return; }
+  const plan = report.pilot;
+  $("pilot-report-title").textContent = plan.name || plan.id;
+  $("pilot-event-summary").textContent = plan.event_definition || "";
+  const badges = $("pilot-plan-badges");
+  badges.append(pilotChip(plan.data_mode === "field" ? "Field data declared" : "Synthetic controls", plan.data_mode === "field" ? "field" : "synthetic"));
+  const prospective = plan.registration_mode === "prospectively_registered" || plan.registration_mode === "prospective";
+  badges.append(pilotChip(prospective ? "Registered by monitoring start" : "Retrospective registration", prospective ? "prospective" : "retrospective"));
+  const details = $("pilot-plan-details");
+  for (const [title, value] of [
+    ["Pilot ID", plan.id], ["Operating profile", plan.profile_id],
+    ["Registered assets", number(Array.isArray(plan.subjects) ? plan.subjects.length : 0)], ["Window length", `${formatValue(plan.window_seconds)} seconds`],
+    ["Monitoring begins", utcDate(plan.window_start)], ["Monitoring ends", utcDate(plan.window_end)],
+    ["Forecast source", plan.forecast_source_id], ["Observation source", plan.observation_source_id],
+    ["Plan registered", utcDate(plan.created_at)], ["Registered under role", plan.actor],
+  ]) appendDefinition(details, title, value);
+  $("pilot-population").textContent = (plan.subjects || []).join(", ");
+  appendDefinition($("pilot-commitments"), "Immutable plan commitment", report.plan_digest || plan.plan_digest, true);
+  appendDefinition($("pilot-commitments"), "Evidence checkpoint count", number(report.checkpoint?.count));
+  appendDefinition($("pilot-commitments"), "Evidence checkpoint head", report.checkpoint?.head, true);
+  appendDefinition($("pilot-commitments"), "Report version", report.report_version);
+  for (const name of ["planned", "due", "evaluated", "missing", "pending", "scheduled"]) $(`pilot-count-${name}`).textContent = number(presentation.counts[name]);
+  for (const name of Object.keys(pilotTools.OUTCOMES)) $(`pilot-outcome-${name}`).textContent = number(presentation.outcomes[name]);
+  for (const name of ["coverage", "precision", "recall"]) {
+    $(`pilot-ratio-${name}`).textContent = presentation.ratios[name].percentage;
+    $(`pilot-fraction-${name}`).textContent = presentation.ratios[name].fraction;
+  }
+  $("pilot-generated-at").textContent = `Generated ${utcDate(report.generated_at)}`;
+  for (const [name, title] of [["policy_mismatch", "Policy mismatch"], ["source_mismatch", "Source mismatch"], ["conflict", "Conflicting records"]]) appendDefinition($("pilot-exclusions"), title, number(presentation.counts[name]));
+  appendDefinition($("pilot-exclusions"), "Evaluated prospectively registered warnings", number(presentation.modes.prospectively_registered));
+  appendDefinition($("pilot-exclusions"), "Evaluated retrospective warnings", number(presentation.modes.retrospective));
+  const gates = [
+    ["has_due_cells", "Monitoring windows have become due"],
+    ["complete_due_coverage", "All due cells have evaluated evidence"],
+    ["no_cell_mismatches", "No policy, source or conflicting-cell findings"],
+    ["cohort_registered_before_start", "Cohort registered by monitoring start"],
+    ["all_evaluated_prospective", "All evaluated warnings registered prospectively"],
+    ["declared_field_data", "Plan declares field data"],
+  ];
+  for (const [name, title] of gates) {
+    const met = report.gates?.[name] === true; const item = element("li");
+    item.append(element("span", title), pilotChip(met ? "Met" : "Not met", met ? "prospective" : "open")); $("pilot-gates").append(item);
+  }
+  for (const title of ["Independent source truth", "Field performance validation"]) {
+    const item = element("li"); item.append(element("span", title), pilotChip("Open", "open")); $("pilot-gates").append(item);
+  }
+  renderPilotCells(); updatePermissions();
+}
+
+function pilotFilteredCells() {
+  return pilotTools.filterCells(state.pilotReport?.cells || [], state.pilotCellFilters);
+}
+
+function renderPilotCells() {
+  const cells = pilotFilteredCells(); const body = $("pilot-cells-body"); body.replaceChildren();
+  const limit = 50;
+  if (state.pilotCellOffset >= cells.length) state.pilotCellOffset = Math.max(0, Math.floor((cells.length - 1) / limit) * limit);
+  for (const cell of cells.slice(state.pilotCellOffset, state.pilotCellOffset + limit)) {
+    const row = element("tr"); const subject = element("td", cell.subject);
+    const window = element("td"); window.append(element("span", utcDate(cell.window_start)), element("small", `to ${utcDate(cell.window_end)}`));
+    const due = element("td", cell.due ? "Due" : "Future");
+    const status = element("td"); status.append(pilotChip(pilotTools.CELL_STATUSES[cell.status], cell.status));
+    if (Array.isArray(cell.reason_codes) && cell.reason_codes.length) status.append(element("small", cell.reason_codes.map(humanize).join(" · ")));
+    const outcome = element("td", cell.outcome ? pilotTools.OUTCOMES[cell.outcome] : "No counted outcome");
+    const evidence = element("td");
+    if (cell.record_id) {
+      const button = element("button", "Inspect record →", "table-action"); button.type = "button";
+      button.addEventListener("click", () => openRecord(cell.record_id).catch(reportError)); evidence.append(button);
+    } else evidence.append(element("span", cell.status === "missing" || cell.status === "scheduled" ? "No retained record" : "See cell findings", "subtle-label"));
+    if (cell.evaluation_mode) evidence.append(element("small", humanize(cell.evaluation_mode)));
+    row.append(subject, window, due, status, outcome, evidence); body.append(row);
+  }
+  if (!cells.length) {
+    const row = element("tr"); const cell = element("td", state.pilotReport ? "No cells match this table filter. The full-cohort totals above are unchanged." : "Choose a pilot to load its registered cells.", "empty-state");
+    cell.colSpan = 6; row.append(cell); body.append(row);
+  }
+  $("pilot-cell-count").textContent = state.pilotReport ? `${number(cells.length)} shown by this filter · ${number(state.pilotReport.counts.planned)} planned` : "No cells loaded";
+  $("pilot-pagination-label").textContent = cells.length ? `${state.pilotCellOffset + 1}–${Math.min(state.pilotCellOffset + limit, cells.length)} of ${number(cells.length)} matching cells` : "No cells loaded";
+  $("pilot-previous-page").disabled = state.pilotCellOffset === 0 || !state.pilotReport;
+  $("pilot-next-page").disabled = state.pilotCellOffset + limit >= cells.length || !state.pilotReport;
+}
+
+function collectPilotPlan() {
+  const forecastSource = $("pilot-forecast-source").value; const observationSource = $("pilot-observation-source").value;
+  if (!forecastSource || !observationSource || forecastSource === observationSource) throw new Error("Select distinct registered forecast and observation references.");
+  const dataMode = $("pilot-data-mode").value;
+  if (!["synthetic", "field"].includes(dataMode)) throw new Error("Declare synthetic controls or field data explicitly.");
+  return {
+    id: $("pilot-id").value.trim(), name: $("pilot-name").value.trim(), profile_id: $("pilot-profile").value,
+    subjects: pilotTools.subjectsFromText($("pilot-subjects").value),
+    window_start: fromControlDate($("pilot-window-start").value, "Monitoring begins"),
+    window_end: fromControlDate($("pilot-window-end").value, "Monitoring ends"),
+    window_seconds: pilotTools.positiveInteger($("pilot-window-seconds").value, "Window length"),
+    data_mode: dataMode, event_definition: $("pilot-event-definition").value.trim(),
+    forecast_source_id: forecastSource, observation_source_id: observationSource,
+  };
+}
+
+async function preparePilotImport() {
+  state.pendingPilotImport = null;
+  $("pilot-import-result").replaceChildren(); $("pilot-import-result").hidden = true;
+  const preview = $("pilot-import-preview"); preview.replaceChildren(); preview.hidden = true;
+  const file = $("pilot-import-file").files[0]; const plan = currentPilot();
+  updatePermissions(); if (!file || !plan) return;
+  const epoch = state.epoch; const pilotId = plan.id;
+  try {
+    const prepared = await pilotTools.previewFile(file, plan.subjects);
+    if (epoch !== state.epoch || pilotId !== state.selectedPilotId || $("pilot-import-file").files[0] !== file) return;
+    const details = prepared.preview;
+    state.pendingPilotImport = {pilotId, file: prepared.body, count: details.count};
+    preview.className = "import-preview";
+    preview.append(element("strong", `${details.count} records prepared for ${plan.name}`), element("p", `${file.name} · ${number(file.size)} bytes · ${details.subjects.length} referenced assets`), element("p", `Subjects: ${details.subjects.join(", ")}`), element("p", `${details.missing_observations} rows have no observed event value; ${details.pending_rows} rows have unresolved evidence. ${details.completions} rows link a completion.`));
+    const scroll = element("div", undefined, "pilot-preview-scroll"); const table = element("table");
+    const head = element("thead"); const headings = element("tr");
+    for (const label of ["Request", "Subject", "Prediction", "Observation", "Complete"]) { const cell = element("th", label); cell.scope = "col"; headings.append(cell); }
+    head.append(headings); const body = element("tbody");
+    for (const item of details.items.slice(0, 10)) {
+      const row = element("tr");
+      for (const value of [item.request_id, item.subject, String(item.prediction), item.observation === null ? "Not supplied" : String(item.observation), String(item.observation_complete)]) row.append(element("td", value));
+      body.append(row);
+    }
+    table.append(head, body); scroll.append(table); preview.append(scroll);
+    preview.append(element("p", `${details.count > 10 ? "Preview shows the first 10 rows. " : ""}No records have been sent. Server validation checks the full batch, time windows, source bindings and profile.`));
+    preview.hidden = false;
+  } catch (error) {
+    preview.className = "import-preview error"; preview.textContent = error.message; preview.hidden = false;
+  }
+  updatePermissions();
+}
+
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob); const link = element("a");
+  link.href = url; link.download = filename; document.body.append(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 async function refreshSummaries() {
@@ -763,7 +1020,7 @@ $("record-form").addEventListener("submit", async (event) => {
       state.pendingRecord = null;
       if (state.selectedAppId === payload.app_id) renderSubmission(result);
       showMessage(result.replayed ? "The existing receipt was recovered. No duplicate record was created." : "Record evaluated and retained. Review the result and the recorded evidence.");
-      await Promise.all([refreshSummaries(), loadRecords()]);
+      await Promise.all([refreshSummaries(), loadRecords(), payload.app_id === "grid.warning_outcome" && state.selectedPilotId ? loadPilotReport() : Promise.resolve()]);
     });
   } catch (error) { reportError(error); }
 });
@@ -857,5 +1114,74 @@ $("export-button").addEventListener("click", () => withBusy($("export-button"), 
   showMessage("Event history downloaded. Store the export in an authorized location outside this server.");
 }).catch(reportError));
 
+$("pilot-profile").addEventListener("change", renderPilotProfilePreview);
+$("pilot-select").addEventListener("change", () => {
+  const id = $("pilot-select").value;
+  state.selectedPilotId = state.pilots.some((plan) => plan.id === id) ? id : null;
+  state.pilotCellOffset = 0; state.pilotCellFilters = {status: "", subject: ""};
+  $("pilot-filter-form").reset(); resetPilotImport(); updatePermissions();
+  loadPilotReport().catch(reportError);
+});
+$("pilot-refresh").addEventListener("click", () => withBusy($("pilot-refresh"), "Refreshing…", loadPilotReport).catch(reportError));
+$("pilot-plan-form").addEventListener("submit", async (event) => {
+  event.preventDefault(); clearMessage();
+  const button = event.currentTarget.querySelector("button[type='submit']");
+  try {
+    const payload = collectPilotPlan();
+    await withBusy(button, "Registering…", async () => {
+      await api("/api/pilots", {method: "POST", body: payload});
+      $("pilot-plan-form").reset(); renderPilotProfilePreview(); $("pilot-create-panel").open = false;
+      await Promise.all([loadPilots(payload.id), refreshSummaries()]);
+      if (state.audit?.ok !== false) showMessage(`Pilot ${payload.id} registered with its complete asset population, windows and source references. The server retains its registration timing.`);
+    });
+  } catch (error) { reportError(error); }
+});
+$("pilot-filter-form").addEventListener("submit", (event) => {
+  event.preventDefault(); state.pilotCellOffset = 0;
+  state.pilotCellFilters = {status: $("pilot-cell-status").value, subject: $("pilot-cell-subject").value};
+  renderPilotCells();
+});
+$("pilot-previous-page").addEventListener("click", () => { state.pilotCellOffset = Math.max(0, state.pilotCellOffset - 50); renderPilotCells(); });
+$("pilot-next-page").addEventListener("click", () => { state.pilotCellOffset += 50; renderPilotCells(); });
+$("pilot-import-file").addEventListener("change", () => preparePilotImport().catch(reportError));
+$("pilot-import-form").addEventListener("submit", async (event) => {
+  event.preventDefault(); clearMessage();
+  const batch = state.pendingPilotImport;
+  if (!batch || batch.pilotId !== state.selectedPilotId) return;
+  try {
+    await withBusy($("pilot-import-submit"), "Validating…", async () => {
+      const response = await api(`/api/pilots/${encodeURIComponent(batch.pilotId)}/import/csv`, {
+        method: "POST", body: batch.file, contentType: "text/csv", rawBody: true,
+      });
+      if (!Array.isArray(response.items) || response.items.length !== batch.count) throw new Error("The server returned an unexpected receipt count. Inspect retained records before retrying this unchanged file.");
+      const replayed = response.items.filter((item) => item.replayed).length;
+      if (state.selectedPilotId === batch.pilotId) {
+        const result = $("pilot-import-result"); result.replaceChildren(); result.hidden = false;
+        result.append(element("strong", `${response.items.length} receipts returned for ${batch.file.name}`), element("p", `${response.items.length - replayed} new records retained · ${replayed} existing receipts recovered. Missing cohort cells are unchanged until their evidence is submitted.`));
+      }
+      if (state.pendingPilotImport === batch) {
+        state.pendingPilotImport = null; $("pilot-import-file").value = "";
+        $("pilot-import-preview").replaceChildren(); $("pilot-import-preview").hidden = true;
+      }
+      await Promise.all([refreshSummaries(), loadRecords(), state.selectedPilotId === batch.pilotId ? loadPilotReport() : Promise.resolve()]);
+      if (state.audit?.ok !== false) showMessage(`CSV batch retained for pilot ${batch.pilotId}. Its cohort report keeps missing and pending windows separate from observed outcomes.`);
+    });
+  } catch (error) { reportError(error); }
+});
+$("pilot-template").addEventListener("click", () => {
+  const blob = new Blob([pilotTools.CSV_COLUMNS.join(",") + "\r\n"], {type: "text/csv;charset=utf-8"});
+  downloadBlob(blob, "recognition-grid-pilot-template.csv");
+  showMessage("Empty CSV template downloaded. Fill the declared asset windows and explicit values; leave unresolved observations blank.", "info");
+});
+$("pilot-export").addEventListener("click", () => withBusy($("pilot-export"), "Preparing report…", async () => {
+  const id = state.selectedPilotId;
+  if (!id) return;
+  const blob = await api(`/api/pilots/${encodeURIComponent(id)}/report`, {responseKind: "blob"});
+  const safeName = id.replace(/[^A-Za-z0-9_-]/g, "_");
+  downloadBlob(blob, `recognition-grid-pilot-${safeName}-${new Date().toISOString().slice(0, 10)}.json`);
+  showMessage(`Current report for pilot ${id} downloaded without reserializing its JSON. The file retains its generation time, full cohort and evidence checkpoint.`);
+}).catch(reportError));
+
 switchView(location.hash.slice(1));
+renderPilotReport();
 updatePermissions();

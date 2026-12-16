@@ -23,6 +23,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from . import __version__
 from .config import Settings
 from .contracts import CONTRACT_VERSION, ValidationError as ContractError, catalog, evaluate, validate_policy
+from .grid_csv import parse_grid_csv
 from .store import Store, StoreError
 
 
@@ -70,6 +71,20 @@ class BatchInput(StrictModel):
 class ReviewInput(StrictModel):
     decision: Literal["acknowledged", "investigating", "resolved"]
     note: Annotated[str, Field(max_length=500)] = ""
+
+
+class PilotInput(StrictModel):
+    id: Identifier
+    name: Annotated[str, Field(min_length=1, max_length=120)]
+    profile_id: Identifier
+    subjects: Annotated[list[Identifier], Field(min_length=1, max_length=100)]
+    window_start: Annotated[str, Field(min_length=20, max_length=40)]
+    window_end: Annotated[str, Field(min_length=20, max_length=40)]
+    window_seconds: Annotated[int, Field(strict=True, ge=1, le=315_537_897_600)]
+    data_mode: Literal["synthetic", "field"]
+    event_definition: Annotated[str, Field(min_length=1, max_length=500)]
+    forecast_source_id: Identifier
+    observation_source_id: Identifier
 
 
 def _json(value: Any) -> str:
@@ -137,7 +152,11 @@ class RequestBoundary:
                     await reject(413, "body_too_large", "Request exceeds the configured size limit.")
                     return
             media_type = headers.get(b"content-type", b"").split(b";", 1)[0].strip().lower()
-            expected = b"text/csv" if scope.get("path") == "/api/import/csv" else b"application/json"
+            path = scope.get("path", "")
+            csv_path = path == "/api/import/csv" or re.fullmatch(
+                r"/api/pilots/[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}/import/csv", path
+            )
+            expected = b"text/csv" if csv_path else b"application/json"
             if media_type != expected:
                 await reject(415, "content_type", "Use the documented JSON or CSV content type.")
                 return
@@ -277,6 +296,37 @@ def create_app(settings: Settings | None = None, store: Store | None = None) -> 
     @app.post("/api/sources", status_code=201)
     def add_source(payload: SourceInput, actor: Annotated[str, Depends(admin)]):
         return store.add_source(payload.model_dump(), actor)
+
+    @app.get("/api/pilots")
+    def pilots(actor: Annotated[str, Depends(role)]):
+        return {"items": store.list_pilots()}
+
+    @app.post("/api/pilots", status_code=201)
+    def add_pilot(payload: PilotInput, actor: Annotated[str, Depends(admin)]):
+        return store.add_pilot(payload.model_dump(), actor)
+
+    @app.get("/api/pilots/{pilot_id}")
+    def pilot(pilot_id: Identifier, actor: Annotated[str, Depends(role)]):
+        return store.get_pilot(pilot_id)
+
+    @app.get("/api/pilots/{pilot_id}/report")
+    def pilot_report(pilot_id: Identifier, actor: Annotated[str, Depends(role)]):
+        return JSONResponse(store.pilot_report(pilot_id), headers={
+            "Content-Disposition": 'attachment; filename="grid-pilot-report.json"'
+        })
+
+    @app.post("/api/pilots/{pilot_id}/import/csv")
+    async def import_pilot_csv(pilot_id: Identifier, request: Request,
+                               actor: Annotated[str, Depends(writer)]):
+        plan = await run_in_threadpool(store.get_pilot, pilot_id)
+        items = parse_grid_csv(await request.body(), plan)
+        try:
+            parsed = BatchInput.model_validate({"items": items})
+            clean = [item.model_dump(exclude_none=True) for item in parsed.items]
+        except (ValueError, ModelValidationError):
+            raise HTTPException(422, detail="Invalid pilot CSV: use the documented columns and bounded input values.") from None
+        result = await run_in_threadpool(store.ingest_pilot_batch, pilot_id, clean, actor, evaluate)
+        return {"items": result}
 
     @app.get("/api/records")
     def records(actor: Annotated[str, Depends(role)], limit: Annotated[int, Query(ge=1, le=100)] = 50,

@@ -8,6 +8,7 @@
   <title>Recognition Operations</title>
   <link rel="stylesheet" href="/static/styles.css">
   <script src="/static/data.js" defer></script>
+  <script src="/static/pilot-data.js" defer></script>
   <script src="/static/app.js" defer></script>
 </head>
 <body>
@@ -21,6 +22,7 @@
       <p class="sidebar-kicker">Evidence workspace</p>
       <nav class="nav-list" aria-label="Main">
         <a href="#overview" data-view="overview" class="nav-link active" aria-current="page"><span class="nav-symbol" aria-hidden="true">◫</span> Overview</a>
+        <a href="#pilots" data-view="pilots" class="nav-link"><span class="nav-symbol" aria-hidden="true">⌁</span> Power grid pilots</a>
         <a href="#applications" data-view="applications" class="nav-link"><span class="nav-symbol" aria-hidden="true">⌘</span> Applications <span id="nav-app-count" class="nav-count">—</span></a>
         <a href="#records" data-view="records" class="nav-link"><span class="nav-symbol" aria-hidden="true">≡</span> Records &amp; review</a>
         <a href="#setup" data-view="setup" class="nav-link"><span class="nav-symbol" aria-hidden="true">◇</span> Sources &amp; profiles</a>
@@ -66,7 +68,87 @@
             <article class="panel audit-card"><span class="eyebrow">Recorded history</span><h2>Integrity checkpoint</h2><div id="audit-status" class="audit-status"><span class="mini-dot pending" aria-hidden="true"></span><span>Connect to inspect</span></div><dl class="compact-definition"><div><dt>Retained events</dt><dd id="audit-count">—</dd></div><div><dt>Latest commitment</dt><dd><code id="audit-head">—</code></dd></div></dl><p class="field-help">Keep an exported checkpoint outside this server to detect replacement of an entire history. A consistent history does not verify an external measurement.</p><button type="button" id="verify-audit-button" class="button button-secondary" disabled>Verify stored history</button></article>
           </div>
           <article class="panel grid-panel"><div class="panel-heading"><div><span class="eyebrow">Power grid</span><h2>Warning outcomes, kept separate</h2></div><span id="grid-total" class="subtle-label">No evaluated windows yet</span></div><div class="grid-outcomes"><div><strong id="grid-hit">—</strong><span>Warning &amp; outage</span><small>Hit</small></div><div><strong id="grid-missed">—</strong><span>Outage without warning</span><small>Missed warning</small></div><div><strong id="grid-false">—</strong><span>Warning, no outage</span><small>False warning</small></div><div><strong id="grid-quiet">—</strong><span>No warning or outage</span><small>Correct quiet</small></div><div><strong id="grid-pending">—</strong><span>Awaiting outcome</span><small>Excluded from rates</small></div></div><p class="panel-footnote" id="grid-rates">Rates appear only when their denominators contain evaluated records. Missing observations remain pending.</p></article>
+          <p class="pilot-overview-link"><a href="#pilots" class="text-link">Inspect every planned asset and window in Power grid pilots <span aria-hidden="true">→</span></a></p>
           <p class="scope-note">A check reports how supplied evidence compares with a configured rule. Independent measurements and domain review determine whether that evidence supports a field decision.</p>
+        </section>
+
+        <section id="view-pilots" class="view" aria-labelledby="pilots-title" hidden>
+          <div class="page-heading"><div><span class="eyebrow">Power grid pilots</span><h1 id="pilots-title">Every planned window stays visible.</h1><p>Fix the asset population, monitoring windows and source references before interpreting warning outcomes.</p></div></div>
+          <article class="panel pilot-toolbar">
+            <div class="form-field"><label for="pilot-select">Registered pilot</label><select id="pilot-select"><option value="">Connect to load pilot plans</option></select></div>
+            <div class="pilot-toolbar-actions"><button id="pilot-refresh" type="button" class="button button-secondary" disabled>Refresh cohort</button><button id="pilot-export" type="button" class="button button-secondary" disabled>Export report <span aria-hidden="true">↓</span></button></div>
+          </article>
+
+          <details id="pilot-create-panel" class="panel pilot-create-panel">
+            <summary>Register an immutable pilot plan</summary>
+            <p class="field-help">An administrator registers the full population and explicit operating profile. A later change requires a new plan. Registration timing is recorded by the server.</p>
+            <form id="pilot-plan-form"><fieldset id="pilot-plan-fields" disabled>
+              <div class="form-grid pilot-plan-grid">
+                <div class="form-field"><label for="pilot-id">Pilot ID <span class="required-mark" aria-hidden="true">*</span></label><input id="pilot-id" type="text" maxlength="120" pattern="[A-Za-z0-9][A-Za-z0-9_.:-]*" required autocomplete="off" placeholder="A stable pilot reference"></div>
+                <div class="form-field"><label for="pilot-name">Pilot name <span class="required-mark" aria-hidden="true">*</span></label><input id="pilot-name" type="text" maxlength="120" required placeholder="A descriptive monitoring campaign name"></div>
+                <div class="form-field"><label for="pilot-profile">Grid warning operating profile <span class="required-mark" aria-hidden="true">*</span></label><select id="pilot-profile" required><option value="">Create a grid warning profile first</option></select><small class="field-help">The profile fixes minimum lead time and observation-age requirements.</small></div>
+                <div class="form-field"><label for="pilot-data-mode">Declared data mode <span class="required-mark" aria-hidden="true">*</span></label><select id="pilot-data-mode" required><option value="">Select explicitly</option><option value="synthetic">Synthetic controls</option><option value="field">Field data</option></select><small class="field-help">A field-data declaration does not independently verify the source or establish field performance.</small></div>
+                <div class="form-field"><label for="pilot-window-start">Monitoring begins (UTC) <span class="required-mark" aria-hidden="true">*</span></label><input id="pilot-window-start" type="datetime-local" step="1" required></div>
+                <div class="form-field"><label for="pilot-window-end">Monitoring ends (UTC) <span class="required-mark" aria-hidden="true">*</span></label><input id="pilot-window-end" type="datetime-local" step="1" required></div>
+                <div class="form-field"><label for="pilot-window-seconds">Window length in seconds <span class="required-mark" aria-hidden="true">*</span></label><input id="pilot-window-seconds" type="text" inputmode="numeric" pattern="[1-9][0-9]*" required placeholder="An explicit whole number"><small class="field-help">The monitoring interval must contain a whole number of these windows.</small></div>
+                <div class="form-field"><label for="pilot-subjects">Complete asset / subject population <span class="required-mark" aria-hidden="true">*</span></label><textarea id="pilot-subjects" rows="3" required placeholder="One reference per line"></textarea><small class="field-help">Use up to 100 unique pseudonymous references. Every listed asset contributes every planned window; a plan may contain at most 2,000 asset-window cells.</small></div>
+                <div class="form-field"><label for="pilot-forecast-source">Registered forecast source <span class="required-mark" aria-hidden="true">*</span></label><select id="pilot-forecast-source" required><option value="">Register a forecast source first</option></select></div>
+                <div class="form-field"><label for="pilot-observation-source">Independent observation reference <span class="required-mark" aria-hidden="true">*</span></label><select id="pilot-observation-source" required><option value="">Register an observation source first</option></select><small class="field-help">Choose a distinct observation, sensor or report reference. Its independence requires external verification.</small></div>
+                <div class="form-field span-two"><label for="pilot-event-definition">What counts as an outage event? <span class="required-mark" aria-hidden="true">*</span></label><textarea id="pilot-event-definition" rows="3" maxlength="500" required placeholder="State the event criterion, asset scope and observation rule"></textarea></div>
+              </div>
+              <div id="pilot-profile-preview" class="policy-preview" hidden></div>
+              <div class="form-actions"><span class="field-help">Plans registered after monitoring begins are retained with their retrospective registration status.</span><button type="submit" class="button button-primary">Register pilot plan <span aria-hidden="true">→</span></button></div>
+            </fieldset></form>
+          </details>
+
+          <div id="pilot-report-message" class="message info" role="status" aria-live="polite" hidden></div>
+          <article id="pilot-empty" class="panel large-empty"><span class="empty-glyph" aria-hidden="true">⌁</span><h2>Choose a registered pilot</h2><p>A cohort report includes absent records and pending observations, alongside evaluated windows. Missing evidence is never counted as a quiet outcome.</p></article>
+
+          <div id="pilot-report-content" hidden>
+            <article class="panel pilot-plan-summary">
+              <div class="panel-heading"><div><span class="eyebrow">Retained monitoring plan</span><h2 id="pilot-report-title"></h2></div><div id="pilot-plan-badges" class="pilot-badges"></div></div>
+              <p id="pilot-event-summary" class="pilot-event-summary"></p>
+              <dl id="pilot-plan-details" class="detail-definition pilot-details"></dl>
+              <details class="format-help"><summary>Inspect the complete registered population and commitments</summary><p id="pilot-population"></p><dl id="pilot-commitments" class="compact-definition"></dl></details>
+            </article>
+
+            <div class="pilot-metric-grid" aria-label="Full registered cohort">
+              <article class="metric-card"><span class="metric-label">Planned cells</span><strong id="pilot-count-planned">—</strong><span class="metric-caption">Every registered asset × window</span></article>
+              <article class="metric-card"><span class="metric-label">Due cells</span><strong id="pilot-count-due">—</strong><span class="metric-caption">Window has ended at report time</span></article>
+              <article class="metric-card"><span class="metric-label">Evaluated</span><strong id="pilot-count-evaluated">—</strong><span class="metric-caption">Due cells with complete admissible evidence</span></article>
+              <article class="metric-card"><span class="metric-label">Missing records</span><strong id="pilot-count-missing">—</strong><span class="metric-caption">Due cells without a retained record</span></article>
+              <article class="metric-card"><span class="metric-label">Pending evidence</span><strong id="pilot-count-pending">—</strong><span class="metric-caption">Retained but unresolved, including future windows</span></article>
+              <article class="metric-card"><span class="metric-label">Scheduled</span><strong id="pilot-count-scheduled">—</strong><span class="metric-caption">Future cells without a retained record</span></article>
+            </div>
+            <p class="summary-scope">Due is an independent count. Missing, pending and mismatched cells contribute no observed outcome.</p>
+
+            <article class="panel pilot-outcome-panel">
+              <div class="panel-heading"><div><span class="eyebrow">Evaluated due windows</span><h2>Four outcomes, explicit denominators</h2></div><span id="pilot-generated-at" class="subtle-label"></span></div>
+              <div class="grid-outcomes pilot-outcomes"><div><strong id="pilot-outcome-hit">—</strong><span>Warning &amp; outage</span><small>Hit</small></div><div><strong id="pilot-outcome-missed_warning">—</strong><span>Outage without warning</span><small>Missed warning</small></div><div><strong id="pilot-outcome-false_warning">—</strong><span>Warning, no outage</span><small>False warning</small></div><div><strong id="pilot-outcome-correct_quiet">—</strong><span>No warning or outage</span><small>Correct quiet</small></div></div>
+              <div class="pilot-ratio-grid"><div><span>Due-cell coverage</span><strong id="pilot-ratio-coverage">—</strong><code id="pilot-fraction-coverage">—</code><small>Evaluated / all due cells</small></div><div><span>Warning precision</span><strong id="pilot-ratio-precision">—</strong><code id="pilot-fraction-precision">—</code><small>Hits / evaluated warnings</small></div><div><span>Outage recall</span><strong id="pilot-ratio-recall">—</strong><code id="pilot-fraction-recall">—</code><small>Hits / evaluated outages</small></div></div>
+              <p class="panel-footnote">Precision and recall describe the evaluated subset. Coverage shows how much of the declared due population that subset represents. A zero denominator remains undefined.</p>
+            </article>
+
+            <div class="setup-grid pilot-evidence-grid">
+              <article class="panel"><div class="panel-heading"><div><span class="eyebrow">Evidence gaps</span><h2>Excluded from outcomes</h2></div></div><dl id="pilot-exclusions" class="compact-definition"></dl><p class="field-help">Policy, source and conflicting-cell findings stay visible for review. Resolving them requires retained evidence; they are never silently treated as no outage.</p></article>
+              <article class="panel"><div class="panel-heading"><div><span class="eyebrow">Interpretation gates</span><h2>What the current report supports</h2></div></div><ul id="pilot-gates" class="pilot-gates"></ul><p class="field-help">Independent source truth and field performance remain open validation requirements. Synthetic controls and retrospective records retain those labels.</p></article>
+            </div>
+
+            <article class="panel pilot-cell-panel">
+              <div class="panel-heading"><div><span class="eyebrow">Complete registered population</span><h2>Asset and window register</h2></div><span id="pilot-cell-count" class="subtle-label"></span></div>
+              <form id="pilot-filter-form" class="filter-bar"><div class="form-field"><label for="pilot-cell-status">Cell state</label><select id="pilot-cell-status"><option value="">All cells</option><option value="missing">Missing record</option><option value="pending">Pending evidence</option><option value="evaluated">Evaluated</option><option value="scheduled">Scheduled</option><option value="policy_mismatch">Policy mismatch</option><option value="source_mismatch">Source mismatch</option><option value="conflict">Conflicting records</option></select></div><div class="form-field"><label for="pilot-cell-subject">Asset reference contains</label><input id="pilot-cell-subject" type="search" autocomplete="off" placeholder="Filter this table"></div><button type="submit" class="button button-secondary">Filter table</button></form>
+              <p class="field-help">These filters affect the table only. All counts and rates above use the full registered cohort.</p>
+              <div class="table-scroll"><table class="pilot-cells"><thead><tr><th scope="col">Asset / subject</th><th scope="col">Window (UTC)</th><th scope="col">Due</th><th scope="col">Cell state</th><th scope="col">Observed outcome</th><th scope="col">Retained evidence</th></tr></thead><tbody id="pilot-cells-body"></tbody></table></div>
+              <div class="pagination"><span id="pilot-pagination-label">No cells loaded</span><div><button id="pilot-previous-page" type="button" class="button button-quiet" disabled>← Previous</button><button id="pilot-next-page" type="button" class="button button-quiet" disabled>Next →</button></div></div>
+            </article>
+          </div>
+
+          <article class="panel pilot-import-panel">
+            <div class="panel-heading"><div><span class="eyebrow">Pilot-bound ingestion</span><h2>Import warning and observation records</h2></div><button id="pilot-template" type="button" class="button button-secondary">Empty CSV template <span aria-hidden="true">↓</span></button></div>
+            <p class="field-help">Choose a registered pilot, then preview a CSV batch of at most 100 records. The plan binds the profile and required source references. Missing rows remain visible as missing cells.</p>
+            <form id="pilot-import-form"><fieldset id="pilot-import-fields" disabled><div class="form-field"><label for="pilot-import-file">CSV file <span class="required-mark" aria-hidden="true">*</span></label><input id="pilot-import-file" type="file" accept=".csv,text/csv" required><small class="field-help">Maximum 1 MiB. Use stable request IDs. Booleans are literal true/false; an unresolved observation stays blank, with observation_complete=false.</small></div><div id="pilot-import-preview" class="import-preview" hidden></div><details class="format-help"><summary>Columns, timestamps and completion records</summary><p>Required: <code>request_id,subject,occurred_at,forecast_window_start,forecast_window_end,warning_issued_at,prediction,observation,observed_at,observation_complete</code>. Optional: <code>supersedes,sources_json</code>.</p><p>Use explicit timezone offsets in CSV timestamps. A completion references its original record using <code>supersedes</code> and preserves the original forecast-window and warning timestamps exactly. Keep the original prediction unchanged.</p><p>A blank prediction is rejected. Blank observation or observation time does not mean no outage. Additional source IDs belong in a quoted JSON array in <code>sources_json</code>.</p></details><div class="form-actions"><span class="field-help">The original CSV bytes are submitted. A rejected batch retains none of its records.</span><button id="pilot-import-submit" type="submit" class="button button-primary" disabled>Validate &amp; import into pilot</button></div></fieldset></form>
+            <div id="pilot-import-result" class="import-result" aria-live="polite" hidden></div>
+          </article>
         </section>
 
         <section id="view-applications" class="view" aria-labelledby="applications-title" hidden>

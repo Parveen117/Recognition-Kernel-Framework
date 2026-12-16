@@ -13,12 +13,13 @@ of the entire database. An archive of this database alone is not such an anchor.
 from __future__ import annotations
 
 from collections import Counter
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from copy import deepcopy
 from datetime import datetime, timezone
 import hashlib
 import json
 import math
+import errno
 import os
 from pathlib import Path
 import re
@@ -27,7 +28,7 @@ from typing import Any, Callable, Iterator
 import uuid
 
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 APPLICATION_ID = 0x524B4F50
 ZERO_HASH = "0" * 64
 STATUSES = {"accepted", "needs_review", "insufficient_evidence"}
@@ -38,18 +39,22 @@ SOURCE_KINDS = {
 }
 _ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}\Z")
 _SHA256 = re.compile(r"[0-9a-f]{64}\Z")
-_KINDS = {
+_KINDS_V1 = {
     "profile.created": "profiles", "source.created": "sources",
     "record.ingested": "records", "review.recorded": "reviews",
 }
-_ENTITY_COLUMNS = {
+_ENTITY_COLUMNS_V1 = {
     "profiles": ("id", "app_id", "created_at"),
     "sources": ("id", "kind", "subject", "created_at"),
     "records": ("id", "app_id", "profile_id", "subject", "occurred_at",
                 "received_at", "request_id", "payload_digest", "supersedes"),
     "reviews": ("id", "record_id", "decision", "created_at"),
 }
-_SCHEMA = (
+_KINDS = {**_KINDS_V1, "pilot.created": "pilots"}
+_ENTITY_COLUMNS = {**_ENTITY_COLUMNS_V1, "pilots": (
+    "id", "profile_id", "forecast_source_id", "observation_source_id", "created_at", "plan_digest",
+)}
+_SCHEMA_V1 = (
     """CREATE TABLE audit_events (
         seq INTEGER PRIMARY KEY, kind TEXT NOT NULL, entity_id TEXT NOT NULL,
         actor TEXT NOT NULL, created_at TEXT NOT NULL, previous_hash TEXT NOT NULL,
@@ -85,6 +90,16 @@ _SCHEMA = (
     "CREATE INDEX records_status ON records(status, audit_seq)",
     "CREATE INDEX reviews_record ON reviews(record_id, audit_seq)",
 )
+_PILOT_SCHEMA = (
+    """CREATE TABLE pilots (
+        id TEXT PRIMARY KEY, profile_id TEXT NOT NULL REFERENCES profiles(id),
+        forecast_source_id TEXT NOT NULL REFERENCES sources(id),
+        observation_source_id TEXT NOT NULL REFERENCES sources(id),
+        created_at TEXT NOT NULL, plan_digest TEXT NOT NULL,
+        audit_seq INTEGER NOT NULL UNIQUE REFERENCES audit_events(seq),
+        data TEXT NOT NULL)""",
+)
+_SCHEMA = _SCHEMA_V1 + _PILOT_SCHEMA
 
 
 class StoreError(ValueError):
@@ -191,6 +206,46 @@ def _actor(actor: str, allowed: set[str]) -> str:
     return actor
 
 
+def _guards(connection: sqlite3.Connection, tables) -> None:
+    for table in tables:
+        for operation in ("UPDATE", "DELETE"):
+            connection.execute(
+                f"CREATE TRIGGER {table}_no_{operation.lower()} BEFORE {operation} "
+                f"ON {table} BEGIN SELECT RAISE(ABORT, 'immutable evidence'); END"
+            )
+
+
+def _checkpoint_arguments(expected_count, expected_head) -> None:
+    if expected_count is not None and (type(expected_count) is not int or expected_count < 0):
+        raise ValidationError("Use a nonnegative checkpoint count.", "invalid_checkpoint")
+    if expected_head is not None and (not isinstance(expected_head, str) or not _SHA256.fullmatch(expected_head)):
+        raise ValidationError("Use a SHA-256 checkpoint head.", "invalid_checkpoint")
+
+
+def _pilot_call(operation, *args):
+    from .pilots import PilotError
+    try:
+        return operation(*args)
+    except PilotError as error:
+        raise ValidationError(str(error), error.code, field=error.field) from None
+
+
+def _sync_directory(directory: Path) -> bool:
+    if not hasattr(os, "O_DIRECTORY"):
+        return False
+    descriptor = os.open(directory, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        try:
+            os.fsync(descriptor)
+            return True
+        except OSError as error:
+            if error.errno in {errno.EINVAL, errno.ENOTSUP}:
+                return False
+            raise
+    finally:
+        os.close(descriptor)
+
+
 def _prepare_file(path: Path, *, exclusive: bool = False) -> bool:
     """Secure new paths without changing permissions on pre-existing paths."""
     missing = []
@@ -263,14 +318,12 @@ class Store:
             if version == 0 and application == 0 and not tables:
                 for statement in _SCHEMA:
                     connection.execute(statement)
-                for table in (*_ENTITY_COLUMNS, "record_sources", "audit_events"):
-                    for operation in ("UPDATE", "DELETE"):
-                        connection.execute(
-                            f"CREATE TRIGGER {table}_no_{operation.lower()} BEFORE {operation} "
-                            f"ON {table} BEGIN SELECT RAISE(ABORT, 'immutable evidence'); END"
-                        )
+                _guards(connection, (*_ENTITY_COLUMNS, "record_sources", "audit_events"))
                 connection.execute(f"PRAGMA application_id = {APPLICATION_ID}")
                 connection.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
+            elif version == 1 and application == APPLICATION_ID:
+                raise IntegrityError("Schema 1 requires an explicit verified-backup migration before this service opens it.",
+                                     "migration_required")
             elif version != SCHEMA_VERSION or application != APPLICATION_ID:
                 raise IntegrityError("The database schema is not supported.", "unsupported_schema")
             connection.commit()
@@ -279,6 +332,92 @@ class Store:
             raise
         finally:
             connection.close()
+
+    @staticmethod
+    def _upgrade_schema_1(connection: sqlite3.Connection) -> None:
+        for statement in _PILOT_SCHEMA:
+            connection.execute(statement)
+        _guards(connection, ("pilots",))
+        connection.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
+
+    @classmethod
+    def migrate(cls, path: str | Path, backup_destination: str | Path, *,
+                expected_version: int = 1, expected_count: int | None = None,
+                expected_head: str | None = None) -> dict:
+        """Explicit additive v1→v2 migration with a verified, exclusive backup.
+
+        A reserved write lock excludes other writers during verification, backup
+        and DDL. A separate read-only connection copies the committed v1 snapshot;
+        backing up the connection's own open write transaction would block.
+        The old ledger is not appended, rewritten or rehashed by migration.
+        """
+        if type(expected_version) is not int or expected_version != 1:
+            raise ValidationError("Only an explicitly expected schema 1 database can be migrated.", "invalid_migration_version")
+        _checkpoint_arguments(expected_count, expected_head)
+        source = Path(path).absolute()
+        target = Path(backup_destination).absolute()
+        if source.is_symlink() or not source.is_file():
+            raise UnavailableError("Use an existing regular database file.", "storage_unavailable")
+        migrating = object.__new__(cls)
+        migrating.path = source
+        connection = None
+        backup_created = backup_verified = False
+        try:
+            connection = migrating._connect()
+            connection.execute("BEGIN IMMEDIATE")
+            if (connection.execute("PRAGMA user_version").fetchone()[0] != expected_version
+                    or connection.execute("PRAGMA application_id").fetchone()[0] != APPLICATION_ID):
+                raise IntegrityError("The source database is not the explicitly expected schema 1 application.", "unsupported_schema")
+            verified = cls._verify(connection, expected_count, expected_head, schema_version=1)
+            if not verified["ok"]:
+                raise IntegrityError("The schema 1 ledger failed verification; migration is disabled.", "ledger_integrity_failed")
+            checkpoint = {"count": verified["count"], "head": verified["head"]}
+            backup_created = _prepare_file(target, exclusive=True)
+            with closing(sqlite3.connect(source.as_uri() + "?mode=ro", uri=True, timeout=5.0)) as copy_source:
+                with closing(sqlite3.connect(target, timeout=5.0, isolation_level=None)) as backup:
+                    backup.row_factory = sqlite3.Row
+                    backup.execute("PRAGMA synchronous = FULL")
+                    copy_source.backup(backup)
+                    backup.execute("BEGIN")
+                    checked = cls._verify(backup, checkpoint["count"], checkpoint["head"], schema_version=1)
+                    if not checked["ok"]:
+                        raise IntegrityError("The migration backup failed verification.", "backup_integrity_failed")
+                    backup.commit()
+            with target.open("rb") as durable_backup:
+                os.fsync(durable_backup.fileno())
+            directory_synced = _sync_directory(target.parent)
+            backup_verified = True
+            cls._upgrade_schema_1(connection)
+            after = cls._verify(connection, checkpoint["count"], checkpoint["head"])
+            if not after["ok"]:
+                raise IntegrityError("The additive migration did not preserve the verified evidence checkpoint.", "migration_verification_failed")
+            connection.commit()
+            return {"from_version": 1, "to_version": SCHEMA_VERSION,
+                    "backup": {"path": str(target), "bytes": target.stat().st_size,
+                               "schema_version": 1, "directory_synced": directory_synced,
+                               "checkpoint": checkpoint},
+                    "checkpoint": checkpoint}
+        except StoreError:
+            if connection is not None:
+                connection.rollback()
+            raise
+        except (sqlite3.Error, OSError):
+            if connection is not None:
+                connection.rollback()
+            raise UnavailableError("Migration could not complete. The source transaction was rolled back; retain any verified backup.",
+                                   "migration_unavailable") from None
+        except BaseException:
+            if connection is not None:
+                connection.rollback()
+            raise
+        finally:
+            if connection is not None:
+                connection.close()
+            if backup_created and not backup_verified:
+                try:
+                    target.unlink(missing_ok=True)
+                except OSError:
+                    pass
 
     @contextmanager
     def _transaction(self, *, write: bool = False) -> Iterator[sqlite3.Connection]:
@@ -409,6 +548,55 @@ class Store:
     def list_sources(self) -> list[dict]:
         return self._list_entities("sources")
 
+    def add_pilot(self, plan: dict, actor: str) -> dict:
+        from .pilots import create_plan, normalize_plan
+        _actor(actor, {"admin"})
+        requested = _pilot_call(normalize_plan, _copy(plan))
+        with self._transaction(write=True) as connection:
+            found = connection.execute("SELECT data FROM profiles WHERE id=?", (requested["profile_id"],)).fetchone()
+            profile = json.loads(found["data"]) if found else None
+            sources = {row["id"]: json.loads(row["data"]) for row in connection.execute("SELECT id,data FROM sources")}
+            value = _pilot_call(create_plan, requested, profile, sources, self._now(), actor)
+            self._insert(connection, "pilot.created", value)
+        return value
+
+    @staticmethod
+    def _pilot(connection: sqlite3.Connection, pilot_id: str) -> dict:
+        row = connection.execute("SELECT data FROM pilots WHERE id=?", (pilot_id,)).fetchone()
+        if row is None:
+            raise NotFoundError("The pilot plan does not exist.", "pilot_not_found")
+        return json.loads(row["data"])
+
+    def list_pilots(self) -> list[dict]:
+        with self._transaction() as connection:
+            if not self._verify(connection)["ok"]:
+                raise IntegrityError("The evidence ledger failed verification.", "ledger_integrity_failed")
+            return [json.loads(row["data"]) for row in connection.execute("SELECT data FROM pilots ORDER BY audit_seq")]
+
+    def get_pilot(self, pilot_id: str) -> dict:
+        _identifier(pilot_id, "pilot_id")
+        with self._transaction() as connection:
+            if not self._verify(connection)["ok"]:
+                raise IntegrityError("The evidence ledger failed verification.", "ledger_integrity_failed")
+            return self._pilot(connection, pilot_id)
+
+    def pilot_report(self, pilot_id: str, *, expected_count: int | None = None,
+                     expected_head: str | None = None) -> dict:
+        from .pilots import PilotError, build_report
+        _identifier(pilot_id, "pilot_id")
+        _checkpoint_arguments(expected_count, expected_head)
+        with self._transaction() as connection:
+            verified = self._verify(connection, expected_count, expected_head)
+            if not verified["ok"]:
+                raise IntegrityError("The evidence ledger or requested checkpoint failed verification.", "ledger_integrity_failed")
+            plan = self._pilot(connection, pilot_id)
+            records = [json.loads(row["data"]) for row in connection.execute("SELECT data FROM records ORDER BY audit_seq")]
+            checkpoint = {"count": verified["count"], "head": verified["head"]}
+            try:
+                return build_report(plan, records, self._now(), checkpoint)
+            except (PilotError, TypeError, KeyError, AttributeError):
+                raise IntegrityError("The retained pilot history cannot form a consistent report.", "pilot_history_invalid") from None
+
     @staticmethod
     def _envelope(payload: dict) -> dict:
         value = _fields(payload, {"app_id", "profile_id", "subject", "occurred_at", "sources", "inputs"},
@@ -522,6 +710,29 @@ class Store:
             return [self._ingest(connection, payload, key, actor, evaluator, now)
                     for payload, key in checked]
 
+    def ingest_pilot_batch(self, pilot_id: str, items: list[dict], actor: str, evaluator: Callable) -> list[dict]:
+        """Atomic ordinary ingestion constrained to one immutable pilot plan."""
+        from .pilots import validate_envelope
+        _actor(actor, {"admin", "operator"})
+        _identifier(pilot_id, "pilot_id")
+        if not isinstance(items, list) or not 1 <= len(items) <= 100:
+            raise ValidationError("A batch must contain 1 to 100 items.", "invalid_batch")
+        checked = []
+        for item in items:
+            value = _fields(item, {"payload", "request_id"})
+            checked.append((self._envelope(value["payload"]), _identifier(value["request_id"], "request_id")))
+        with self._transaction(write=True) as connection:
+            plan, now = self._pilot(connection, pilot_id), self._now()
+            for payload, _ in checked:
+                _pilot_call(validate_envelope, plan, payload)
+            results = []
+            for payload, key in checked:
+                result = self._ingest(connection, payload, key, actor, evaluator, now)
+                # Existing idempotent records must satisfy the same source gate.
+                _pilot_call(validate_envelope, plan, result["record"], result["record"]["result"])
+                results.append(result)
+            return results
+
     def get_record(self, record_id: str) -> dict:
         _identifier(record_id, "record_id")
         with self._transaction() as connection:
@@ -604,14 +815,20 @@ class Store:
 
     @staticmethod
     def _verify(connection: sqlite3.Connection, expected_count: int | None = None,
-                expected_head: str | None = None) -> dict:
+                expected_head: str | None = None, *, schema_version: int = SCHEMA_VERSION) -> dict:
         errors = []
         previous = ZERO_HASH
         count = 0
-        expected = {table: {} for table in _ENTITY_COLUMNS}
-        if (connection.execute("PRAGMA user_version").fetchone()[0] != SCHEMA_VERSION
+        entity_columns = _ENTITY_COLUMNS_V1 if schema_version == 1 else _ENTITY_COLUMNS
+        kinds = _KINDS_V1 if schema_version == 1 else _KINDS
+        expected = {table: {} for table in entity_columns}
+        if (connection.execute("PRAGMA user_version").fetchone()[0] != schema_version
                 or connection.execute("PRAGMA application_id").fetchone()[0] != APPLICATION_ID):
             errors.append("schema_identity_mismatch")
+        tables = {row[0] for row in connection.execute(
+            "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")}
+        if tables != set(entity_columns) | {"record_sources", "audit_events"}:
+            errors.append("schema_table_mismatch")
         for row in connection.execute("SELECT * FROM audit_events ORDER BY seq"):
             count += 1
             try:
@@ -628,11 +845,11 @@ class Store:
                     errors.append(f"event_chain_mismatch:{count}")
                 previous = event["hash"]
                 entity = event["entity"]
-                if (event["kind"] not in _KINDS or entity["id"] != event["entity_id"]
+                if (event["kind"] not in kinds or entity["id"] != event["entity_id"]
                         or entity["actor"] != event["actor"]
                         or entity.get("created_at", entity.get("received_at")) != event["created_at"]):
                     raise ValueError
-                table = _KINDS[event["kind"]]
+                table = kinds[event["kind"]]
                 if entity["id"] in expected[table]:
                     errors.append(f"duplicate_audited_entity:{count}")
                 expected[table][entity["id"]] = (event["seq"], entity)
@@ -640,7 +857,7 @@ class Store:
                 errors.append(f"invalid_event:{count}")
                 previous = row["hash"]
         actual = {}
-        for table, columns in _ENTITY_COLUMNS.items():
+        for table, columns in entity_columns.items():
             actual[table] = {}
             for row in connection.execute(f"SELECT * FROM {table}"):
                 try:
@@ -674,6 +891,13 @@ class Store:
                 errors.append("invalid_record_references")
         if links != {tuple(row) for row in connection.execute("SELECT record_id,source_id,position FROM record_sources")}:
             errors.append("source_link_projection_mismatch")
+        if schema_version == 2:
+            from .pilots import PilotError, validate_stored_plan
+            for plan in actual["pilots"].values():
+                try:
+                    validate_stored_plan(plan, actual["profiles"].get(plan["profile_id"]), actual["sources"])
+                except (PilotError, TypeError, KeyError, AttributeError):
+                    errors.append("pilot_contract_mismatch")
         if connection.execute("PRAGMA foreign_key_check").fetchone():
             errors.append("foreign_key_mismatch")
         if expected_count is not None and count != expected_count:
@@ -686,10 +910,7 @@ class Store:
                 "external_checkpoint_checked": expected_count is not None or expected_head is not None}
 
     def verify(self, expected_count: int | None = None, expected_head: str | None = None) -> dict:
-        if expected_count is not None and (type(expected_count) is not int or expected_count < 0):
-            raise ValidationError("Use a nonnegative checkpoint count.", "invalid_checkpoint")
-        if expected_head is not None and (not isinstance(expected_head, str) or not _SHA256.fullmatch(expected_head)):
-            raise ValidationError("Use a SHA-256 checkpoint head.", "invalid_checkpoint")
+        _checkpoint_arguments(expected_count, expected_head)
         try:
             with self._transaction() as connection:
                 return self._verify(connection, expected_count, expected_head)

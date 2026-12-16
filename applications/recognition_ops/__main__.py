@@ -29,6 +29,18 @@ def main(argv=None) -> int:
     verify.add_argument("--db", required=True, type=Path)
     verify.add_argument("--expected-count", type=int)
     verify.add_argument("--expected-head")
+    migrate = commands.add_parser("migrate", help="Explicitly back up and upgrade a supported older database")
+    migrate.add_argument("--db", required=True, type=Path)
+    migrate.add_argument("--backup", required=True, type=Path)
+    migrate.add_argument("--expected-version", type=int, choices=[1], default=1)
+    migrate.add_argument("--expected-count", type=int)
+    migrate.add_argument("--expected-head")
+    pilot_report = commands.add_parser("pilot-report", help="Export a complete-cohort report from retained evidence")
+    pilot_report.add_argument("--db", required=True, type=Path)
+    pilot_report.add_argument("--pilot-id", required=True)
+    pilot_report.add_argument("--output", required=True, type=Path)
+    pilot_report.add_argument("--expected-count", type=int)
+    pilot_report.add_argument("--expected-head")
     for command in ("backup", "export"):
         sub = commands.add_parser(command)
         sub.add_argument("--db", required=True, type=Path)
@@ -60,6 +72,11 @@ def main(argv=None) -> int:
         if not args.db.is_file():
             raise ValueError("Database does not exist; inspection will not create one.")
         from .store import Store
+        if args.command == "migrate":
+            result = Store.migrate(args.db, args.backup, expected_version=args.expected_version,
+                                   expected_count=args.expected_count, expected_head=args.expected_head)
+            print(json.dumps(result, ensure_ascii=False, allow_nan=False, sort_keys=True))
+            return 0
         store = Store(args.db)
         if args.command == "verify":
             result = store.verify(expected_count=args.expected_count, expected_head=args.expected_head)
@@ -76,6 +93,11 @@ def main(argv=None) -> int:
         elif args.command == "export":
             private_write(args.output, json.dumps(store.export(), ensure_ascii=False, allow_nan=False, sort_keys=True, indent=2) + "\n")
             print(f"Exported retained evidence to {args.output}.")
+        elif args.command == "pilot-report":
+            private_write(args.output, json.dumps(store.pilot_report(args.pilot_id,
+                                                 expected_count=args.expected_count, expected_head=args.expected_head), ensure_ascii=False,
+                                                 allow_nan=False, sort_keys=True, indent=2) + "\n")
+            print(f"Exported complete-cohort report to {args.output}.")
         return 0
     except (ValueError, OSError) as exc:
         # Configuration and store errors are safe messages. Never print environment.

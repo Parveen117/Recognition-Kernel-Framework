@@ -10,9 +10,11 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest.mock import patch
 
 from .contracts import evaluate
 from .store import ConflictError, IntegrityError, NotFoundError, Store, StoreError, ValidationError
+from .test_pilots import AFTER, BEFORE, grid_record, pilot_plan, pilot_references
 
 
 def storage_evaluator(envelope, profile, context):
@@ -399,6 +401,250 @@ class StoreTests(unittest.TestCase):
         link.symlink_to(self.store.path)
         with self.assertRaises(StoreError):
             Store(link)
+
+
+class PilotStoreTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.now = BEFORE
+        self.store = Store(self.root / "current.sqlite3", clock=lambda: self.now)
+        profile, sources = pilot_references()
+        profile["policy"]["max_observation_age_seconds"] = 86400
+        self.store.add_profile(profile, "admin")
+        for source in sources.values():
+            self.store.add_source({key: source[key] for key in ("id", "kind", "reference", "digest", "subject")}, "admin")
+        self.plan = self.store.add_pilot(pilot_plan(), "admin")
+        self.now = AFTER
+
+    @staticmethod
+    def payload(**changes):
+        record = grid_record(**changes)
+        return {key: record[key] for key in ("app_id", "profile_id", "subject", "occurred_at", "sources", "inputs")}
+
+    def batch(self, items):
+        return self.store.ingest_pilot_batch(self.plan["id"], items, "operator", evaluate)
+
+    def test_pilot_is_durable_immutable_audited_and_source_bound(self):
+        self.assertEqual(Store(self.store.path).get_pilot(self.plan["id"]), self.plan)
+        self.assertEqual(self.store.list_pilots(), [self.plan])
+        self.assertEqual(self.store.export()["pilots"], [self.plan])
+        self.assertEqual(self.store.export()["events"][-1]["kind"], "pilot.created")
+        with self.assertRaises(ConflictError):
+            self.store.add_pilot(pilot_plan(name="Replacement"), "admin")
+        with self.assertRaises(StoreError):
+            self.store.add_pilot(pilot_plan(id="other"), "operator")
+        with sqlite3.connect(self.store.path) as connection:
+            self.assertEqual(connection.execute("PRAGMA user_version").fetchone()[0], 2)
+            for statement in ("UPDATE pilots SET plan_digest='changed'", "DELETE FROM pilots"):
+                with self.assertRaises(sqlite3.IntegrityError):
+                    connection.execute(statement)
+        with self.assertRaises(ValidationError):
+            self.store.add_pilot(pilot_plan(id="bad-source", forecast_source_id="other-source"), "admin")
+
+    def test_pilot_batches_are_atomic_and_replays_preserve_checkpoint(self):
+        before = self.store.verify()
+        first = {"request_id": "first", "payload": self.payload()}
+        invalid = {"request_id": "outside", "payload": self.payload(subject="outside-asset")}
+        with self.assertRaises(ValidationError):
+            self.batch([first, invalid])
+        self.assertEqual(self.store.verify(), before)
+        valid = self.batch([first])[0]
+        checkpoint = self.store.verify()
+        replayed = self.batch([first])[0]
+        self.assertEqual(replayed["record"]["id"], valid["record"]["id"])
+        self.assertTrue(replayed["replayed"])
+        self.assertEqual(self.store.verify(), checkpoint)
+        report = self.store.pilot_report(self.plan["id"])
+        self.assertEqual((report["counts"]["evaluated"], report["counts"]["missing"]), (1, 3))
+        self.assertEqual(report["checkpoint"], {"count": checkpoint["count"], "head": checkpoint["head"]})
+
+    def test_ordinary_idempotent_record_with_missing_pilot_source_is_rejected_by_pilot_gate(self):
+        payload = self.payload()
+        payload["sources"] = ["forecast-feed"]
+        self.store.ingest(payload, "ordinary", "operator", evaluate)
+        checkpoint = self.store.verify()
+        with self.assertRaises(ValidationError) as error:
+            self.batch([{"request_id": "ordinary", "payload": payload}])
+        self.assertEqual(error.exception.code, "pilot_observation_source_missing")
+        self.assertEqual(self.store.verify(), checkpoint)
+        report = self.store.pilot_report(self.plan["id"])
+        self.assertEqual((report["counts"]["source_mismatch"], report["counts"]["evaluated"]), (1, 0))
+
+    def test_corrupted_plan_blocks_reports_lists_and_new_writes(self):
+        changed = {**self.plan, "subjects": ["asset-1"]}
+        with sqlite3.connect(self.store.path) as connection:
+            connection.execute("DROP TRIGGER pilots_no_update")
+            connection.execute("UPDATE pilots SET data=? WHERE id=?",
+                               (json.dumps(changed, sort_keys=True, separators=(",", ":")), self.plan["id"]))
+        verification = self.store.verify()
+        self.assertFalse(verification["ok"])
+        self.assertIn("pilot_contract_mismatch", verification["errors"])
+        for operation in (lambda: self.store.pilot_report(self.plan["id"]), self.store.list_pilots,
+                          lambda: self.store.get_pilot(self.plan["id"]),
+                          lambda: self.batch([{"request_id": "new", "payload": self.payload()}])):
+            with self.assertRaises(IntegrityError):
+                operation()
+
+    def test_external_checkpoint_detects_consistent_truncation_while_population_stays_fixed(self):
+        record = self.batch([{"request_id": "last", "payload": self.payload()}])[0]["record"]
+        checkpoint = self.store.verify()
+        with sqlite3.connect(self.store.path) as connection:
+            for table in ("record_sources", "records", "audit_events"):
+                connection.execute(f"DROP TRIGGER {table}_no_delete")
+            connection.execute("DELETE FROM record_sources WHERE record_id=?", (record["id"],))
+            connection.execute("DELETE FROM records WHERE id=?", (record["id"],))
+            connection.execute("DELETE FROM audit_events WHERE seq=?", (checkpoint["count"],))
+        report = self.store.pilot_report(self.plan["id"])
+        self.assertEqual((report["counts"]["planned"], report["counts"]["missing"]), (4, 4))
+        with self.assertRaises(IntegrityError):
+            self.store.pilot_report(self.plan["id"], expected_count=checkpoint["count"], expected_head=checkpoint["head"])
+
+    def test_report_and_checkpoint_use_one_snapshot_during_concurrent_ingestion(self):
+        self.batch([{"request_id": "first", "payload": self.payload()}])
+        checkpoint = self.store.verify()
+        writer = Store(self.store.path, clock=lambda: AFTER)
+        entered_evaluator = threading.Event()
+        future = None
+
+        def evaluator(*args):
+            entered_evaluator.set()
+            return evaluate(*args)
+
+        with ThreadPoolExecutor(max_workers=1) as executor:
+            def report_clock():
+                nonlocal future
+                future = executor.submit(writer.ingest, self.payload(subject="asset-2"), "concurrent", "operator", evaluator)
+                self.assertTrue(entered_evaluator.wait(3), "Concurrent writer did not reach its transaction")
+                return AFTER
+
+            self.store.clock = report_clock
+            report = self.store.pilot_report(self.plan["id"])
+            self.store.clock = lambda: AFTER
+            future.result(timeout=3)
+        self.assertEqual(report["counts"]["evaluated"], 1)
+        self.assertEqual(report["checkpoint"], {"count": checkpoint["count"], "head": checkpoint["head"]})
+        self.assertEqual(self.store.pilot_report(self.plan["id"])["counts"]["evaluated"], 2)
+        self.assertNotEqual(self.store.verify()["head"], report["checkpoint"]["head"])
+
+
+class MigrationTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.path = self.root / "schema1.sqlite3"
+        self.backup = self.root / "private-backup" / "schema1.sqlite3"
+        self.create_schema1()
+
+    def create_schema1(self):
+        # The predecessor table statements are retained independently of the
+        # additive pilot DDL. Populate actual immutable, hash-linked v1 rows.
+        from .store import APPLICATION_ID, _ENTITY_COLUMNS_V1, _SCHEMA_V1, _canonical, _guards
+        profile, sources = pilot_references()
+        profile = {**profile, "actor": "admin", "created_at": BEFORE}
+        record = grid_record()
+        envelope = Store._envelope({key: record[key] for key in ("app_id", "profile_id", "subject", "occurred_at", "sources", "inputs")})
+        record.update(envelope)
+        record.update(request_id="old-request", payload_digest=hashlib.sha256(_canonical(envelope).encode()).hexdigest())
+        with sqlite3.connect(self.path) as connection:
+            connection.row_factory = sqlite3.Row
+            connection.execute("PRAGMA foreign_keys=ON")
+            for statement in _SCHEMA_V1:
+                connection.execute(statement)
+            _guards(connection, (*_ENTITY_COLUMNS_V1, "record_sources", "audit_events"))
+            connection.execute(f"PRAGMA application_id={APPLICATION_ID}")
+            connection.execute("PRAGMA user_version=1")
+            Store._insert(connection, "profile.created", profile)
+            for source in sources.values():
+                Store._insert(connection, "source.created", source)
+            Store._insert(connection, "record.ingested", record)
+        self.old_rows = self.rows(self.path)
+        self.old_checkpoint = self.verify_v1(self.path)
+        self.assertTrue(self.old_checkpoint["ok"])
+
+    @staticmethod
+    def rows(path):
+        from .store import _ENTITY_COLUMNS_V1
+        with sqlite3.connect(path) as connection:
+            return {table: connection.execute(f"SELECT * FROM {table} ORDER BY rowid").fetchall()
+                    for table in (*_ENTITY_COLUMNS_V1, "record_sources", "audit_events")}
+
+    @staticmethod
+    def verify_v1(path):
+        with sqlite3.connect(path) as connection:
+            connection.row_factory = sqlite3.Row
+            return Store._verify(connection, schema_version=1)
+
+    def test_old_database_requires_explicit_migration_and_preserves_every_old_row(self):
+        original_bytes = self.path.read_bytes()
+        with self.assertRaises(IntegrityError) as error:
+            Store(self.path)
+        self.assertEqual(error.exception.code, "migration_required")
+        self.assertEqual(self.path.read_bytes(), original_bytes)
+        receipt = Store.migrate(self.path, self.backup, expected_version=1,
+                                expected_count=self.old_checkpoint["count"], expected_head=self.old_checkpoint["head"])
+        self.assertEqual((receipt["from_version"], receipt["to_version"]), (1, 2))
+        self.assertEqual(receipt["checkpoint"], {"count": self.old_checkpoint["count"], "head": self.old_checkpoint["head"]})
+        self.assertEqual(self.rows(self.path), self.old_rows)
+        self.assertEqual(self.rows(self.backup), self.old_rows)
+        self.assertTrue(self.verify_v1(self.backup)["ok"])
+        self.assertEqual(self.backup.stat().st_mode & 0o777, 0o600)
+        self.assertEqual(self.backup.parent.stat().st_mode & 0o777, 0o700)
+        upgraded = Store(self.path, clock=lambda: AFTER)
+        self.assertTrue(upgraded.verify()["ok"])
+        self.assertEqual(upgraded.list_pilots(), [])
+        self.assertEqual(upgraded.verify()["head"], self.old_checkpoint["head"])
+        upgraded.add_pilot(pilot_plan(), "admin")
+        self.assertEqual(upgraded.pilot_report("grid-pilot")["counts"]["evaluated"], 1)
+        with self.assertRaises(IntegrityError):
+            Store.migrate(self.path, self.root / "second-backup.sqlite3")
+
+    def test_upgrade_failure_rolls_back_schema_and_retains_verified_backup(self):
+        original_bytes = self.path.read_bytes()
+        original_upgrade = Store._upgrade_schema_1
+
+        def failing_upgrade(connection):
+            original_upgrade(connection)
+            raise RuntimeError("Injected interruption after additive DDL")
+
+        with patch.object(Store, "_upgrade_schema_1", side_effect=failing_upgrade):
+            with self.assertRaises(RuntimeError):
+                Store.migrate(self.path, self.backup)
+        self.assertEqual(self.path.read_bytes(), original_bytes)
+        self.assertEqual(self.rows(self.path), self.old_rows)
+        self.assertEqual(self.rows(self.backup), self.old_rows)
+        self.assertTrue(self.verify_v1(self.path)["ok"])
+        self.assertTrue(self.verify_v1(self.backup)["ok"])
+        with sqlite3.connect(self.path) as connection:
+            self.assertEqual(connection.execute("PRAGMA user_version").fetchone()[0], 1)
+            self.assertIsNone(connection.execute("SELECT name FROM sqlite_master WHERE name='pilots'").fetchone())
+
+    def test_bad_checkpoint_and_existing_backup_never_migrate_or_overwrite(self):
+        original_bytes = self.path.read_bytes()
+        with self.assertRaises(IntegrityError):
+            Store.migrate(self.path, self.backup, expected_count=self.old_checkpoint["count"] + 1)
+        self.assertFalse(self.backup.exists())
+        self.assertEqual(self.path.read_bytes(), original_bytes)
+        self.backup.parent.mkdir()
+        self.backup.write_bytes(b"preserve-existing-backup")
+        with self.assertRaises(ConflictError):
+            Store.migrate(self.path, self.backup)
+        self.assertEqual(self.backup.read_bytes(), b"preserve-existing-backup")
+        self.assertEqual(self.path.read_bytes(), original_bytes)
+        with self.assertRaises(ValidationError):
+            Store.migrate(self.path, self.root / "invalid.sqlite3", expected_version=True)
+
+    def test_corrupt_legacy_projection_is_rejected_before_backup_or_ddl(self):
+        with sqlite3.connect(self.path) as connection:
+            connection.execute("DROP TRIGGER profiles_no_update")
+            connection.execute("UPDATE profiles SET app_id='changed'")
+        corrupted_bytes = self.path.read_bytes()
+        with self.assertRaises(IntegrityError):
+            Store.migrate(self.path, self.backup)
+        self.assertFalse(self.backup.exists())
+        self.assertEqual(self.path.read_bytes(), corrupted_bytes)
 
 
 if __name__ == "__main__":

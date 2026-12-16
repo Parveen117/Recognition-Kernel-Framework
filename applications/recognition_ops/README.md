@@ -11,6 +11,14 @@ complete outage observation without rewriting the warning. The dashboard separat
 hits, missed warnings, false warnings and quiet windows. Missing observations remain
 pending and never count as a quiet window.
 
+The [power-grid pilot guide](POWER_GRID_PILOT.md) adds immutable cohort enrollment,
+flat CSV imports and complete-population reports with exact denominators. Use the
+[site acceptance checks](SITE_ACCEPTANCE.md) when connecting an actual host and data
+source. Existing v3.3 workspaces require the documented explicit schema upgrade.
+
+Execution evidence: [power-grid pilot verification](PILOT_VERIFICATION.md) and the
+[original service verification](VERIFICATION.md).
+
 The application is a **single-host evidence and reconciliation pilot**. It evaluates
 forecasts and observations supplied by external systems. Upstream predictive models,
 sensor accuracy, independent domain validation and site acceptance remain separate
@@ -44,6 +52,7 @@ the [original application inventory](../../GLOBAL_APPLICATIONS.md) still apply.
 | Durable decisions | SQLite transactions retain input pairs, source references, exact calculations, reasons and server ingestion time. |
 | Pending completion | Binary warning windows and deliveries receive a linked successor record. Original predictions, schedules, profiles and source references remain retained. |
 | Operator review | Append acknowledgements, investigation notes and resolutions. A review does not rewrite the calculation or turn an unresolved observation into a known outcome. |
+| Complete power-grid cohorts | Register the full asset/window population; retain missing, pending and scheduled cells alongside evaluated outcomes. Reports include the plan digest and a matching audit checkpoint. |
 | Integrity verification | SHA-256 event sequence plus verification of the stored profile/source/record/review projections. Writes stop when stored integrity fails. |
 | Deployment | Python 3.12 service, local persistent volume, non-root container, Compose configuration, health/readiness endpoints, backup/export CLI and isolated application CI. |
 
@@ -307,8 +316,9 @@ candidate backup against its independently retained checkpoint, and place the ve
 copy on the service's local volume with appropriate ownership and mode `0600`.
 Restart and check readiness, audit status and representative records before resuming
 ingestion. Practice this process on a separate test workspace before relying on it.
-Version 1 refuses unknown database schemas; it does not silently migrate or discard
-an unrecognized database.
+Schema 2 refuses unknown database schemas. A schema-1 workspace requires the explicit
+backed-up [migration command](POWER_GRID_PILOT.md#upgrade-an-existing-v33-workspace);
+the service never silently migrates or discards an older database.
 
 ## Privacy and evidence boundaries
 

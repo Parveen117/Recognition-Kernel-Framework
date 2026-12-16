@@ -15,6 +15,10 @@ extends all 30 checks with real-record ingestion, saved policies, retained evide
 an operator review interface and a persistent single-host service. Supplied forecasts
 and observations retain their provenance; field performance is evaluated separately.
 
+**Run a power-grid pilot:** [Register a complete observation cohort](applications/recognition_ops/POWER_GRID_PILOT.md)
+and import warning/outage records against its fixed assets and windows. Coverage,
+missing observations and evaluated outcomes remain separately visible.
+
 
 <!-- research-ecosystem:start -->
 **What can a perfect measurement miss?**

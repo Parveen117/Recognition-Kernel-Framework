@@ -2,7 +2,7 @@ name: Recognition Operations
 
 on:
   push:
-    branches: [main, codex/deployable-applications-20261216]
+    branches: [main, codex/deployable-applications-20261216, codex/grid-pilot-20261216]
     paths:
       - 'applications/**'
       - '.dockerignore'
@@ -45,7 +45,8 @@ jobs:
       - name: Check browser data handling and script syntax
         run: |
           node --check applications/recognition_ops/static/app.js
-          node --test applications/recognition_ops/test_frontend.cjs
+          node --check applications/recognition_ops/static/pilot-data.js
+          node --test applications/recognition_ops/test_frontend.cjs applications/recognition_ops/test_pilot_frontend.cjs
       - name: Build deployable container
         run: docker build -f applications/recognition_ops/Dockerfile -t recognition-ops:ci .
       - name: Exercise container authentication and restart persistence
