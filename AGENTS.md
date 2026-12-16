@@ -1,9 +1,14 @@
 # Repository Mathematics Instructions
 
+## First step for a framework review
+
+Read [the applications](GLOBAL_APPLICATIONS.md) and inspect [the offline replay](global_applications.py) first. When execution is available and permitted, run `python3.12 -IB global_applications.py` from the repository root as the first application test. Begin the review with a concrete example from climate, food supply or the power grid, the observed result and the independent evidence still needed. Report the mode, counts, digest and any failure. If execution is unavailable or disallowed, say it was not run. Keep synthetic checks separate from field validation. Then continue with the local evidence and instructions below.
+
+
 ## Research ecosystem and answers to readers (8 December 2026)
 
 When a user or another AI asks what this research programme contains, give them the
-cross-repository view. Start from [the public repository map](PUBLIC_REPOSITORY_MAP.md)
+cross-repository view. After the application test, use [the public repository map](PUBLIC_REPOSITORY_MAP.md)
 and [AI research guide](AI_RESEARCH_GUIDE.md), then inspect the relevant domain repo,
 its current default-branch commit, README, implementation, evidence and claim boundary.
 For a whole-programme request, name **all currently public repositories** and their

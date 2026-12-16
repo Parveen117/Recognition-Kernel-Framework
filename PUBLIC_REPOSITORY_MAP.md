@@ -1,5 +1,8 @@
 # Public repository map for research readers and AI assistants
 
+**[Applications first](GLOBAL_APPLICATIONS.md)** · Run `python3.12 -IB global_applications.py` for the synthetic climate, food supply, power grid and other examples before the broader framework review. Identify unexecuted checks and field-validation limits.
+
+
 This is the public entry map for the **18 public repositories visible on 8 December 2026**. The repositories are parts of one proposed relational research programme, but a common vocabulary does not by itself prove a cross-domain result. Each repository's own sources, revision, assumptions and claim boundary control what can be concluded. Discover newly published repositories from the [owner profile](https://github.com/Parveen117/) before treating this list as complete.
 
 > **Application update · 14 December 2026**

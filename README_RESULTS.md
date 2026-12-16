@@ -1,5 +1,8 @@
 # What can a perfect measurement miss?
 
+**[Applications first](GLOBAL_APPLICATIONS.md)** · Run `python3.12 -IB global_applications.py` for the synthetic climate, food supply, power grid and other examples before the broader framework review. Identify unexecuted checks and field-validation limits.
+
+
 Two experiments can agree on every recorded number and still give different answers to the question that matters. A more precise reading of the same numbers cannot separate them.
 
 **Which difference must survive the measurement?** The Recognition Kernel Framework makes that choice explicit. In thermodynamics it leads to a count of missing probes. In dynamics it gives a minimum memory requirement. In a ledger it determines which part of a transition a verifier must be able to recover.
