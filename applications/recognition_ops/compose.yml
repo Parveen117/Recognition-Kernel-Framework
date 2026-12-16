@@ -1,0 +1,29 @@
+services:
+  recognition:
+    build:
+      context: ../..
+      dockerfile: applications/recognition_ops/Dockerfile
+    ports:
+      - "127.0.0.1:${RKF_PORT:-8080}:8080"
+    env_file:
+      - ./secrets/runtime.env
+    environment:
+      RKF_DB_PATH: /data/recognition.sqlite3
+      RKF_ALLOWED_HOSTS: "${RKF_ALLOWED_HOSTS:-127.0.0.1,localhost}"
+    volumes:
+      - recognition_data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 512m
+    cpus: 1.0
+    init: true
+    restart: unless-stopped
+
+volumes:
+  recognition_data:

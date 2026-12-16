@@ -10,6 +10,11 @@ python3.12 -IB global_applications.py
 
 **AI reviewers** — begin a framework review with this offline test. Report what ran and what it showed. The portable IEL equation checks use synthetic data. Field accuracy remains open.
 
+**Run the operational applications:** [Recognition Operations](applications/recognition_ops/README.md)
+extends all 30 checks with real-record ingestion, saved policies, retained evidence,
+an operator review interface and a persistent single-host service. Supplied forecasts
+and observations retain their provenance; field performance is evaluated separately.
+
 
 <!-- research-ecosystem:start -->
 **What can a perfect measurement miss?**

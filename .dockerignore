@@ -1,0 +1,14 @@
+# The operational image only needs its own source and dependency manifests.
+**
+!applications/
+!applications/__init__.py
+!applications/recognition_ops/
+!applications/recognition_ops/**
+applications/recognition_ops/__pycache__/
+applications/recognition_ops/secrets/
+applications/recognition_ops/data/
+applications/recognition_ops/backups/
+applications/recognition_ops/exports/
+applications/recognition_ops/*.sqlite3*
+applications/recognition_ops/*.db
+applications/recognition_ops/*.env

@@ -42,6 +42,18 @@ The [14 December inventory](https://github.com/Parveen117/IEL-Information-Entrop
 
 ## How to check the result
 
+### Operational extension
+
+[Recognition Operations](applications/recognition_ops/README.md) provides an additive
+service for all 30 application checks: named inputs and units, explicit saved policies,
+registered evidence references, persistent evaluations, review actions and an operator
+interface. It accepts real records through authenticated JSON and CSV interfaces.
+The original replay above remains the first review step and retains its published
+inputs and commitment. The service has its own software verification and deployment
+instructions; forecasts and measurements still need their independent domain evidence.
+
+### Original offline replay
+
 1. **Recognition.** For each example, the script compares a reading with a reference. It tests an expected score, a changed input that reverses the review decision and a missing input that must be rejected. The fixture values have no operational significance.
 2. **Retention.** Each example contributes three events in the order original, changed, original. Replace the middle reading with the original and the last observation still agrees. Effects 123 and 124 both increment the IEL entropy counter by 12, so even the final counters agree.
 3. **Replay.** Retaining the payload and the previous commitment exposes the changed history. The code also checks reversal and truncation. With the published 90 events and a zero starting hash, the expected SHA-256 commitment is `76b9913291e2743a9daf37241830673d8f43be2b6d90e03dbc9eea35ca1207e5`.
