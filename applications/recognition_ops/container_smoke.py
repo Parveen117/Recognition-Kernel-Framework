@@ -66,7 +66,8 @@ def main(argv=None):
                 except (OSError, ValueError):
                     pass
                 time.sleep(0.25)
-            raise RuntimeError("Container did not become ready.")
+            state = docker("inspect", "--format", "{{.State.Status}}/{{.State.ExitCode}}", name, required=False)
+            raise RuntimeError("Container did not become ready; runtime state: " + state)
 
         wait_ready()
         if docker("exec", name, "id", "-u") != "10001":
@@ -87,6 +88,10 @@ def main(argv=None):
         assert result["record"]["result"]["status"] == "accepted"
         before = request("/api/audit")
         docker("restart", name)
+        # An automatically allocated host port can change when Docker reconnects
+        # the container network. Discover the current endpoint before probing it.
+        binding = docker("port", name, "8080/tcp").splitlines()[0]
+        base = "http://" + binding
         wait_ready()
         assert request("/api/records/" + record_id)["id"] == record_id
         after = request("/api/audit")
