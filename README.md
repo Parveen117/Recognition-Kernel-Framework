@@ -15,6 +15,11 @@ extends all 30 checks with real-record ingestion, saved policies, retained evide
 an operator review interface and a persistent single-host service. Supplied forecasts
 and observations retain their provenance; field performance is evaluated separately.
 
+**Use a batch workflow for any application:** [Download its CSV template, preview the
+decisions and inspect its report](applications/recognition_ops/APPLICATION_WORKFLOWS.md).
+All 30 contracts support exact input handling, an explicit atomic import and reports
+grouped by saved policy, unit and contract version.
+
 **Run a power-grid pilot:** [Register a complete observation cohort](applications/recognition_ops/POWER_GRID_PILOT.md)
 and import warning/outage records against its fixed assets and windows. Coverage,
 missing observations and evaluated outcomes remain separately visible.

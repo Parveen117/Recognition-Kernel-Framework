@@ -31,6 +31,8 @@ import uuid
 SCHEMA_VERSION = 2
 APPLICATION_ID = 0x524B4F50
 ZERO_HASH = "0" * 64
+APPLICATION_REPORT_LIMIT = 10_000
+PREVIEW_DATABASE_LIMIT = 64 * 1024 * 1024
 STATUSES = {"accepted", "needs_review", "insufficient_evidence"}
 DECISIONS = {"acknowledged", "investigating", "resolved"}
 SOURCE_KINDS = {
@@ -131,6 +133,10 @@ class IntegrityError(StoreError):
 
 class UnavailableError(StoreError):
     status_code = 503
+
+
+class LimitError(StoreError):
+    status_code = 413
 
 
 def _canonical(value: Any) -> str:
@@ -696,19 +702,127 @@ class Store:
         with self._transaction(write=True) as connection:
             return self._ingest(connection, value, key, actor, evaluator, self._now())
 
-    def ingest_batch(self, items: list[dict], actor: str, evaluator: Callable) -> list[dict]:
+    def ingest_batch(self, items: list[dict], actor: str, evaluator: Callable, *,
+                     row_offset: int | None = None) -> list[dict]:
         """Items are {payload: envelope, request_id: string}; all-or-nothing."""
         _actor(actor, {"admin", "operator"})
         if not isinstance(items, list) or not 1 <= len(items) <= 100:
             raise ValidationError("A batch must contain 1 to 100 items.", "invalid_batch")
         checked = []
-        for item in items:
-            value = _fields(item, {"payload", "request_id"})
-            checked.append((self._envelope(value["payload"]), _identifier(value["request_id"], "request_id")))
+        for index, item in enumerate(items):
+            try:
+                value = _fields(item, {"payload", "request_id"})
+                checked.append((self._envelope(value["payload"]), _identifier(value["request_id"], "request_id")))
+            except StoreError as error:
+                if row_offset is not None:
+                    error.row = row_offset + index
+                raise
         with self._transaction(write=True) as connection:
             now = self._now()
-            return [self._ingest(connection, payload, key, actor, evaluator, now)
-                    for payload, key in checked]
+            results = []
+            for index, (payload, key) in enumerate(checked):
+                try:
+                    results.append(self._ingest(connection, payload, key, actor, evaluator, now))
+                except StoreError as error:
+                    if row_offset is not None:
+                        error.row = row_offset + index
+                    raise
+            return results
+
+    def preview_application_batch(self, app_id: str, items: list[dict], actor: str,
+                                  evaluator: Callable) -> dict:
+        """Evaluate the complete ordered batch in an isolated in-memory snapshot.
+
+        The persistent database is only read. Previewed rows do not reserve IDs,
+        consume sequences or create audit events. Import evaluates again against
+        its own transaction and clock, so a preview is not a commit guarantee.
+        """
+        from .contracts import catalog
+        _actor(actor, {"admin", "operator"})
+        if app_id not in {entry["id"] for entry in catalog()}:
+            raise ValidationError("Select a registered application contract.", "unknown_application", field="app_id")
+        if not isinstance(items, list) or not 1 <= len(items) <= 100:
+            raise ValidationError("A batch must contain 1 to 100 items.", "invalid_batch")
+        checked, keys = [], set()
+        for number, item in enumerate(items, 2):
+            try:
+                value = _fields(item, {"payload", "request_id"})
+                payload = self._envelope(value["payload"])
+                key = _identifier(value["request_id"], "request_id")
+                if payload["app_id"] != app_id:
+                    raise ValidationError("Every row must use the selected application.", "application_mismatch", field="app_id")
+                if key in keys:
+                    raise ValidationError("Each row must have a distinct request ID.", "duplicate_request_id", field="request_id")
+                keys.add(key)
+                checked.append((payload, key))
+            except StoreError as error:
+                error.row = number
+                raise
+        with self._transaction() as connection:
+            verified = self._verify(connection)
+            if not verified["ok"]:
+                raise IntegrityError("The evidence ledger failed verification.", "ledger_integrity_failed")
+            size = (connection.execute("PRAGMA page_count").fetchone()[0]
+                    * connection.execute("PRAGMA page_size").fetchone()[0])
+            if size > PREVIEW_DATABASE_LIMIT:
+                raise LimitError("Preview requires a workspace of at most 64 MiB.", "preview_database_limit")
+            checkpoint = {"count": verified["count"], "head": verified["head"]}
+            now = self._now()
+            with closing(sqlite3.connect(":memory:", isolation_level=None)) as preview:
+                preview.row_factory = sqlite3.Row
+                connection.backup(preview)
+                preview.execute("PRAGMA foreign_keys = ON")
+                preview.execute("BEGIN IMMEDIATE")
+                rows = []
+                try:
+                    for number, (payload, key) in enumerate(checked, 2):
+                        try:
+                            result = self._ingest(preview, payload, key, actor, evaluator, now)
+                        except StoreError as error:
+                            error.row = number
+                            raise
+                        rows.append({"row": number, "request_id": key, "replayed": result["replayed"],
+                                     "result": result["record"]["result"]})
+                finally:
+                    preview.rollback()
+            return {"preview": True, "app_id": app_id, "rows": rows,
+                    "summary": {status: sum(row["result"]["status"] == status for row in rows)
+                                for status in sorted(STATUSES)},
+                    "checkpoint": checkpoint, "evaluated_at": now}
+
+    def application_report(self, app_id: str, *, profile_id: str | None = None,
+                           start: str | None = None, end: str | None = None) -> dict:
+        """Build a complete application report and checkpoint from one read snapshot."""
+        from .application_reports import ApplicationReportError, build_application_report
+        from .contracts import catalog
+        if app_id not in {entry["id"] for entry in catalog()}:
+            raise ValidationError("Select a registered application contract.", "unknown_application", field="app_id")
+        if profile_id is not None:
+            _identifier(profile_id, "profile_id")
+        with self._transaction() as connection:
+            verified = self._verify(connection)
+            if not verified["ok"]:
+                raise IntegrityError("The evidence ledger failed verification.", "ledger_integrity_failed")
+            retained = connection.execute(
+                "SELECT data FROM records WHERE app_id=? ORDER BY audit_seq LIMIT ?",
+                (app_id, APPLICATION_REPORT_LIMIT + 1),
+            ).fetchall()
+            if len(retained) > APPLICATION_REPORT_LIMIT:
+                raise LimitError("This application exceeds the 10000-record report limit; use an offline export.",
+                                 "application_report_limit")
+            profiles = [json.loads(row["data"]) for row in connection.execute(
+                "SELECT data FROM profiles WHERE app_id=? ORDER BY audit_seq", (app_id,)
+            )]
+            records = [self._decorate(connection, json.loads(row["data"])) for row in retained]
+            checkpoint = {"count": verified["count"], "head": verified["head"]}
+            try:
+                return build_application_report(app_id, records, profiles, self._now(), checkpoint,
+                                                profile_id=profile_id, start=start, end=end)
+            except ApplicationReportError as error:
+                if error.field in {"app_id", "profile_id", "start", "end", "filters"}:
+                    raise ValidationError(str(error), error.code, field=error.field) from None
+                raise IntegrityError("The retained application history cannot form a consistent report.",
+                                     "application_history_invalid") from None
 
     def ingest_pilot_batch(self, pilot_id: str, items: list[dict], actor: str, evaluator: Callable) -> list[dict]:
         """Atomic ordinary ingestion constrained to one immutable pilot plan."""

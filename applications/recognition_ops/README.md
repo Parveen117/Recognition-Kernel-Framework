@@ -19,6 +19,11 @@ source. Existing v3.3 workspaces require the documented explicit schema upgrade.
 Execution evidence: [power-grid pilot verification](PILOT_VERIFICATION.md) and the
 [original service verification](VERIFICATION.md).
 
+Service **0.3.0** adds [batch workflows for all 30 applications](APPLICATION_WORKFLOWS.md):
+download a contract-specific CSV template, evaluate the selected file without retaining
+it, explicitly import its records, then inspect a report for the selected policy and
+time interval. See the [workflow verification record](APPLICATION_VERIFICATION.md).
+
 The application is a **single-host evidence and reconciliation pilot**. It evaluates
 forecasts and observations supplied by external systems. Upstream predictive models,
 sensor accuracy, independent domain validation and site acceptance remain separate
@@ -49,6 +54,8 @@ the [original application inventory](../../GLOBAL_APPLICATIONS.md) still apply.
 | Immutable policies | An administrator registers a policy ID. A changed threshold or protocol requires a new ID. Every evaluation retains its profile reference and contract version. |
 | Evidence registry | Registered source IDs, kinds, optional subject association and optional SHA-256 digest. The service does not fetch submitted URLs or upload source documents. |
 | Real-record ingestion | Authenticated JSON, atomic JSON batches and CSV import; 100 records per batch, with a 1 MiB request limit. |
+| Application CSV workbench | Thirty catalog-derived templates with individual input columns, exact numbers, row diagnostics, an isolated server preview and explicit atomic import. |
+| Application reports | Current outcomes, pending evidence and review counts for every contract; forecasts add exact error statistics and warning applications add outcome denominators. Grouping preserves policy, unit and version. |
 | Durable decisions | SQLite transactions retain input pairs, source references, exact calculations, reasons and server ingestion time. |
 | Pending completion | Binary warning windows and deliveries receive a linked successor record. Original predictions, schedules, profiles and source references remain retained. |
 | Operator review | Append acknowledgements, investigation notes and resolutions. A review does not rewrite the calculation or turn an unresolved observation into a known outcome. |
@@ -85,6 +92,10 @@ control. The included ignore rules also exclude local databases and exports.
 
 Use **Sources & profiles** to register evidence references and an explicit policy.
 Select an application, submit a record and inspect its result in **Records & review**.
+For multiple records, use the application's **CSV batch** section and inspect the
+server preview before import. The application's report can be filtered by policy and
+UTC event-time interval, then downloaded as unchanged JSON. The
+[workflow guide](APPLICATION_WORKFLOWS.md) explains missing cells and completion links.
 All dates in the form are labeled UTC. Decimal fields are sent as strings to preserve
 the entered decimal values. Choose observation booleans explicitly; a blank pending
 observation is represented by `null`.
@@ -203,8 +214,8 @@ authenticated `/api/openapi.json`; no external documentation assets are loaded.
 
 | Role | Permissions |
 | --- | --- |
-| `reader` | Read catalog, policies, references, records, summaries and integrity status. |
-| `operator` | Reader permissions plus ingest records and append review actions. |
+| `reader` | Read catalog, policies, references, records, summaries, application reports and integrity status; download empty CSV templates. |
+| `operator` | Reader permissions plus preview/import records and append review actions. |
 | `admin` | Operator permissions plus register policies/sources and export retained evidence. |
 
 These are three deployment role credentials. Audit actors identify the authenticated
@@ -275,6 +286,11 @@ named inputs as JSON inside correctly quoted CSV cells. CSV uses the same valida
 atomicity and idempotency rules as JSON. The interface previews row counts before an
 explicit import. Exports use JSON, avoiding spreadsheet formula interpretation.
 
+The [application-specific CSV routes](APPLICATION_WORKFLOWS.md#api-routes) expose
+individual columns for every input. Their preview runs the real contract against an
+isolated snapshot and includes each row's outcome. This preview leaves the persistent
+database unchanged; import evaluates again with its current clock and history.
+
 ## Integrity, backup and recovery
 
 Every mutation appends one event containing the immutable entity, authenticated role,
@@ -330,8 +346,8 @@ sent to an external service. Source references are recorded as text and never fe
 The app disables access logging and does not print credentials or request payloads.
 
 UI text is rendered as text, with a same-origin content policy and no third-party
-assets. Role tokens are never stored in browser persistence or URLs. Export remains
-an explicit administrator action. There is no automatic notification, clinical
+assets. Role tokens are never stored in browser persistence or URLs. Full retained-evidence
+export remains an explicit administrator action. There is no automatic notification, clinical
 decision, grid command, financial transaction or destructive correction endpoint.
 
 The operational carrier here is the typed evidence record: compared inputs, scope,
@@ -349,7 +365,8 @@ pairwise agreement; independent reference measurements are still needed.
 .venv/bin/python -m pip install -r applications/recognition_ops/requirements-test.txt
 .venv/bin/python -m unittest discover -s applications/recognition_ops -t . -p 'test_*.py' -v
 node --check applications/recognition_ops/static/app.js
-node --test applications/recognition_ops/test_frontend.cjs
+node --check applications/recognition_ops/static/application-data.js
+node --test applications/recognition_ops/test_frontend.cjs applications/recognition_ops/test_pilot_frontend.cjs applications/recognition_ops/test_application_frontend.cjs
 docker build -f applications/recognition_ops/Dockerfile -t recognition-ops:ci .
 python3.12 -m applications.recognition_ops.container_smoke --image recognition-ops:ci
 ```

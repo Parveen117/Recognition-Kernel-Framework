@@ -14,7 +14,7 @@ from typing import Annotated, Any, Literal
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, ValidationError as ModelValidationError
 from starlette.concurrency import run_in_threadpool
@@ -24,6 +24,7 @@ from . import __version__
 from .config import Settings
 from .contracts import CONTRACT_VERSION, ValidationError as ContractError, catalog, evaluate, validate_policy
 from .grid_csv import parse_grid_csv
+from .application_csv import ApplicationCsvError, csv_schema, csv_template, parse_application_csv
 from .store import Store, StoreError
 
 
@@ -155,6 +156,8 @@ class RequestBoundary:
             path = scope.get("path", "")
             csv_path = path == "/api/import/csv" or re.fullmatch(
                 r"/api/pilots/[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}/import/csv", path
+            ) or re.fullmatch(
+                r"/api/applications/[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}/(?:preview|import)/csv", path
             )
             expected = b"text/csv" if csv_path else b"application/json"
             if media_type != expected:
@@ -253,7 +256,16 @@ def create_app(settings: Settings | None = None, store: Store | None = None) -> 
     @app.exception_handler(StoreError)
     async def invalid_store(request, exc):
         status = 503 if type(exc).__name__ == "IntegrityError" else getattr(exc, "status_code", 422)
-        return JSONResponse({"error": {"code": exc.code, "message": str(exc), "field": exc.field}}, status_code=status)
+        error = {"code": exc.code, "message": str(exc), "field": exc.field}
+        row = getattr(exc, "row", None)
+        if type(row) is int and 2 <= row <= 101:
+            error["row"] = row
+        return JSONResponse({"error": error}, status_code=status)
+
+    @app.exception_handler(ApplicationCsvError)
+    async def invalid_application_csv(request, exc):
+        return JSONResponse({"error": {"code": exc.code, "message": str(exc),
+                                       "field": exc.field, "row": exc.row}}, status_code=422)
 
     @app.exception_handler(sqlite3.Error)
     async def database_error(request, exc):
@@ -278,6 +290,49 @@ def create_app(settings: Settings | None = None, store: Store | None = None) -> 
     @app.get("/api/catalog")
     def get_catalog(actor: Annotated[str, Depends(role)]):
         return {"applications": catalog(), "contract_version": CONTRACT_VERSION}
+
+    @app.get("/api/applications/{app_id}/csv-schema")
+    def application_csv_schema(app_id: Identifier, actor: Annotated[str, Depends(role)]):
+        return csv_schema(app_id)
+
+    @app.get("/api/applications/{app_id}/template.csv")
+    def application_csv_template(app_id: Identifier, actor: Annotated[str, Depends(role)]):
+        content = csv_template(app_id)
+        return Response(content, media_type="text/csv", headers={
+            "Content-Disposition": f'attachment; filename="{app_id}-template.csv"'
+        })
+
+    def application_csv_items(app_id: str, raw: bytes) -> list[dict]:
+        items = parse_application_csv(app_id, raw)
+        try:
+            parsed = BatchInput.model_validate({"items": items})
+            return [item.model_dump(exclude_none=True) for item in parsed.items]
+        except ModelValidationError:
+            raise ApplicationCsvError("invalid_csv_envelope", "record",
+                                      "CSV envelope fields must match the record schema.") from None
+
+    @app.post("/api/applications/{app_id}/preview/csv")
+    async def preview_application_csv(app_id: Identifier, request: Request,
+                                      actor: Annotated[str, Depends(writer)]):
+        items = application_csv_items(app_id, await request.body())
+        return await run_in_threadpool(store.preview_application_batch, app_id, items, actor, evaluate)
+
+    @app.post("/api/applications/{app_id}/import/csv")
+    async def import_application_csv(app_id: Identifier, request: Request,
+                                     actor: Annotated[str, Depends(writer)]):
+        items = application_csv_items(app_id, await request.body())
+        result = await run_in_threadpool(store.ingest_batch, items, actor, evaluate, row_offset=2)
+        return {"app_id": app_id, "items": result}
+
+    @app.get("/api/applications/{app_id}/report")
+    def application_report(app_id: Identifier, actor: Annotated[str, Depends(role)],
+                           profile_id: Identifier | None = None,
+                           start: Annotated[str | None, Query(max_length=48)] = None,
+                           end: Annotated[str | None, Query(max_length=48)] = None):
+        report = store.application_report(app_id, profile_id=profile_id, start=start, end=end)
+        return JSONResponse(report, headers={
+            "Content-Disposition": f'attachment; filename="{app_id}-report.json"'
+        })
 
     @app.get("/api/profiles")
     def profiles(actor: Annotated[str, Depends(role)]):

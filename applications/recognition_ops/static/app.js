@@ -10,11 +10,16 @@ const state = {
   pilots: [], selectedPilotId: null, pilotReport: null, pilotPresentation: null,
   pilotLoadGeneration: 0, pendingPilotImport: null, pilotCellOffset: 0,
   pilotCellFilters: {status: "", subject: ""},
+  applicationMode: "single", applicationSchema: null, applicationLoadGeneration: 0,
+  applicationFile: null, applicationPreview: null, applicationPreviewGeneration: 0,
+  applicationImporting: false, applicationReport: null, applicationReportGeneration: 0,
+  applicationReportLoading: false, applicationReportFilters: {profile_id: "", start: "", end: ""},
 };
 
 const $ = (id) => document.getElementById(id);
 const dataTools = globalThis.RecognitionData;
 const pilotTools = globalThis.RecognitionPilotData;
+const applicationTools = globalThis.RecognitionApplicationData;
 const labels = {
   accepted: "Within configured rule",
   needs_review: "Needs review",
@@ -96,6 +101,7 @@ function safeErrorMessage(data, status) {
   if (status === 403) return "Your current role does not allow this action.";
   if (data && data.error && typeof data.error.message === "string") {
     let message = data.error.message;
+    if (Number.isSafeInteger(data.error.row) && data.error.row >= 1) message = `CSV row ${data.error.row}: ${message}`;
     if (typeof data.error.field === "string" && data.error.field) message += ` Field: ${data.error.field}.`;
     if (Array.isArray(data.error.fields) && data.error.fields.length) {
       message += ` Fields: ${data.error.fields.filter((item) => typeof item === "string").join(", ")}.`;
@@ -109,7 +115,7 @@ function safeErrorMessage(data, status) {
 async function api(path, {method = "GET", body, contentType = "application/json", requestId, rawBody = false, responseKind = "json"} = {}) {
   if (!state.token) throw new RequestError("Connect to the workspace first.", 401);
   const epoch = state.epoch;
-  const headers = {Authorization: `Bearer ${state.token}`, Accept: "application/json"};
+  const headers = {Authorization: `Bearer ${state.token}`, Accept: responseKind === "csv" ? "text/csv" : "application/json"};
   if (body !== undefined) headers["Content-Type"] = contentType;
   if (requestId) headers["Idempotency-Key"] = requestId;
   let response;
@@ -125,6 +131,13 @@ async function api(path, {method = "GET", body, contentType = "application/json"
   if (epoch !== state.epoch) throw new StaleSessionError();
   if (response.ok && responseKind === "blob") {
     const blob = await dataTools.originalJSONBlob(response);
+    if (epoch !== state.epoch) throw new StaleSessionError();
+    return blob;
+  }
+  if (response.ok && responseKind === "csv") {
+    const mediaType = (response.headers.get("Content-Type") || "").split(";", 1)[0].trim().toLowerCase();
+    if (mediaType !== "text/csv") throw new RequestError("The server did not return a CSV template.", response.status);
+    const blob = await response.blob();
     if (epoch !== state.epoch) throw new StaleSessionError();
     return blob;
   }
@@ -207,6 +220,16 @@ function updatePermissions() {
   $("pilot-export").disabled = !connected || !state.selectedPilotId || state.audit?.ok === false || $("pilot-export").getAttribute("aria-busy") === "true";
   $("pilot-import-fields").disabled = !writer || !state.selectedPilotId;
   $("pilot-import-submit").disabled = !writer || !state.pendingPilotImport || state.pendingPilotImport.pilotId !== state.selectedPilotId || $("pilot-import-submit").getAttribute("aria-busy") === "true";
+  const applicationReady = connected && Boolean(currentApp());
+  const applicationFileReady = applicationTools.matchesSelection(state.applicationFile, state.selectedAppId, $("application-batch-file").files[0]);
+  $("application-template").disabled = !applicationReady || $("application-template").getAttribute("aria-busy") === "true";
+  $("application-batch-fields").disabled = !applicationReady || !writer || state.applicationImporting;
+  $("application-preview-button").disabled = !applicationReady || !writer || !applicationFileReady || state.applicationImporting || $("application-preview-button").getAttribute("aria-busy") === "true";
+  $("application-import-button").disabled = !applicationReady || !writer || !applicationFileReady || !state.applicationPreview || state.applicationImporting || $("application-import-button").getAttribute("aria-busy") === "true";
+  $("application-batch-role-note").textContent = writer ? "Preview checks each row without retaining records. Import is a separate step." : "Operator or administrator access is required to preview and import.";
+  $("application-report-fields").disabled = !applicationReady;
+  $("application-report-refresh").disabled = !applicationReady || state.applicationReportLoading || $("application-report-refresh").getAttribute("aria-busy") === "true";
+  $("application-report-export").disabled = !applicationReady || state.audit?.ok === false || $("application-report-export").getAttribute("aria-busy") === "true";
 }
 
 async function loadWorkspace() {
@@ -226,7 +249,8 @@ async function loadWorkspace() {
   renderCatalog(); renderRegistry(); renderSummary(); renderAudit();
   renderPilotOptions();
   updateProfileOptions(); updateSourceOptions(); updatePermissions();
-  await Promise.all([loadRecords(), loadPilotReport()]);
+  updateApplicationReportProfiles();
+  await Promise.all([loadRecords(), loadPilotReport(), state.selectedAppId ? loadApplicationSchema() : Promise.resolve(), state.applicationMode === "report" || state.applicationReport ? loadApplicationReport() : Promise.resolve()]);
 }
 
 function disconnect() {
@@ -239,6 +263,7 @@ function disconnect() {
   state.pilots = []; state.selectedPilotId = null; state.pilotReport = null; state.pilotPresentation = null;
   state.pilotLoadGeneration += 1; state.pendingPilotImport = null; state.pilotCellOffset = 0;
   state.pilotCellFilters = {status: "", subject: ""};
+  state.applicationImporting = false;
   $("access-token").value = "";
   for (const id of ["record-form", "source-form", "profile-form", "import-form", "review-form", "pilot-plan-form", "pilot-import-form", "pilot-filter-form"]) $(id).reset();
   $("record-inputs").replaceChildren(); $("profile-policy-fields").replaceChildren();
@@ -251,6 +276,7 @@ function disconnect() {
   state.filters = {app_id: "", status: ""}; $("filter-status").value = "";
   renderCatalog(); renderRegistry(); renderSummary(); renderAudit(); renderRecords();
   resetPilotImport(); renderPilotOptions(); renderPilotReport();
+  resetApplicationWorkspace(); setApplicationMode("single");
   $("pilot-report-message").textContent = ""; $("pilot-report-message").hidden = true;
   updateProfileOptions(); updateSourceOptions(); updatePermissions(); clearMessage();
 }
@@ -404,6 +430,7 @@ function selectApplication(id, completion = null) {
   const app = state.catalog.find((candidate) => candidate.id === id);
   if (!app) return;
   state.selectedAppId = id;
+  resetApplicationWorkspace();
   state.completion = completion;
   state.pendingRecord = null;
   $("record-form").reset();
@@ -429,7 +456,262 @@ function selectApplication(id, completion = null) {
   $("source-help").textContent = Array.isArray(requirements) && requirements.length
     ? `Select registered sources of these kinds: ${requirements.map((item) => typeof item === "string" ? item : item.kind || item.name).join(", ")}.`
     : "Select the registered sources actually used for this record.";
-  renderCatalog(); updatePermissions();
+  renderCatalog(); updateApplicationReportProfiles(); updatePermissions();
+  loadApplicationSchema().catch(reportError);
+  setApplicationMode(completion ? "single" : state.applicationMode);
+}
+
+function setApplicationMode(mode) {
+  state.applicationMode = ["single", "batch", "report"].includes(mode) ? mode : "single";
+  for (const name of ["single", "batch", "report"]) $(`application-${name}-panel`).hidden = name !== state.applicationMode;
+  for (const button of document.querySelectorAll("[data-application-mode]")) {
+    const selected = button.dataset.applicationMode === state.applicationMode;
+    button.classList.toggle("selected", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  }
+  if (state.applicationMode === "report" && currentApp() && !state.applicationReport && !state.applicationReportLoading) loadApplicationReport().catch(reportError);
+}
+
+function resetApplicationPreview() {
+  state.applicationPreviewGeneration += 1;
+  state.applicationPreview = null;
+  $("application-batch-preview").replaceChildren(); $("application-batch-preview").hidden = true;
+  $("application-commit-actions").hidden = true;
+}
+
+function resetApplicationWorkspace() {
+  state.applicationLoadGeneration += 1;
+  state.applicationReportGeneration += 1;
+  state.applicationSchema = null; state.applicationFile = null; state.applicationReport = null;
+  state.applicationReportLoading = false;
+  state.applicationReportFilters = {profile_id: "", start: "", end: ""};
+  resetApplicationPreview();
+  $("application-batch-form").reset(); $("application-report-form").reset();
+  $("application-file-status").textContent = ""; $("application-file-status").hidden = true;
+  $("application-batch-result").replaceChildren(); $("application-batch-result").hidden = true;
+  $("application-csv-schema").replaceChildren(element("p", "Select an application to load its columns."));
+  $("application-report-message").textContent = ""; $("application-report-message").hidden = true;
+  $("application-report-content").replaceChildren(element("p", "Select this report to load retained outcomes.", "empty-state"));
+  updateApplicationReportProfiles();
+}
+
+function updateApplicationReportProfiles() {
+  const select = $("application-report-profile");
+  const prior = select.value;
+  select.replaceChildren(new Option("All profiles for this application", ""));
+  for (const profile of state.profiles.filter((item) => item.app_id === state.selectedAppId)) select.add(new Option(`${profile.name} · ${profile.id}`, profile.id));
+  select.value = Array.from(select.options).some((option) => option.value === prior) ? prior : "";
+}
+
+async function loadApplicationSchema() {
+  const id = state.selectedAppId;
+  if (!id || !state.token) return;
+  const generation = ++state.applicationLoadGeneration;
+  const container = $("application-csv-schema");
+  container.replaceChildren(element("p", "Loading application columns…"));
+  try {
+    const schema = await api(`/api/applications/${encodeURIComponent(id)}/csv-schema`);
+    if (generation !== state.applicationLoadGeneration || id !== state.selectedAppId) return;
+    if (schema.app_id !== id || !Array.isArray(schema.columns)) throw new Error("The server returned an unexpected column guide.");
+    state.applicationSchema = schema;
+    container.replaceChildren();
+    for (const key of ["header_rule", "row_rule", "missing_input_rule", "policy_rule"]) if (typeof schema[key] === "string") container.append(element("p", schema[key]));
+    const table = applicationTable(["Column", "Value and format", "Empty cell"], "CSV column requirements");
+    const blankLabels = {reject: "Required value", omit: "Omitted from the supplied record", null: "Unresolved / null"};
+    for (const column of schema.columns) {
+      const row = element("tr"); const name = element("th"); name.scope = "row";
+      name.append(element("code", column.name), element("small", column.required_header ? "Required header" : "Optional header", "field-help"));
+      const value = element("td"); value.append(element("strong", column.label || humanize(column.name)), element("small", `${humanize(column.type)}${column.unit ? ` · ${column.unit}` : ""}`, "field-help"));
+      if (column.description) value.append(element("p", column.description));
+      row.append(name, value, element("td", blankLabels[column.blank_behavior] || humanize(column.blank_behavior)));
+      table.body.append(row);
+    }
+    container.append(table.wrapper);
+  } catch (error) {
+    if (generation !== state.applicationLoadGeneration || id !== state.selectedAppId || error instanceof StaleSessionError) return;
+    container.replaceChildren(element("p", error.message));
+    throw error;
+  }
+}
+
+function applicationTable(headings, caption) {
+  const wrapper = element("div", undefined, "application-table-scroll");
+  const table = element("table", undefined, "application-data-table");
+  table.append(element("caption", caption, "sr-only"));
+  const head = element("thead"); const row = element("tr");
+  for (const title of headings) { const cell = element("th", title); cell.scope = "col"; row.append(cell); }
+  head.append(row); const body = element("tbody"); table.append(head, body); wrapper.append(table);
+  return {wrapper, body};
+}
+
+function appendApplicationCounts(container, counts, keys = ["accepted", "needs_review", "insufficient_evidence"]) {
+  const list = element("dl", undefined, "application-counts");
+  for (const key of keys) {
+    const item = element("div"); item.append(element("dt", applicationTools.COUNT_LABELS[key] || humanize(key)), element("dd", number(counts[key]))); list.append(item);
+  }
+  container.append(list);
+}
+
+function appendApplicationRows(container, rows, retained) {
+  const table = applicationTable(["CSV row", retained ? "Receipt" : "Request ID", "Result", "Retention", "Details"], retained ? "Final batch receipts" : "Application batch preview");
+  for (const item of rows) {
+    const row = element("tr"); const result = element("td");
+    result.append(element("span", item.label, `status-badge ${item.status}`));
+    const request = element("td");
+    if (retained) {
+      const inspect = element("button", item.id, "table-action"); inspect.type = "button";
+      inspect.addEventListener("click", () => openRecord(item.id).catch(reportError)); request.append(inspect);
+    } else request.textContent = item.requestId;
+    const detail = element("td"); const disclosure = element("details");
+    disclosure.append(element("summary", "Reasons & values"));
+    appendReasons(disclosure, {reason_codes: item.reasons}); appendMetrics(disclosure, item.metrics);
+    detail.append(disclosure);
+    row.append(element("td", item.row), request, result, element("td", item.replayed ? "Existing receipt" : retained ? "New record retained" : "New if imported"), detail);
+    table.body.append(row);
+  }
+  container.append(table.wrapper);
+}
+
+function appendApplicationCheckpoint(container, checkpoint, timestamp, timeLabel) {
+  const details = element("details", undefined, "application-checkpoint"); details.append(element("summary", "Evidence checkpoint"));
+  const list = element("dl", undefined, "detail-definition");
+  appendDefinition(list, timeLabel, utcDate(timestamp));
+  appendDefinition(list, "Retained events", number(checkpoint?.count));
+  appendDefinition(list, "Commitment", checkpoint?.head || "Not supplied");
+  details.append(list); container.append(details);
+}
+
+function prepareApplicationFile() {
+  resetApplicationPreview(); state.applicationFile = null;
+  $("application-batch-result").replaceChildren(); $("application-batch-result").hidden = true;
+  const status = $("application-file-status"); status.textContent = ""; status.hidden = true;
+  const file = $("application-batch-file").files[0];
+  if (file) {
+    status.hidden = false;
+    try {
+      state.applicationFile = applicationTools.selection(state.selectedAppId, file);
+      status.textContent = `${file.name} · ${number(file.size)} bytes. Ready for server preview; nothing has been submitted yet.`;
+      status.className = "inline-note";
+    } catch (error) { status.textContent = error.message; status.className = "inline-note application-error"; }
+  }
+  updatePermissions();
+}
+
+async function previewApplicationBatch() {
+  if (!mayWrite()) return;
+  const selection = state.applicationFile;
+  if (!applicationTools.matchesSelection(selection, state.selectedAppId, $("application-batch-file").files[0])) return;
+  resetApplicationPreview();
+  const generation = state.applicationPreviewGeneration;
+  const result = $("application-batch-preview"); result.hidden = false;
+  result.append(element("p", "Evaluating this batch without retaining records…", "field-help"));
+  try {
+    const response = await api(`/api/applications/${encodeURIComponent(selection.appId)}/preview/csv`, {method: "POST", body: selection.file, contentType: "text/csv", rawBody: true});
+    if (generation !== state.applicationPreviewGeneration || !applicationTools.matchesSelection(selection, state.selectedAppId, $("application-batch-file").files[0])) return;
+    const preview = applicationTools.presentPreview(response, selection.appId);
+    state.applicationPreview = {selection, preview};
+    result.replaceChildren(element("h4", `${preview.rows.length} rows previewed`), element("p", "This preview has not retained any records. Review the results, then choose Import previewed file.", "field-help"));
+    appendApplicationCounts(result, preview.summary); appendApplicationRows(result, preview.rows, false);
+    appendApplicationCheckpoint(result, preview.checkpoint, preview.evaluatedAt, "Preview evaluated");
+    $("application-commit-actions").hidden = false;
+  } catch (error) {
+    if (generation !== state.applicationPreviewGeneration || error instanceof StaleSessionError) return;
+    result.replaceChildren(element("p", error.message, "application-error"));
+    throw error;
+  } finally { updatePermissions(); }
+}
+
+function applicationReportPath(id = state.selectedAppId, filters = state.applicationReportFilters) {
+  const params = new URLSearchParams();
+  for (const key of ["profile_id", "start", "end"]) if (filters[key]) params.set(key, filters[key]);
+  return `/api/applications/${encodeURIComponent(id)}/report${params.size ? `?${params}` : ""}`;
+}
+
+async function loadApplicationReport() {
+  const id = state.selectedAppId;
+  if (!id || !state.token) return;
+  const generation = ++state.applicationReportGeneration;
+  state.applicationReportLoading = true; state.applicationReport = null;
+  const notice = $("application-report-message"); notice.hidden = false; notice.textContent = "Loading current retained outcomes…";
+  $("application-report-content").replaceChildren(); updatePermissions();
+  try {
+    const response = await api(applicationReportPath(id));
+    if (generation !== state.applicationReportGeneration || id !== state.selectedAppId) return;
+    state.applicationReport = applicationTools.presentReport(response, id);
+    renderApplicationReport(); notice.hidden = true; notice.textContent = "";
+  } catch (error) {
+    if (generation !== state.applicationReportGeneration || id !== state.selectedAppId || error instanceof StaleSessionError) return;
+    notice.textContent = error.message;
+    throw error;
+  } finally {
+    if (generation === state.applicationReportGeneration) { state.applicationReportLoading = false; updatePermissions(); }
+  }
+}
+
+function appendApplicationValues(container, entries, caption) {
+  if (!entries.length) return;
+  const table = applicationTable([caption, "Value"], caption);
+  for (const [label, value] of entries) {
+    const row = element("tr"); const heading = element("th", label); heading.scope = "row";
+    row.append(heading, element("td", formatValue(value))); table.body.append(row);
+  }
+  container.append(table.wrapper);
+}
+
+function appendApplicationMetrics(container, metrics) {
+  if (metrics.absolute_error) {
+    const metric = metrics.absolute_error;
+    const unit = metric.unit ? ` (${metric.unit})` : "";
+    appendApplicationValues(container, [
+      ["Evaluated error measurements", metric.count], [`Total absolute error${unit}`, metric.sum],
+      [`Maximum absolute error${unit}`, metric.max ?? "Not defined"],
+      [`Mean absolute error${unit}, exact fraction`, metric.mean ? `${metric.mean.numerator} / ${metric.mean.denominator}` : "Not defined"],
+    ], "Forecast error in this group");
+  }
+  if (metrics.outcomes) {
+    const outcomeLabels = {hit: "Warning with observed event", missed_warning: "Observed event without warning", false_warning: "Warning without observed event", correct_quiet: "No warning and no observed event"};
+    const entries = Object.entries(outcomeLabels).map(([key, label]) => [label, metrics.outcomes[key]]);
+    entries.push(["Evaluated records", metrics.evaluated_denominator]);
+    if (metrics.evaluation_modes) {
+      entries.push(["Prospectively registered evaluated records", metrics.evaluation_modes.prospectively_registered]);
+      entries.push(["Retrospectively evaluated records", metrics.evaluation_modes.retrospective]);
+    }
+    for (const key of ["precision", "recall"]) {
+      const ratio = metrics[key];
+      if (ratio) entries.push([`${humanize(key)}, exact fraction`, ratio.defined === false ? `Undefined (${ratio.numerator} / ${ratio.denominator})` : `${ratio.numerator} / ${ratio.denominator}`]);
+    }
+    appendApplicationValues(container, entries, "Outcomes in uploaded, evaluated records");
+  }
+}
+
+function renderApplicationReport() {
+  const report = state.applicationReport;
+  const container = $("application-report-content"); container.replaceChildren();
+  if (!report) return;
+  const filters = state.applicationReportFilters;
+  container.append(element("h4", "Current record outcomes"), element("p", `${filters.profile_id ? `Profile ${filters.profile_id}` : "All application profiles"} · ${filters.start ? `from ${utcDate(filters.start)}` : "no start limit"} · ${filters.end ? `before ${utcDate(filters.end)}` : "no end limit"}`, "field-help"), element("p", `Generated ${utcDate(report.generated_at)}`, "field-help"));
+  appendApplicationCounts(container, report.counts, ["current", "accepted", "needs_review", "insufficient_evidence"]);
+  container.append(element("p", `${number(report.counts.pending)} awaiting outcome evidence · ${number(report.counts.other_insufficient)} with other insufficient evidence. Both are included in the insufficient-evidence total.`, "field-help"));
+  appendApplicationValues(container, ["retained", "superseded", "reviewed", "unreviewed", "unreviewed_needs_review"].map((key) => [applicationTools.COUNT_LABELS[key], report.counts[key]]), "Record history and follow-up");
+  container.append(element("p", "Retained totals include the selected current records and their earlier versions, even if an earlier version is outside the date range. Follow-up counts use the latest review on each current record; reviews preserve its original check result.", "field-help"));
+  if (!report.groups.length) container.append(element("p", "No retained records match this application and the applied filters.", "empty-state"));
+  else container.append(element("h4", "Results by profile, unit and contract"), element("p", "Groups keep their original profile settings. Measurements and ratios are shown exactly; they are not combined across different units or profiles.", "field-help"));
+  for (const group of report.groups) {
+    const section = element("details", undefined, "application-report-group"); section.open = true;
+    const heading = element("summary");
+    heading.append(element("strong", group.profile_name || group.profile_id), element("span", `${group.profile_id} · Unit: ${group.unit ?? "not declared"} · Contract: ${group.contract_version}`, "field-help"));
+    section.append(heading); appendApplicationCounts(section, group.counts);
+    section.append(element("p", `${number(group.counts.current)} current records · ${number(group.counts.pending)} awaiting outcome evidence · ${number(group.counts.other_insufficient)} with other insufficient evidence.`, "field-help"));
+    appendApplicationValues(section, Object.entries(group.reason_counts || {}).map(([key, value]) => [humanize(key), value]), "Recorded reasons");
+    appendApplicationValues(section, Object.entries(group.review_counts || {}).map(([key, value]) => [key === "unreviewed" ? "Without operator follow-up" : labels[key] || humanize(key), value]), "Operator follow-up");
+    appendApplicationMetrics(section, group.metrics || {});
+    const policy = element("details", undefined, "application-profile-settings"); policy.append(element("summary", "Retained profile settings"));
+    const settings = Object.entries(group.policy || {}).map(([key, value]) => [humanize(key), value]);
+    if (settings.length) appendApplicationValues(policy, settings, "Setting");
+    else policy.append(element("p", "This profile has no configurable thresholds.", "field-help"));
+    section.append(policy); container.append(section);
+  }
+  appendApplicationCheckpoint(container, report.checkpoint, report.generated_at, "Report generated");
 }
 
 function updateProfileOptions(selected) {
@@ -1007,6 +1289,66 @@ window.addEventListener("hashchange", () => switchView(location.hash.slice(1), t
 $("application-search").addEventListener("input", renderCatalog);
 $("record-profile").addEventListener("change", () => { renderSelectedPolicy(); updatePermissions(); });
 $("profile-application").addEventListener("change", renderPolicyFields);
+for (const button of document.querySelectorAll("[data-application-mode]")) button.addEventListener("click", () => setApplicationMode(button.dataset.applicationMode));
+$("application-batch-file").addEventListener("change", prepareApplicationFile);
+$("application-batch-form").addEventListener("submit", (event) => {
+  event.preventDefault(); clearMessage();
+  withBusy($("application-preview-button"), "Previewing…", previewApplicationBatch).catch(reportError);
+});
+$("application-import-button").addEventListener("click", async () => {
+  clearMessage();
+  const batch = state.applicationPreview;
+  if (!mayWrite() || !batch || !applicationTools.matchesSelection(batch.selection, state.selectedAppId, $("application-batch-file").files[0])) return;
+  const {selection, preview} = batch;
+  const epoch = state.epoch;
+  state.applicationImporting = true; updatePermissions();
+  try {
+    await withBusy($("application-import-button"), "Importing…", async () => {
+      const response = await api(`/api/applications/${encodeURIComponent(selection.appId)}/import/csv`, {method: "POST", body: selection.file, contentType: "text/csv", rawBody: true});
+      const receipts = applicationTools.presentReceipts(response, selection.appId, preview.rows.length);
+      if (state.applicationPreview === batch && applicationTools.matchesSelection(state.applicationFile, selection.appId, selection.file)) {
+        const result = $("application-batch-result"); result.replaceChildren(); result.hidden = false;
+        result.append(element("h4", `${receipts.rows.length} final receipts returned`), element("p", `${selection.file.name} · ${receipts.created} new records retained · ${receipts.replayed} existing receipts recovered.`, "field-help"));
+        appendApplicationCounts(result, receipts.summary); appendApplicationRows(result, receipts.rows, true);
+      }
+      if (state.applicationPreview === batch) {
+        resetApplicationPreview(); state.applicationFile = null; $("application-batch-file").value = "";
+        $("application-file-status").textContent = ""; $("application-file-status").hidden = true;
+      }
+      await Promise.all([refreshSummaries(), loadRecords(), state.selectedAppId === selection.appId ? loadApplicationReport() : Promise.resolve(), selection.appId === "grid.warning_outcome" && state.selectedPilotId ? loadPilotReport() : Promise.resolve()]);
+      showMessage(`Batch retained for ${appTitle(selection.appId)}. The final receipt results are available for inspection.`);
+    });
+  } catch (error) { reportError(error); }
+  finally { if (epoch === state.epoch) { state.applicationImporting = false; updatePermissions(); } }
+});
+$("application-template").addEventListener("click", () => withBusy($("application-template"), "Preparing…", async () => {
+  const id = state.selectedAppId;
+  if (!id) return;
+  const blob = await api(`/api/applications/${encodeURIComponent(id)}/template.csv`, {responseKind: "csv"});
+  downloadBlob(blob, `recognition-${id.replace(/[^A-Za-z0-9_-]/g, "_")}-template.csv`);
+  showMessage(`Empty template downloaded for ${appTitle(id)}. Fill its columns with your records and registered references.`, "info");
+}).catch(reportError));
+$("application-report-form").addEventListener("submit", (event) => {
+  event.preventDefault(); clearMessage();
+  try {
+    const start = fromControlDate($("application-report-start").value, "Report start") || "";
+    const end = fromControlDate($("application-report-end").value, "Report end") || "";
+    if (start && end && start >= end) throw new Error("The report end must be later than its start.");
+    state.applicationReportFilters = {profile_id: $("application-report-profile").value, start, end};
+    withBusy($("application-report-refresh"), "Refreshing…", loadApplicationReport).catch(reportError);
+  } catch (error) { reportError(error); }
+});
+$("application-report-reset").addEventListener("click", () => {
+  $("application-report-form").reset(); state.applicationReportFilters = {profile_id: "", start: "", end: ""};
+  loadApplicationReport().catch(reportError);
+});
+$("application-report-export").addEventListener("click", () => withBusy($("application-report-export"), "Preparing…", async () => {
+  const id = state.selectedAppId;
+  if (!id) return;
+  const blob = await api(applicationReportPath(id), {responseKind: "blob"});
+  downloadBlob(blob, `recognition-${id.replace(/[^A-Za-z0-9_-]/g, "_")}-report-${new Date().toISOString().slice(0, 10)}.json`);
+  showMessage(`A fresh report for ${appTitle(id)} with the applied filters was downloaded. Its original JSON retains exact values and the evidence checkpoint.`);
+}).catch(reportError));
 
 $("record-form").addEventListener("submit", async (event) => {
   event.preventDefault(); clearMessage();
@@ -1020,7 +1362,7 @@ $("record-form").addEventListener("submit", async (event) => {
       state.pendingRecord = null;
       if (state.selectedAppId === payload.app_id) renderSubmission(result);
       showMessage(result.replayed ? "The existing receipt was recovered. No duplicate record was created." : "Record evaluated and retained. Review the result and the recorded evidence.");
-      await Promise.all([refreshSummaries(), loadRecords(), payload.app_id === "grid.warning_outcome" && state.selectedPilotId ? loadPilotReport() : Promise.resolve()]);
+      await Promise.all([refreshSummaries(), loadRecords(), payload.app_id === "grid.warning_outcome" && state.selectedPilotId ? loadPilotReport() : Promise.resolve(), state.selectedAppId === payload.app_id && state.applicationReport ? loadApplicationReport() : Promise.resolve()]);
     });
   } catch (error) { reportError(error); }
 });
@@ -1051,7 +1393,7 @@ $("profile-form").addEventListener("submit", async (event) => {
     await withBusy(button, "Creating…", async () => {
       await api("/api/profiles", {method: "POST", body});
       const profiles = await api("/api/profiles"); state.profiles = profiles.items || [];
-      $("profile-form").reset(); renderPolicyFields(); renderRegistry(); updateProfileOptions(); await refreshSummaries();
+      $("profile-form").reset(); renderPolicyFields(); renderRegistry(); updateProfileOptions(); updateApplicationReportProfiles(); await refreshSummaries();
       showMessage(`Profile ${body.id} created. Its settings are preserved for records that use it.`);
     });
   } catch (error) { reportError(error); }
@@ -1081,7 +1423,7 @@ $("review-form").addEventListener("submit", async (event) => {
   try {
     await withBusy(button, "Retaining…", async () => {
       await api(`/api/records/${encodeURIComponent(id)}/review`, {method: "POST", body});
-      await Promise.all([openRecord(id), refreshSummaries(), loadRecords()]);
+      await Promise.all([openRecord(id), refreshSummaries(), loadRecords(), state.applicationReport ? loadApplicationReport() : Promise.resolve()]);
       showMessage("Operator follow-up retained alongside the original check result.");
     });
   } catch (error) { reportError(error); }
@@ -1099,7 +1441,7 @@ $("import-form").addEventListener("submit", async (event) => {
       const result = $("import-result"); result.replaceChildren(); result.hidden = false;
       result.append(element("strong", `${items.length} receipts returned`), element("p", `${items.length - replayed} new records retained · ${replayed} existing receipts recovered.`));
       state.pendingImport = null; $("import-file").value = ""; $("import-preview").hidden = true;
-      await Promise.all([refreshSummaries(), loadRecords()]);
+      await Promise.all([refreshSummaries(), loadRecords(), state.applicationReport ? loadApplicationReport() : Promise.resolve()]);
       showMessage("Batch processing completed. Each submitted request has a retained receipt.");
     });
   } catch (error) { reportError(error); }
@@ -1163,7 +1505,7 @@ $("pilot-import-form").addEventListener("submit", async (event) => {
         state.pendingPilotImport = null; $("pilot-import-file").value = "";
         $("pilot-import-preview").replaceChildren(); $("pilot-import-preview").hidden = true;
       }
-      await Promise.all([refreshSummaries(), loadRecords(), state.selectedPilotId === batch.pilotId ? loadPilotReport() : Promise.resolve()]);
+      await Promise.all([refreshSummaries(), loadRecords(), state.selectedPilotId === batch.pilotId ? loadPilotReport() : Promise.resolve(), state.selectedAppId === "grid.warning_outcome" && state.applicationReport ? loadApplicationReport() : Promise.resolve()]);
       if (state.audit?.ok !== false) showMessage(`CSV batch retained for pilot ${batch.pilotId}. Its cohort report keeps missing and pending windows separate from observed outcomes.`);
     });
   } catch (error) { reportError(error); }

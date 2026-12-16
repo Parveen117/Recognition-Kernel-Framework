@@ -46,7 +46,8 @@ jobs:
         run: |
           node --check applications/recognition_ops/static/app.js
           node --check applications/recognition_ops/static/pilot-data.js
-          node --test applications/recognition_ops/test_frontend.cjs applications/recognition_ops/test_pilot_frontend.cjs
+          node --check applications/recognition_ops/static/application-data.js
+          node --test applications/recognition_ops/test_frontend.cjs applications/recognition_ops/test_pilot_frontend.cjs applications/recognition_ops/test_application_frontend.cjs
       - name: Build deployable container
         run: docker build -f applications/recognition_ops/Dockerfile -t recognition-ops:ci .
       - name: Exercise container authentication and restart persistence

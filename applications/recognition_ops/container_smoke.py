@@ -49,7 +49,7 @@ def main(argv=None):
         binding = docker("port", name, "8080/tcp").splitlines()[0]
         base = "http://" + binding
 
-        def request(path, payload=None, key=None, authenticate=True, csv_text=None):
+        def request(path, payload=None, key=None, authenticate=True, csv_text=None, text_response=False):
             headers = {"Content-Type": "text/csv" if csv_text is not None else "application/json"}
             if authenticate:
                 headers["Authorization"] = "Bearer " + token
@@ -60,7 +60,7 @@ def main(argv=None):
                 data = csv_text.encode("utf-8")
             req = urllib.request.Request(base + path, data=data, headers=headers)
             with urllib.request.urlopen(req, timeout=5) as response:
-                return json.load(response)
+                return response.read().decode("utf-8") if text_response else json.load(response)
 
         def wait_ready():
             deadline = time.monotonic() + 45
@@ -91,6 +91,32 @@ def main(argv=None):
                          "inputs": {"reported_total": "0.3", "terms": ["0.1", "0.2"], "unit": "count", "calculation_id": "smoke-calc"}}, key="smoke-request")
         record_id = result["record"]["id"]
         assert result["record"]["result"]["status"] == "accepted"
+        # Exercise the new flat workflow through the actual packaged HTTP server.
+        application = "/api/applications/ai.sum_reconciliation"
+        schema = request(application + "/csv-schema")
+        template = request(application + "/template.csv", text_response=True)
+        flat_columns = [column["name"] for column in schema["columns"]]
+        assert list(csv.reader(io.StringIO(template))) == [flat_columns]
+        assert "RecognitionApplicationData" in request("/static/application-data.js", authenticate=False, text_response=True)
+        flat_stream = io.StringIO(newline="")
+        flat_writer = csv.DictWriter(flat_stream, fieldnames=flat_columns)
+        flat_writer.writeheader()
+        flat_writer.writerow({"request_id": "flat-smoke-request", "profile_id": "smoke-policy",
+            "subject": "smoke-subject", "occurred_at": "2020-01-01T12:00:00Z",
+            "sources_json": '["smoke-source"]', "reported_total": "0.3",
+            "terms": "[0.1,0.2]", "unit": "count", "calculation_id": "flat-smoke-calc"})
+        flat_input = flat_stream.getvalue()
+        preview_checkpoint = request("/api/audit")
+        preview = request(application + "/preview/csv", csv_text=flat_input)
+        assert preview["preview"] and preview["summary"]["accepted"] == 1
+        assert preview["rows"][0]["result"]["metrics"]["computed_total"] == "0.3"
+        unchanged = request("/api/audit")
+        assert (preview_checkpoint["count"], preview_checkpoint["head"]) == (unchanged["count"], unchanged["head"])
+        flat_record = request(application + "/import/csv", csv_text=flat_input)["items"][0]["record"]
+        assert request(application + "/import/csv", csv_text=flat_input)["items"][0]["replayed"]
+        application_report = request(application + "/report")
+        assert application_report["scope"] == "uploaded_records" and application_report["population_coverage"] == "unknown"
+        assert application_report["counts"]["current"] == application_report["counts"]["accepted"] == 2
         # A deliberately partial synthetic cohort exercises the real deployment
         # path without claiming field performance or filling missing windows.
         stamp = lambda value: value.isoformat(timespec="seconds").replace("+00:00", "Z")
@@ -138,6 +164,8 @@ def main(argv=None):
         base = "http://" + binding
         wait_ready()
         assert request("/api/records/" + record_id)["id"] == record_id
+        assert request("/api/records/" + flat_record["id"])["result"] == flat_record["result"]
+        assert request(application + "/report")["counts"] == application_report["counts"]
         after = request("/api/audit")
         assert before["ok"] and after["ok"]
         assert (before["count"], before["head"]) == (after["count"], after["head"])
@@ -149,7 +177,7 @@ def main(argv=None):
         assert preflight["ok"] and len(preflight["checks"]) == 7
         assert preflight["checkpoint"] == restored["checkpoint"]
         assert preflight["pilot"]["counts"] == restored["counts"]
-        print("PASS: unprivileged container, authentication, 30 contracts, exact decimals, complete-cohort grid import, restart persistence and read-only site preflight.")
+        print("PASS: unprivileged container, authentication, 30 contracts, exact decimals, flat CSV preview/import/report, complete-cohort grid import, restart persistence and read-only site preflight.")
         return 0
     finally:
         docker("rm", "-f", name, required=False)

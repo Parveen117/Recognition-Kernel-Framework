@@ -48,6 +48,10 @@ The [14 December inventory](https://github.com/Parveen117/IEL-Information-Entrop
 service for all 30 application checks: named inputs and units, explicit saved policies,
 registered evidence references, persistent evaluations, review actions and an operator
 interface. It accepts real records through authenticated JSON and CSV interfaces.
+The [application workflow guide](applications/recognition_ops/APPLICATION_WORKFLOWS.md)
+adds a separate flat CSV template for each contract, a server-evaluated preview that
+leaves retained evidence unchanged, and filtered application reports. Pending outcomes,
+incomplete evidence and operator reviews remain distinct in the reports.
 The original replay above remains the first review step and retains its published
 inputs and commitment. The service has its own software verification and deployment
 instructions; forecasts and measurements still need their independent domain evidence.
