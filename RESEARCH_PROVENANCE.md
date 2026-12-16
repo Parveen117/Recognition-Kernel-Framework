@@ -3,6 +3,34 @@
 Canonical repository: **[Parveen117/Recognition-Kernel-Framework](https://github.com/Parveen117/Recognition-Kernel-Framework)**. Maintainer: **@Parveen117**.
 For author and contributor credit, retain the repository's citation metadata and the credits in the specific work being cited.
 
+## Current archive: v3.2, 16 December 2026
+
+The [v3.2 release](https://github.com/Parveen117/Recognition-Kernel-Framework/releases/tag/v3.2)
+archives commit `0b9731f216dd0e7dbe6b75467816811c44a4f71d` and tree
+`65121d8f2203a16a45903150788faa80ad12fa59`. It includes the 30 synthetic global
+application examples, application-first AI instructions and the scoped
+public-release audit repair. The release commit's
+[repository checks](https://github.com/Parveen117/Recognition-Kernel-Framework/actions/runs/49732267338)
+passed: 19 audit tests, 8 navigation tests and the full public-release text audit.
+
+Zenodo published [version DOI 10.5281/zenodo.21879165](https://zenodo.org/records/21879165)
+in the existing concept series `10.5281/zenodo.21760118`. The record's public JSON
+reports creation at `2026-12-16T06:12:14.310956+00:00`; GitHub published the release
+at `2026-12-16T06:12:04Z`. The earlier v3.1 record and release tag remain intact.
+
+The downloaded archive is **37,473,882 bytes**. Its SHA-256 is
+`a7a63ca7aa6f3731849b4354aa7a766089b03176fe6b2c051b4e95f9eeb39935`.
+Under Python 3.12.16, all **8,141 archived files** were compared byte-for-byte
+against Git blobs at the release commit: **zero missing, extra or changed files**.
+The archive MD5 also matches Zenodo's published checksum.
+
+See the [machine-readable archival receipt](provenance/2026-12-16/zenodo_archive_v3_2.json)
+for the record identity, timestamps, checksums, CI reference and key-file hashes.
+This receipt and the citation DOI update were added after archival and are not
+themselves inside the immutable v3.2 archive. Archive verification establishes
+content identity; each research packet retains its own proof and evidence scope,
+and the application examples remain synthetic checks requiring field validation.
+
 ## Dated content record
 
 Recorded on **2026-10-26 (UTC)**, before this provenance update:

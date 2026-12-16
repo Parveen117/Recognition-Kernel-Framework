@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-12-16",
+  "repository": "https://github.com/Parveen117/Recognition-Kernel-Framework",
+  "release": {
+    "tag": "v3.2",
+    "commit": "0b9731f216dd0e7dbe6b75467816811c44a4f71d",
+    "tree": "65121d8f2203a16a45903150788faa80ad12fa59",
+    "github_release_id": 484343853,
+    "url": "https://github.com/Parveen117/Recognition-Kernel-Framework/releases/tag/v3.2",
+    "published_at": "2026-12-16T06:12:04Z",
+    "immutable": true
+  },
+  "zenodo": {
+    "record_id": "21879165",
+    "record_url": "https://zenodo.org/records/21879165",
+    "version": "v3.2",
+    "version_doi": "10.5281/zenodo.21879165",
+    "concept_record_id": "21760118",
+    "concept_doi": "10.5281/zenodo.21760118",
+    "created": "2026-12-16T06:12:14.310956+00:00",
+    "updated": "2026-12-16T06:12:14.761380+00:00",
+    "is_published": true,
+    "version_index": 4,
+    "is_latest_at_verification": true,
+    "metadata_source": "Public record JSON downloaded through the Zenodo Export control."
+  },
+  "archive": {
+    "archive_name": "Parveen117/Recognition-Kernel-Framework-v3.2.zip",
+    "archive_bytes": 37473882,
+    "archive_sha256": "a7a63ca7aa6f3731849b4354aa7a766089b03176fe6b2c051b4e95f9eeb39935",
+    "published_md5": "cbee27e90d85fcb8f6c14df06dcc54e9",
+    "actual_md5": "cbee27e90d85fcb8f6c14df06dcc54e9",
+    "archive_root": "Parveen117-Recognition-Kernel-Framework-0b9731f/",
+    "uncompressed_bytes": 164720302
+  },
+  "verification": {
+    "python_version": "3.12.16",
+    "comparison": "Every archived file compared byte-for-byte with git cat-file --batch at the release commit; no extraction.",
+    "files_compared": 8141,
+    "missing": [],
+    "extra": [],
+    "changed": [],
+    "key_file_sha256": {
+      ".github/workflows/repository-checks.yml": "992089c08efe4fd44c630b8332ee29366a3da6765b8dfdb7e13e2b0278424a8e",
+      "AGENTS.md": "ff5e3507251401b17cb28d6e04f6860acef30a6eb36b499bd2b5d1de8a68e6a2",
+      "AI_RESEARCH_GUIDE.md": "10d21b006f2f4dbc95c88ea79859621b8dc7cb45a7e955a57c900ecce318860a",
+      "CITATION.cff": "0c10f8f3331c286e82716c7a2bbb55fb62d388eb20fb4ada79a440cf6f85e403",
+      "CLAIM_BOUNDARY.md": "80919395cd3e92aa14a18961170b4e68b8337cc3603b33ca4a285ee20d4df670",
+      "GLOBAL_APPLICATIONS.md": "f42560d26735603dd340a094f1b40d98e0389113f22bbef97a62889d3a2f1c9b",
+      "NOTICE.md": "b6e24bee2e59120caa353c692525e9eaeea2065fb3190ccc8e59629ba3471e3d",
+      "PATENT_NOTICE.md": "466fd37f7c649419c3b5c7a31326b19dc6d74880efa03c9e73e0bfe032a18bc1",
+      "README.md": "f825ec0dbdee0c676c1dcc1513135748fa09837ec69d669d53fdb00fc509d397",
+      "global_applications.py": "81d3dda28f8a4d37cbeb29ef99a0ef021843676304c8ee8e901e170e3e4d2bd9",
+      "scripts/public_release_audit.py": "5d157e101d7601ccee8d2e9de0dc8ceefbd6797b31bb54abd8d487de2915c203",
+      "scripts/test_public_release_audit.py": "89360dd942c12d69196b21c78bad7f431418db631c702bd7e5df3cbbc3936ef5"
+    },
+    "result": "PASS"
+  },
+  "release_ci": {
+    "run_id": 49732267338,
+    "url": "https://github.com/Parveen117/Recognition-Kernel-Framework/actions/runs/49732267338",
+    "head_sha": "0b9731f216dd0e7dbe6b75467816811c44a4f71d",
+    "event": "push",
+    "conclusion": "success",
+    "audit_tests": 19,
+    "navigation_tests": 8,
+    "public_release_audit": "PASS"
+  },
+  "scope": "This receipt verifies the published archive identity and byte agreement with the release commit. It does not expand scientific, security, field-validation or operational-readiness claims. The receipt and later citation DOI update are subsequent metadata, outside the immutable v3.2 archive."
+}
