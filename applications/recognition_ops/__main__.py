@@ -1,4 +1,4 @@
-"""Serve, inspect and back up a Recognition Operations deployment."""
+"""Serve, operate, inspect and back up a Recognition Operations deployment."""
 
 import argparse
 import json
@@ -6,6 +6,12 @@ import os
 from pathlib import Path
 import secrets
 import sys
+
+
+class _ArgumentParser(argparse.ArgumentParser):
+    def error(self, message):
+        # Argument values can contain private file paths or accidental secrets.
+        raise ValueError("Invalid command arguments. Use --help or the command's --help for usage.")
 
 
 def private_write(path: Path, content: str) -> None:
@@ -18,7 +24,7 @@ def main(argv=None) -> int:
     if sys.version_info[:2] != (3, 12):
         print("Recognition Operations requires Python 3.12.", file=sys.stderr)
         return 2
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = _ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     serve = commands.add_parser("serve", help="Run the HTTP service with explicit environment configuration")
     serve.add_argument("--host", default="127.0.0.1")
@@ -45,8 +51,12 @@ def main(argv=None) -> int:
         sub = commands.add_parser(command)
         sub.add_argument("--db", required=True, type=Path)
         sub.add_argument("--output", required=True, type=Path)
-    args = parser.parse_args(argv)
+    from .application_cli import COMMANDS, add_commands, run as run_application
+    add_commands(commands)
     try:
+        args = parser.parse_args(argv)
+        if args.command in COMMANDS:
+            return run_application(args)
         if args.command == "init-secrets":
             directory = args.directory.resolve()
             directory.mkdir(parents=True, mode=0o700, exist_ok=True)

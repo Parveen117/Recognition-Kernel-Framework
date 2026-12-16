@@ -729,14 +729,9 @@ class Store:
                     raise
             return results
 
-    def preview_application_batch(self, app_id: str, items: list[dict], actor: str,
-                                  evaluator: Callable) -> dict:
-        """Evaluate the complete ordered batch in an isolated in-memory snapshot.
-
-        The persistent database is only read. Previewed rows do not reserve IDs,
-        consume sequences or create audit events. Import evaluates again against
-        its own transaction and clock, so a preview is not a commit guarantee.
-        """
+    @classmethod
+    def _checked_application_batch(cls, app_id: str, items: list[dict], actor: str) -> list[tuple]:
+        """Validate application identity and distinct request IDs before storage."""
         from .contracts import catalog
         _actor(actor, {"admin", "operator"})
         if app_id not in {entry["id"] for entry in catalog()}:
@@ -747,7 +742,7 @@ class Store:
         for number, item in enumerate(items, 2):
             try:
                 value = _fields(item, {"payload", "request_id"})
-                payload = self._envelope(value["payload"])
+                payload = cls._envelope(value["payload"])
                 key = _identifier(value["request_id"], "request_id")
                 if payload["app_id"] != app_id:
                     raise ValidationError("Every row must use the selected application.", "application_mismatch", field="app_id")
@@ -758,6 +753,53 @@ class Store:
             except StoreError as error:
                 error.row = number
                 raise
+        return checked
+
+    @staticmethod
+    def _audit_checkpoint(connection: sqlite3.Connection) -> dict:
+        """Read the head within a transaction whose ledger has been verified."""
+        last = connection.execute("SELECT seq, hash FROM audit_events ORDER BY seq DESC LIMIT 1").fetchone()
+        return {"count": last["seq"], "head": last["hash"]} if last else {"count": 0, "head": ZERO_HASH}
+
+    def commit_application_batch(self, app_id: str, items: list[dict], actor: str,
+                                 evaluator: Callable, *, expected_count: int,
+                                 expected_head: str) -> dict:
+        """Commit against the reviewed ledger head, returning exact before/after receipts.
+
+        The comparison, evaluation, inserts and resulting checkpoint share one
+        write transaction. A changed ledger rejects the entire operation. The
+        evaluator still uses the current clock; a preview never freezes time.
+        """
+        if (type(expected_count) is not int or expected_count < 0
+                or not isinstance(expected_head, str) or not _SHA256.fullmatch(expected_head)):
+            raise ValidationError("Supply a nonnegative audit count and lowercase SHA-256 head.",
+                                  "invalid_checkpoint", field="checkpoint")
+        checked = self._checked_application_batch(app_id, items, actor)
+        with self._transaction(write=True) as connection:
+            previous = self._audit_checkpoint(connection)
+            if previous != {"count": expected_count, "head": expected_head}:
+                raise ConflictError("The evidence ledger changed after preview. Review a fresh preview before import.",
+                                    "checkpoint_changed", field="checkpoint")
+            now = self._now()
+            results = []
+            for number, (payload, key) in enumerate(checked, 2):
+                try:
+                    results.append(self._ingest(connection, payload, key, actor, evaluator, now))
+                except StoreError as error:
+                    error.row = number
+                    raise
+            return {"app_id": app_id, "items": results, "previous_checkpoint": previous,
+                    "checkpoint": self._audit_checkpoint(connection), "evaluated_at": now}
+
+    def preview_application_batch(self, app_id: str, items: list[dict], actor: str,
+                                  evaluator: Callable) -> dict:
+        """Evaluate the complete ordered batch in an isolated in-memory snapshot.
+
+        The persistent database is only read. Previewed rows do not reserve IDs,
+        consume sequences or create audit events. Import evaluates again against
+        its own transaction and clock, so a preview is not a commit guarantee.
+        """
+        checked = self._checked_application_batch(app_id, items, actor)
         with self._transaction() as connection:
             verified = self._verify(connection)
             if not verified["ok"]:

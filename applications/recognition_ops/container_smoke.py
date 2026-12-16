@@ -4,6 +4,7 @@ import argparse
 import csv
 from datetime import datetime, timedelta, timezone
 import io
+import hashlib
 import json
 import secrets
 import shutil
@@ -117,6 +118,50 @@ def main(argv=None):
         application_report = request(application + "/report")
         assert application_report["scope"] == "uploaded_records" and application_report["population_coverage"] == "unknown"
         assert application_report["counts"]["current"] == application_report["counts"]["accepted"] == 2
+
+        # Run all four local commands as the same unprivileged deployment user.
+        # They share the live SQLite workspace without using an HTTP credential.
+        cli_input = flat_input.replace("flat-smoke-request", "cli-smoke-request").replace(
+            "flat-smoke-calc", "cli-smoke-calc")
+        docker("exec", name, "python", "-c",
+               "import os,sys; fd=os.open('/data/cli-input.csv', os.O_WRONLY|os.O_CREAT|os.O_EXCL, 0o600); "
+               "output=os.fdopen(fd,'w',encoding='utf-8',newline=''); output.write(sys.argv[1]); output.close()",
+               cli_input)
+
+        def local_application(command, *arguments):
+            return docker("exec", name, "python", "-m", "applications.recognition_ops",
+                          command, "--app-id", "ai.sum_reconciliation", *arguments)
+
+        def private_json(path):
+            assert docker("exec", name, "stat", "-c", "%a", path) == "600"
+            return json.loads(docker("exec", name, "cat", path))
+
+        local_application("application-template", "--output", "/data/cli-template.csv")
+        assert docker("exec", name, "cat", "/data/cli-template.csv") == template.strip()
+        local_application("application-preview", "--db", "/data/recognition.sqlite3",
+                          "--csv", "/data/cli-input.csv", "--output", "/data/cli-preview.json")
+        cli_preview = private_json("/data/cli-preview.json")
+        assert cli_preview["input"]["sha256"] == hashlib.sha256(cli_input.encode("utf-8")).hexdigest()
+        cli_before = request("/api/audit")
+        assert cli_preview["checkpoint"] == {key: cli_before[key] for key in ("count", "head")}
+        local_application("application-import", "--db", "/data/recognition.sqlite3",
+                          "--csv", "/data/cli-input.csv",
+                          "--expected-sha256", cli_preview["input"]["sha256"],
+                          "--expected-count", str(cli_preview["checkpoint"]["count"]),
+                          "--expected-head", cli_preview["checkpoint"]["head"],
+                          "--output", "/data/cli-receipt.json")
+        cli_receipt = private_json("/data/cli-receipt.json")
+        cli_record = cli_receipt["items"][0]["record"]
+        assert cli_receipt["previous_checkpoint"] == cli_preview["checkpoint"]
+        assert cli_receipt["checkpoint"]["count"] == cli_before["count"] + 1
+        assert cli_record["result"]["metrics"]["computed_total"] == "0.3"
+        local_application("application-report", "--db", "/data/recognition.sqlite3",
+                          "--output", "/data/cli-report.json")
+        cli_report = private_json("/data/cli-report.json")
+        application_report = request(application + "/report")
+        assert cli_report["counts"] == application_report["counts"]
+        assert cli_report["checkpoint"] == cli_receipt["checkpoint"]
+        assert application_report["counts"]["current"] == application_report["counts"]["accepted"] == 3
         # A deliberately partial synthetic cohort exercises the real deployment
         # path without claiming field performance or filling missing windows.
         stamp = lambda value: value.isoformat(timespec="seconds").replace("+00:00", "Z")
@@ -165,6 +210,7 @@ def main(argv=None):
         wait_ready()
         assert request("/api/records/" + record_id)["id"] == record_id
         assert request("/api/records/" + flat_record["id"])["result"] == flat_record["result"]
+        assert request("/api/records/" + cli_record["id"])["result"] == cli_record["result"]
         assert request(application + "/report")["counts"] == application_report["counts"]
         after = request("/api/audit")
         assert before["ok"] and after["ok"]
@@ -177,7 +223,7 @@ def main(argv=None):
         assert preflight["ok"] and len(preflight["checks"]) == 7
         assert preflight["checkpoint"] == restored["checkpoint"]
         assert preflight["pilot"]["counts"] == restored["counts"]
-        print("PASS: unprivileged container, authentication, 30 contracts, exact decimals, flat CSV preview/import/report, complete-cohort grid import, restart persistence and read-only site preflight.")
+        print("PASS: unprivileged container, authentication, 30 contracts, exact decimals, flat CSV preview/import/report, guarded local application CLI, complete-cohort grid import, restart persistence and read-only site preflight.")
         return 0
     finally:
         docker("rm", "-f", name, required=False)

@@ -19,10 +19,15 @@ source. Existing v3.3 workspaces require the documented explicit schema upgrade.
 Execution evidence: [power-grid pilot verification](PILOT_VERIFICATION.md) and the
 [original service verification](VERIFICATION.md).
 
-Service **0.3.0** adds [batch workflows for all 30 applications](APPLICATION_WORKFLOWS.md):
+Service **0.4.0** includes [batch workflows for all 30 applications](APPLICATION_WORKFLOWS.md):
 download a contract-specific CSV template, evaluate the selected file without retaining
 it, explicitly import its records, then inspect a report for the selected policy and
 time interval. See the [workflow verification record](APPLICATION_VERIFICATION.md).
+
+The new [local operator CLI](APPLICATION_CLI.md) also creates templates, previews
+CSV files, imports against a reviewed file digest and ledger checkpoint, and exports
+filtered application reports. These commands support repeatable operations on the
+deployment host, with private output files and explicit recovery after a lost receipt.
 
 The application is a **single-host evidence and reconciliation pilot**. It evaluates
 forecasts and observations supplied by external systems. Upstream predictive models,
@@ -56,6 +61,7 @@ the [original application inventory](../../GLOBAL_APPLICATIONS.md) still apply.
 | Real-record ingestion | Authenticated JSON, atomic JSON batches and CSV import; 100 records per batch, with a 1 MiB request limit. |
 | Application CSV workbench | Thirty catalog-derived templates with individual input columns, exact numbers, row diagnostics, an isolated server preview and explicit atomic import. |
 | Application reports | Current outcomes, pending evidence and review counts for every contract; forecasts add exact error statistics and warning applications add outcome denominators. Grouping preserves policy, unit and version. |
+| Local application jobs | Four CLI commands cover all 30 contracts. Import checks the reviewed CSV digest and compares the ledger checkpoint inside the write transaction; changed history requires a fresh preview. |
 | Durable decisions | SQLite transactions retain input pairs, source references, exact calculations, reasons and server ingestion time. |
 | Pending completion | Binary warning windows and deliveries receive a linked successor record. Original predictions, schedules, profiles and source references remain retained. |
 | Operator review | Append acknowledgements, investigation notes and resolutions. A review does not rewrite the calculation or turn an unresolved observation into a known outcome. |

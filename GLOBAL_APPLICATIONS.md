@@ -52,6 +52,9 @@ The [application workflow guide](applications/recognition_ops/APPLICATION_WORKFL
 adds a separate flat CSV template for each contract, a server-evaluated preview that
 leaves retained evidence unchanged, and filtered application reports. Pending outcomes,
 incomplete evidence and operator reviews remain distinct in the reports.
+The [local operator CLI](applications/recognition_ops/APPLICATION_CLI.md) supports
+the same thirty contracts with private batch outputs, reviewed-file digest checks,
+transactional ledger checkpoint guards and recoverable import receipts.
 The original replay above remains the first review step and retains its published
 inputs and commitment. The service has its own software verification and deployment
 instructions; forecasts and measurements still need their independent domain evidence.

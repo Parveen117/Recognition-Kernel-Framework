@@ -1,9 +1,36 @@
 # All-application workflow verification
 
-Date: **16 December 2026**. Service version: **0.3.0**. Runtime: **CPython 3.12.16**
+Date: **16 December 2026**. Service version: **0.4.0**. Runtime: **CPython 3.12.16**
 and **Node 24.24.0**. Evaluation contract: `recognition-ops-1`; database schema: `2`.
 
-## Observed execution
+## Operator CLI extension: 0.4.0
+
+| Check | Observed result |
+| --- | --- |
+| Complete application Python suite | **195 test methods passed** under Python 3.12.16, including the preceding 172 methods and 23 new CLI/transaction methods. |
+| Local application commands | **15 test methods passed**. A catalog matrix exercises template, preview, guarded import, fresh-preview idempotent recovery and report for all 30 applications. |
+| Guarded storage transaction | **8 test methods passed**. Two simultaneous connections using one checkpoint produce one commit and one conflict; stale state stops before evaluation; invalid later rows roll back. |
+| Exact original input | Large integers and decimal totals remain exact. The input digest covers raw bytes, including BOM and CRLF controls; changed bytes reject import. |
+| Private output and recovery | Existing output files and SQLite auxiliary destinations reject before import. Simulated post-commit write, deletion and replacement failures return recovery status; retry returns retained records without duplicates. |
+| Time and report semantics | A current-clock evaluation can mark an observation stale after preview; reports retain the existing profile and half-open event-time filters. |
+| Application-first replay | The original 30 examples, 30 reversals, 30 missing-input checks and 90 transitions passed with the unchanged digest below. |
+
+Independent code review found that a receipt using SQLite's journal pathname could
+be removed during commit while the old implementation reported successful delivery.
+The fix rejects database/journal/WAL/shared-memory destinations before opening the
+store and verifies the reserved output's file identity after writing. The original
+reproduction now exits with validation status, opens no store, retains no new record
+and leaves its checkpoint unchanged. Regression controls also cover directory aliases
+and replacement files. This was corrected before integration.
+
+The [local job guide](APPLICATION_CLI.md) documents the four commands and receipt
+recovery. The container smoke path now invokes all four commands as UID 10001 against
+the live service's SQLite volume, checks private file modes, exact results and
+checkpoints, and verifies that the CLI-imported record survives service restart.
+Docker remains unavailable locally; the hosted Recognition Operations workflow is
+the execution gate for that packaged-container path.
+
+## Earlier web workflow execution: 0.3.0
 
 | Check | Observed result |
 | --- | --- |

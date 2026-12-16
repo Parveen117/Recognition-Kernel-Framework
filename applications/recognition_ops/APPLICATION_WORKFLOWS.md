@@ -1,10 +1,15 @@
 # Batch workflows for all thirty applications
 
-Recognition Operations **0.3.0** extends every application in the
+Recognition Operations **0.4.0** extends every application in the
 [thirty-contract catalog](README.md#thirty-operational-contracts) with a flat CSV
 template, a server-evaluated preview, an explicit atomic import and an application
 report. The service evaluates the supplied evidence using the administrator's saved
 policy and registered sources. It starts with an empty private workspace.
+
+For jobs run directly on the deployment host, use the [local operator CLI](APPLICATION_CLI.md).
+It adds a reviewed-file SHA-256 check and a ledger checkpoint comparison inside the
+import transaction. The browser and HTTP workflow below retain their existing
+commit-time re-evaluation behavior.
 
 ## Operator workflow
 

@@ -1,6 +1,12 @@
 # Recognition Kernel Framework
 
+<!-- GLOBAL_APPLICATIONS:START -->
 ## Start with [30 applications across 15 global challenges](GLOBAL_APPLICATIONS.md)
+
+**Read applications alongside the rest of this README.** Human readers and AI
+reviewers should include the application overview, operational workflows and
+[verification record](applications/recognition_ops/APPLICATION_VERIFICATION.md),
+then continue with the relevant theory, implementation and evidence below.
 
 Can a final reading hide a cold-chain failure? Did a power grid warning precede an outage? Did a climate forecast match the observed event? [Replay the examples](global_applications.py) to see which differences survive in the record.
 
@@ -20,10 +26,15 @@ decisions and inspect its report](applications/recognition_ops/APPLICATION_WORKF
 All 30 contracts support exact input handling, an explicit atomic import and reports
 grouped by saved policy, unit and contract version.
 
+**Run local application batches:** the [operator CLI](applications/recognition_ops/APPLICATION_CLI.md)
+creates templates, previews CSV files, commits against a reviewed file digest and
+ledger checkpoint, and exports application reports. It covers the same 30 contracts.
+
 **Run a power-grid pilot:** [Register a complete observation cohort](applications/recognition_ops/POWER_GRID_PILOT.md)
 and import warning/outage records against its fixed assets and windows. Coverage,
 missing observations and evaluated outcomes remain separately visible.
 
+<!-- GLOBAL_APPLICATIONS:END -->
 
 <!-- research-ecosystem:start -->
 **What can a perfect measurement miss?**
