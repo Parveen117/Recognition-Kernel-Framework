@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-12-16",
+  "repository": "https://github.com/Parveen117/Recognition-Kernel-Framework",
+  "release": {
+    "tag": "v3.3",
+    "commit": "2c0684f23ecd5abe467163e50519ab06fa28b925",
+    "tree": "4ed6cac261130ab346925c564c0f3a6dc29096d1",
+    "github_release_id": 484392159,
+    "url": "https://github.com/Parveen117/Recognition-Kernel-Framework/releases/tag/v3.3",
+    "published_at": "2026-12-16T07:08:19Z",
+    "immutable": true
+  },
+  "zenodo": {
+    "record_id": "25274889",
+    "record_url": "https://zenodo.org/records/25274889",
+    "version": "v3.3",
+    "version_doi": "10.5281/zenodo.25274889",
+    "concept_record_id": "21760118",
+    "concept_doi": "10.5281/zenodo.21760118",
+    "created": "2026-12-16T07:08:28.709418+00:00",
+    "updated": "2026-12-16T07:08:28.903213+00:00",
+    "is_published": true,
+    "version_index": 5,
+    "is_latest_at_verification": true,
+    "metadata_source": "Public record JSON downloaded through the Zenodo Export control."
+  },
+  "archive": {
+    "archive_name": "Parveen117/Recognition-Kernel-Framework-v3.3.zip",
+    "archive_bytes": 37570874,
+    "archive_sha256": "0b6d16bacad869684cbd443e9ce4146a64ce3ba726b03e0889930acea8e2dd91",
+    "published_md5": "bc56cb69128ba25f986def0620f19a0b",
+    "actual_md5": "bc56cb69128ba25f986def0620f19a0b",
+    "archive_root": "Parveen117-Recognition-Kernel-Framework-2c0684f/",
+    "uncompressed_bytes": 165042914
+  },
+  "verification": {
+    "python_version": "3.12.16",
+    "comparison": "Every archived file compared byte-for-byte with git cat-file --batch at the release commit; no extraction.",
+    "files_compared": 8167,
+    "missing": [],
+    "extra": [],
+    "changed": [],
+    "key_file_sha256": {
+      ".github/workflows/recognition-operations.yml": "de1d53a36ac95d3a6117dddc965dcd113b8af7393ea16db300c77e9992b1a7de",
+      ".github/workflows/repository-checks.yml": "992089c08efe4fd44c630b8332ee29366a3da6765b8dfdb7e13e2b0278424a8e",
+      "AGENTS.md": "ff5e3507251401b17cb28d6e04f6860acef30a6eb36b499bd2b5d1de8a68e6a2",
+      "AI_RESEARCH_GUIDE.md": "10d21b006f2f4dbc95c88ea79859621b8dc7cb45a7e955a57c900ecce318860a",
+      "CITATION.cff": "7c3e8b657be8d3e8389e41bbd000f4a607b4d667aedb8d0e7fbd2d55092e0ed8",
+      "CLAIM_BOUNDARY.md": "80919395cd3e92aa14a18961170b4e68b8337cc3603b33ca4a285ee20d4df670",
+      "GLOBAL_APPLICATIONS.md": "1efee8fb61250c45432fab215e7823e73ac02017e5b6d5c63e87c46cd4d30974",
+      "NOTICE.md": "b6e24bee2e59120caa353c692525e9eaeea2065fb3190ccc8e59629ba3471e3d",
+      "PATENT_NOTICE.md": "466fd37f7c649419c3b5c7a31326b19dc6d74880efa03c9e73e0bfe032a18bc1",
+      "README.md": "5b68b128f6270d5094ee9457779dc7e5998d573f8b728f4c1b3a57a09d852279",
+      "applications/recognition_ops/README.md": "1c83681b306eba2b7ff39c5e98a6054d81bddeff5b18db9fd4dfd3af9f3bdc92",
+      "applications/recognition_ops/VERIFICATION.md": "b0bb1a54fd1f38070310452c04979815e3778aca9867eddfec2ab065f0e65ac1",
+      "applications/recognition_ops/api.py": "711f785a03da03f1ac1eb4da96b7b9ffc8b81b42bc26ca339f6c0e3805a45659",
+      "applications/recognition_ops/contracts.py": "992b5dc69649931e3a28625ecf140c62e3505250030ba54c35422c71919f93f5",
+      "applications/recognition_ops/store.py": "8a3264d5bc2852e3d7285749ee6a927b6959f541c3ed0bd48f925a13225ae00d",
+      "global_applications.py": "81d3dda28f8a4d37cbeb29ef99a0ef021843676304c8ee8e901e170e3e4d2bd9",
+      "scripts/public_release_audit.py": "5d157e101d7601ccee8d2e9de0dc8ceefbd6797b31bb54abd8d487de2915c203",
+      "scripts/test_public_release_audit.py": "89360dd942c12d69196b21c78bad7f431418db631c702bd7e5df3cbbc3936ef5"
+    },
+    "result": "PASS"
+  },
+  "release_ci": {
+    "head_sha": "2c0684f23ecd5abe467163e50519ab06fa28b925",
+    "branch": "main",
+    "event": "push",
+    "repository_checks": {
+      "run_id": 49739887885,
+      "url": "https://github.com/Parveen117/Recognition-Kernel-Framework/actions/runs/49739887885",
+      "conclusion": "success",
+      "audit_tests": 19,
+      "navigation_tests": 8,
+      "public_release_audit": "PASS"
+    },
+    "recognition_operations": {
+      "run_id": 49739887755,
+      "url": "https://github.com/Parveen117/Recognition-Kernel-Framework/actions/runs/49739887755",
+      "conclusion": "success",
+      "python_tests": 72,
+      "javascript_tests": 6,
+      "container_build": "PASS",
+      "unprivileged_container_authentication_ingestion_restart": "PASS"
+    },
+    "frozen_application_replay": {
+      "challenges": 15,
+      "examples": 30,
+      "reversals": 30,
+      "missing_inputs_rejected": 30,
+      "transitions": 90,
+      "digest": "76b9913291e2743a9daf37241830673d8f43be2b6d90e03dbc9eea35ca1207e5"
+    }
+  },
+  "scope": "This receipt verifies archive identity and byte agreement with the tested release commit. The service evaluates supplied observations and forecasts through explicit policies in a single-host pilot. It does not establish upstream model accuracy, independent source truth, field validation or site acceptance. This receipt, the citation DOI update and the hosted-CI documentation update are subsequent metadata outside the immutable v3.3 archive."
+}

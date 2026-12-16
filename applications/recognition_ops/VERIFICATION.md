@@ -29,6 +29,23 @@ The baseline digest remains:
 76b9913291e2743a9daf37241830673d8f43be2b6d90e03dbc9eea35ca1207e5
 ```
 
+## Hosted release verification
+
+The main-branch [Recognition Operations run 49739887755](https://github.com/Parveen117/Recognition-Kernel-Framework/actions/runs/49739887755)
+completed successfully at the immutable v3.3 source commit
+`2c0684f23ecd5abe467163e50519ab06fa28b925`. It passed all 72 Python 3.12 tests,
+6 Node 24.24.0 tests, the frozen application replay, image build and a real-container
+check of unprivileged execution, authentication, exact decimal ingestion and
+persistence after restart. The smoke check rediscovers the host port after Docker
+restart because an automatically allocated host port can change.
+
+The same commit's [repository checks run 49739887885](https://github.com/Parveen117/Recognition-Kernel-Framework/actions/runs/49739887885)
+passed the existing audit and navigation gates. The
+[v3.3 archive receipt](../../provenance/2026-12-16/zenodo_archive_v3_3.json) records
+byte agreement between the Zenodo archive and all 8,167 files at that commit.
+This hosted verification paragraph and the receipt were added after archival;
+they are not part of the immutable v3.3 source archive.
+
 ## Deployment gates
 
 Docker is unavailable in the local execution environment, so the container build

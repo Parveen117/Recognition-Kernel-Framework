@@ -3,7 +3,43 @@
 Canonical repository: **[Parveen117/Recognition-Kernel-Framework](https://github.com/Parveen117/Recognition-Kernel-Framework)**. Maintainer: **@Parveen117**.
 For author and contributor credit, retain the repository's citation metadata and the credits in the specific work being cited.
 
-## Current archive: v3.2, 16 December 2026
+## Current archive: v3.3, 16 December 2026
+
+The [v3.3 release](https://github.com/Parveen117/Recognition-Kernel-Framework/releases/tag/v3.3)
+archives commit `2c0684f23ecd5abe467163e50519ab06fa28b925` and tree
+`4ed6cac261130ab346925c564c0f3a6dc29096d1`. It adds Recognition Operations:
+30 evidence and reconciliation contracts across 15 domains, authenticated
+JSON/CSV ingestion, immutable policies, retained records and reviews, integrity
+verification, an operator interface and single-host deployment packaging.
+The application-first synthetic replay and prior privacy/claim safeguards remain.
+
+Both main-branch workflows passed at that exact commit:
+[repository checks](https://github.com/Parveen117/Recognition-Kernel-Framework/actions/runs/49739887885)
+and [Recognition Operations](https://github.com/Parveen117/Recognition-Kernel-Framework/actions/runs/49739887755).
+The latter passed 72 Python 3.12 tests, 6 JavaScript tests and the hosted container
+build, authentication, ingestion and restart-persistence check. See the
+[application verification record](applications/recognition_ops/VERIFICATION.md)
+for the local evidence and remaining visual, field and site-acceptance gates.
+
+Zenodo published [version DOI 10.5281/zenodo.25274889](https://zenodo.org/records/25274889)
+in the existing concept series `10.5281/zenodo.21760118`. Its public JSON reports
+creation at `2026-12-16T07:08:28.709418+00:00`; GitHub published the immutable release
+at `2026-12-16T07:08:19Z`. Earlier releases and archive records remain intact.
+
+The downloaded archive is **37,570,874 bytes**. Its SHA-256 is
+`0b6d16bacad869684cbd443e9ce4146a64ce3ba726b03e0889930acea8e2dd91`.
+Under Python 3.12.16, all **8,167 archived files** were compared byte-for-byte
+against Git blobs at the release commit: **zero missing, extra or changed files**.
+The archive MD5 also matches Zenodo's published checksum.
+
+See the [v3.3 archival receipt](provenance/2026-12-16/zenodo_archive_v3_3.json)
+for the record identity, timestamps, checksums, CI references and key-file hashes.
+This receipt, the citation DOI update and the hosted-CI documentation update were
+added after archival and are outside the immutable v3.3 archive. Archive verification
+establishes content identity. The service checks supplied forecasts and observations;
+independent source truth, field accuracy and site acceptance require separate evidence.
+
+## Previous archive: v3.2, 16 December 2026
 
 The [v3.2 release](https://github.com/Parveen117/Recognition-Kernel-Framework/releases/tag/v3.2)
 archives commit `0b9731f216dd0e7dbe6b75467816811c44a4f71d` and tree
