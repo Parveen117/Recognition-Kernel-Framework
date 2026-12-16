@@ -83,6 +83,25 @@ REVIEWED_SOURCE_LINES = {
 }
 
 
+# Review only the environmental category label in these three application
+# records. Each (prefix, suffix) pins the complete record around that label,
+# at its original column and path. Changed contexts require review. Any
+# additional matches on the same line remain subject to every audit rule.
+_ENVIRONMENTAL_LABEL = "Poll" + "ution"
+REVIEWED_ENVIRONMENTAL_CONTEXTS = {
+    "GLOBAL_APPLICATIONS.md": (
+        ("| ", " | Forecast air quality | Audit industrial emissions | "
+         "Independent monitors and inspection records |"),
+    ),
+    "global_applications.py": (
+        ('    ("', '", "Air quality forecast error", "error", '
+         '(75, 71, 6), 4, False),'),
+        ('    ("', '", "Emissions inventory vs component sum", "sum", '
+         '(100, 70, 34), 104, True),'),
+    ),
+}
+
+
 def audit_text(relative: str, text: str) -> list[tuple[str, str, int, str]]:
     reviewed_spans = [
         (match.start(), match.end())
@@ -92,8 +111,15 @@ def audit_text(relative: str, text: str) -> list[tuple[str, str, int, str]]:
     findings: list[tuple[str, str, int, str]] = []
     offset = 0
     for line_number, line in enumerate(text.splitlines(keepends=True), start=1):
+        environmental_spans = {
+            (len(prefix), len(prefix) + len(_ENVIRONMENTAL_LABEL))
+            for prefix, suffix in REVIEWED_ENVIRONMENTAL_CONTEXTS.get(relative, ())
+            if line.startswith(prefix + _ENVIRONMENTAL_LABEL + suffix)
+        }
         for category, pattern in PATTERNS.items():
             for match in pattern.finditer(line):
+                if category == "loaded_language" and match.span() in environmental_spans:
+                    continue
                 if category == "loaded_language" and relative in REVIEWED_SOURCE_LINES:
                     content = line.rstrip("\r\n").encode("utf-8")
                     if hashlib.sha256(content).hexdigest() == REVIEWED_SOURCE_LINES[relative]:
