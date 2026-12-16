@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-12-16",
+  "verified_at": "2026-12-16T09:42:38.182757Z",
+  "repository": "https://github.com/Parveen117/Recognition-Kernel-Framework",
+  "release": {
+    "tag": "v3.4",
+    "commit": "486bd638b580a5598576611fef66b2c890680bab",
+    "tree": "4f2c4ce350892d7f8bb321ff4beb52a8a9de6076",
+    "github_release_id": 484555650,
+    "url": "https://github.com/Parveen117/Recognition-Kernel-Framework/releases/tag/v3.4",
+    "published_at": "2026-12-16T09:39:59Z",
+    "immutable": true
+  },
+  "zenodo": {
+    "record_id": "25281563",
+    "record_url": "https://zenodo.org/records/25281563",
+    "version": "v3.4",
+    "version_doi": "10.5281/zenodo.25281563",
+    "concept_record_id": "21760118",
+    "concept_doi": "10.5281/zenodo.21760118",
+    "created": "2026-12-16T09:40:10.515010+00:00",
+    "updated": "2026-12-16T09:40:10.764920+00:00",
+    "is_published": true,
+    "version_index": 6,
+    "is_latest_at_verification": true,
+    "metadata_source": "Public record JSON downloaded through the Zenodo Export control."
+  },
+  "archive": {
+    "archive_name": "Parveen117/Recognition-Kernel-Framework-v3.4.zip",
+    "archive_bytes": 37634311,
+    "archive_sha256": "f679d81f9653941fff7305302513fbfe62b25c2b9d0eb2c5aa8c84b8f3fd9652",
+    "published_md5": "13e3a00645c120726feb3d266e6bec51",
+    "actual_md5": "13e3a00645c120726feb3d266e6bec51",
+    "archive_root": "Parveen117-Recognition-Kernel-Framework-486bd63/",
+    "uncompressed_bytes": 165262405,
+    "stable_during_verification": true
+  },
+  "verification": {
+    "python_version": "3.12.16",
+    "comparison": "Every common file compared literally in streamed chunks with git cat-file --batch; no extraction or content filters.",
+    "files_compared": 8179,
+    "missing": [],
+    "extra": [],
+    "changed": [],
+    "key_file_sha256": {
+      ".github/workflows/recognition-operations.yml": "7209863c3911d3056ecd93b6131eaeb7dfeaf231c8659c83fa54173f5be01198",
+      ".github/workflows/repository-checks.yml": "992089c08efe4fd44c630b8332ee29366a3da6765b8dfdb7e13e2b0278424a8e",
+      "AGENTS.md": "ff5e3507251401b17cb28d6e04f6860acef30a6eb36b499bd2b5d1de8a68e6a2",
+      "AI_RESEARCH_GUIDE.md": "10d21b006f2f4dbc95c88ea79859621b8dc7cb45a7e955a57c900ecce318860a",
+      "CITATION.cff": "59734f2998215a80cda4422cc63a56f95c033c795a96ce46725c710b10932ce4",
+      "CLAIM_BOUNDARY.md": "80919395cd3e92aa14a18961170b4e68b8337cc3603b33ca4a285ee20d4df670",
+      "GLOBAL_APPLICATIONS.md": "1efee8fb61250c45432fab215e7823e73ac02017e5b6d5c63e87c46cd4d30974",
+      "NOTICE.md": "b6e24bee2e59120caa353c692525e9eaeea2065fb3190ccc8e59629ba3471e3d",
+      "PATENT_NOTICE.md": "466fd37f7c649419c3b5c7a31326b19dc6d74880efa03c9e73e0bfe032a18bc1",
+      "README.md": "b53b62cc302a925038d37b0093bc8ddaca64bf164f1d85b6035dca79b855eb41",
+      "RESEARCH_PROVENANCE.md": "9a8c17f1828529c743a9cc6c0875fd5c47c7f7c9dad28f03a2176311056ed200",
+      "applications/recognition_ops/PILOT_VERIFICATION.md": "4d26dba5c4116956cc7803ea5bc3d88461a1a65248904619cc3b1f5eac4be79e",
+      "applications/recognition_ops/POWER_GRID_PILOT.md": "4734bc6594f886cfd089f7d8c08faf6d0599793251c42aa0ef93a3a9605562fb",
+      "applications/recognition_ops/README.md": "a26ca9173c58c72b30144bfe7f31faea1a7f470b19d580c0d0353a12e2aed527",
+      "applications/recognition_ops/SITE_ACCEPTANCE.md": "ba624bacef2b7f4f18e90c7cf07039b5175071d7e352784057d105cb3e27758e",
+      "applications/recognition_ops/VERIFICATION.md": "f81c8946db7e530dfdf97858b784275f81349734d94a5db21c4bae05bc830a84",
+      "applications/recognition_ops/__init__.py": "713cbb3992e0dc6c7befdb8c268c49e1fd4b5d8e9a12337be6e47817a0809e58",
+      "applications/recognition_ops/api.py": "0550d0f612a3c5b0b9451f2d06cdb17377d7bc5bb76ec14d7053d05c6edd32e2",
+      "applications/recognition_ops/container_smoke.py": "43e41b8d4bb040e5d77aed6dbb44905020876c7fe75e57ce7c4a8975b5099d4d",
+      "applications/recognition_ops/contracts.py": "992b5dc69649931e3a28625ecf140c62e3505250030ba54c35422c71919f93f5",
+      "applications/recognition_ops/grid_csv.py": "ca2757b158aacffbedaa8e6a7c27921298b2ac79f3ecf166136a7e7b93f733fd",
+      "applications/recognition_ops/pilots.py": "cbb6d175e709a5f756c228efc5f82867335ba87b0131693945b55bea96036089",
+      "applications/recognition_ops/site_check.py": "82d563d2533d275e7e4d8a6c04a8d1df95360f0e5ef9dfce98a50d0705ab96f0",
+      "applications/recognition_ops/static/pilot-data.js": "903cf68896349d8513f6e62415f6ce8ddc3519c7a38dc7e78f04c95dd0aaff5f",
+      "applications/recognition_ops/store.py": "a1655c1eecfcb54efccba05edd6e443dccb886a9739d5b11e51f21b41adee203",
+      "global_applications.py": "81d3dda28f8a4d37cbeb29ef99a0ef021843676304c8ee8e901e170e3e4d2bd9",
+      "scripts/public_release_audit.py": "5d157e101d7601ccee8d2e9de0dc8ceefbd6797b31bb54abd8d487de2915c203",
+      "scripts/test_public_release_audit.py": "89360dd942c12d69196b21c78bad7f431418db631c702bd7e5df3cbbc3936ef5"
+    },
+    "result": "PASS"
+  },
+  "release_ci": {
+    "head_sha": "486bd638b580a5598576611fef66b2c890680bab",
+    "branch": "main",
+    "event": "push",
+    "repository_checks": {
+      "run_id": 49765321488,
+      "url": "https://github.com/Parveen117/Recognition-Kernel-Framework/actions/runs/49765321488",
+      "conclusion": "success",
+      "audit_tests": 19,
+      "navigation_tests": 8,
+      "public_release_audit": "PASS",
+      "additional_scientific_contracts_selected": []
+    },
+    "recognition_operations": {
+      "run_id": 49765321494,
+      "url": "https://github.com/Parveen117/Recognition-Kernel-Framework/actions/runs/49765321494",
+      "conclusion": "success",
+      "python_tests": 119,
+      "javascript_tests": 16,
+      "container_build": "PASS",
+      "unprivileged_container_authentication_ingestion_restart": "PASS",
+      "complete_cohort_grid_import": "PASS",
+      "read_only_site_preflight": "PASS"
+    },
+    "frozen_application_replay": {
+      "challenges": 15,
+      "examples": 30,
+      "reversals": 30,
+      "missing_inputs_rejected": 30,
+      "transitions": 90,
+      "digest": "76b9913291e2743a9daf37241830673d8f43be2b6d90e03dbc9eea35ca1207e5"
+    }
+  },
+  "scope": "This receipt verifies archive content identity with the tested release commit. Complete-cohort reports retain missing and pending observation windows and explicit coverage denominators. The single-host service evaluates supplied forecasts and observations; upstream model accuracy, independent source truth, real-data field validation, browser acceptance and target-site approval remain separate evidence requirements. This receipt, citation DOI update and hosted-CI addendum were added after archival and are outside the immutable v3.4 archive."
+}

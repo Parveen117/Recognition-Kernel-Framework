@@ -80,6 +80,23 @@ coverage **1/4**. Restart preserved the plan, all counts and the audit checkpoin
 Precision and recall were both 1/1 in that single evaluated example; those values
 are a control result and provide no field-performance estimate.
 
+## Hosted execution and archive addendum
+
+At release commit `486bd638b580a5598576611fef66b2c890680bab`, both main workflows
+completed successfully:
+[Repository checks](https://github.com/Parveen117/Recognition-Kernel-Framework/actions/runs/49765321488)
+and [Recognition Operations](https://github.com/Parveen117/Recognition-Kernel-Framework/actions/runs/49765321494).
+The hosted application job passed all 119 Python tests, all 16 Node tests, the
+container build and the unprivileged container's authentication, complete-cohort
+CSV import, restart-persistence and site-preflight checks. The repository job
+passed all 19 audit and 8 navigation tests and the full public-release text audit;
+unaffected scientific campaigns were not selected.
+
+Zenodo version [10.5281/zenodo.25281563](https://zenodo.org/records/25281563)
+archives that exact source. All 8,179 files matched its Git blobs byte-for-byte;
+see the [archive receipt](../../provenance/2026-12-16/zenodo_archive_v3_4.json).
+This addendum was recorded after archival and is outside the immutable v3.4 ZIP.
+
 ## Remaining site and evidence requirements
 
 The selected public hostname, authorized warning stream and independently
