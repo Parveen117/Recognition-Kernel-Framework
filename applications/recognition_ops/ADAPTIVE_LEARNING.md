@@ -63,7 +63,7 @@ command. JSON downloads preserve the server's original bytes.
 | `food_security.crop_forecast_error` | Supplied crop yield and later observation | Mean absolute error |
 | `water.groundwater_forecast_error` | Supplied groundwater level and later observation | Mean absolute error |
 | `finance.stress_forecast_error` | Supplied stress indicator and later observation | Mean absolute error |
-| `environment.air_quality_error` | Supplied pollutant forecast and later observation | Mean absolute error |
+| `environment.air_quality_error` | Supplied air-quality forecast and later observation | Mean absolute error |
 | `climate.storm_outcome` | Complete storm-window outcome | Brier probability score |
 | `grid.warning_outcome` | Complete outage-window outcome | Brier probability score |
 | `disaster.flood_warning_outcome` | Complete flood-window outcome | Brier probability score |
@@ -93,7 +93,7 @@ Binary minimum history counts prior labels in the corresponding warning channel.
 It controls scoring eligibility, not a claim that five observations suffice for
 deployment. State uses twelve decimal places with half-even rounding. Numerical
 outputs respect the existing magnitude limit of `1e18`, with nonnegative crop
-and pollutant estimates. Loss sums and sample counts are retained; score division
+and air-quality estimates. Loss sums and sample counts are retained; score division
 uses decimal precision 96.
 
 ## Keep hindsight out of the comparison
