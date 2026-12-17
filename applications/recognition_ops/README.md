@@ -29,6 +29,14 @@ CSV files, imports against a reviewed file digest and ledger checkpoint, and exp
 filtered application reports. These commands support repeatable operations on the
 deployment host, with private output files and explicit recovery after a lost receipt.
 
+Service **0.5.0** adds [learning from recorded outcomes](ADAPTIVE_LEARNING.md).
+The Learning workspace compares original forecasts with corrections learned only
+from earlier available outcomes for seven contracts. Reports show improvements,
+ties, deterioration and insufficient evidence; a reviewed model can preview a new
+input. The [optional quantum calculator comparison](QUANTUM_LEARNING.md) executes
+the existing circuit trainer on declared binary tasks with cold/warm starts and
+a same-feature classical baseline. See [learning verification](LEARNING_VERIFICATION.md).
+
 The application is a **single-host evidence and reconciliation pilot**. It evaluates
 forecasts and observations supplied by external systems. Upstream predictive models,
 sensor accuracy, independent domain validation and site acceptance remain separate
@@ -62,6 +70,9 @@ the [original application inventory](../../GLOBAL_APPLICATIONS.md) still apply.
 | Application CSV workbench | Thirty catalog-derived templates with individual input columns, exact numbers, row diagnostics, an isolated server preview and explicit atomic import. |
 | Application reports | Current outcomes, pending evidence and review counts for every contract; forecasts add exact error statistics and warning applications add outcome denominators. Grouping preserves policy, unit and version. |
 | Local application jobs | Four CLI commands cover all 30 contracts. Import checks the reviewed CSV digest and compares the ledger checkpoint inside the write transaction; changed history requires a fresh preview. |
+| Learning workspace | Seven outcome-bearing contracts compare original and adaptive predictions in availability order. Warm-up, pending evidence, learned state and adverse results remain visible. |
+| Reviewed estimate preview | A new input is evaluated against a reviewed model digest and ledger checkpoint, without changing retained policies or records. |
+| Quantum learning comparison | Optional use of the pinned circuit trainer for three warning tasks; chronological holdout, cold/warm costs, classical comparator and explicit unavailable outcomes. |
 | Durable decisions | SQLite transactions retain input pairs, source references, exact calculations, reasons and server ingestion time. |
 | Pending completion | Binary warning windows and deliveries receive a linked successor record. Original predictions, schedules, profiles and source references remain retained. |
 | Operator review | Append acknowledgements, investigation notes and resolutions. A review does not rewrite the calculation or turn an unresolved observation into a known outcome. |
@@ -372,7 +383,8 @@ pairwise agreement; independent reference measurements are still needed.
 .venv/bin/python -m unittest discover -s applications/recognition_ops -t . -p 'test_*.py' -v
 node --check applications/recognition_ops/static/app.js
 node --check applications/recognition_ops/static/application-data.js
-node --test applications/recognition_ops/test_frontend.cjs applications/recognition_ops/test_pilot_frontend.cjs applications/recognition_ops/test_application_frontend.cjs
+node --check applications/recognition_ops/static/learning-data.js
+node --test applications/recognition_ops/test_frontend.cjs applications/recognition_ops/test_pilot_frontend.cjs applications/recognition_ops/test_application_frontend.cjs applications/recognition_ops/test_learning_frontend.cjs
 docker build -f applications/recognition_ops/Dockerfile -t recognition-ops:ci .
 python3.12 -m applications.recognition_ops.container_smoke --image recognition-ops:ci
 ```

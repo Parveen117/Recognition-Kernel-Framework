@@ -55,6 +55,13 @@ incomplete evidence and operator reviews remain distinct in the reports.
 The [local operator CLI](applications/recognition_ops/APPLICATION_CLI.md) supports
 the same thirty contracts with private batch outputs, reviewed-file digest checks,
 transactional ledger checkpoint guards and recoverable import receipts.
+The [learning workbench](applications/recognition_ops/ADAPTIVE_LEARNING.md) adds
+chronological baseline/adaptive comparisons for seven contracts with recorded
+prediction targets. It learns only from outcomes available before a prediction,
+keeps pending evidence distinct and shows adverse results as well as improvements.
+An optional [quantum calculator adapter](applications/recognition_ops/QUANTUM_LEARNING.md)
+compares cold and warm training for three warning tasks using explicit features,
+held-out outcomes and a classical comparator.
 The original replay above remains the first review step and retains its published
 inputs and commitment. The service has its own software verification and deployment
 instructions; forecasts and measurements still need their independent domain evidence.

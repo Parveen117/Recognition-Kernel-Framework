@@ -74,6 +74,16 @@ class ReviewInput(StrictModel):
     note: Annotated[str, Field(max_length=500)] = ""
 
 
+class LearningPreviewInput(StrictModel):
+    group_id: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
+    baseline: Annotated[str, Field(min_length=1, max_length=80)] | bool
+    expected_count: Annotated[int, Field(strict=True, ge=0)]
+    expected_head: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
+    expected_state_digest: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
+    learning_rate: Annotated[str, Field(min_length=1, max_length=32)] = "0.2"
+    min_history: Annotated[int, Field(strict=True, ge=0, le=1000)] = 5
+
+
 class PilotInput(StrictModel):
     id: Identifier
     name: Annotated[str, Field(min_length=1, max_length=120)]
@@ -333,6 +343,27 @@ def create_app(settings: Settings | None = None, store: Store | None = None) -> 
         return JSONResponse(report, headers={
             "Content-Disposition": f'attachment; filename="{app_id}-report.json"'
         })
+
+    @app.get("/api/learning/catalog")
+    def get_learning_catalog(actor: Annotated[str, Depends(role)]):
+        from .learning import learning_catalog
+        return {"applications": learning_catalog(), "report_version": "recognition-learning-1"}
+
+    @app.get("/api/applications/{app_id}/learning-report")
+    def learning_report(app_id: Identifier, actor: Annotated[str, Depends(role)],
+                        profile_id: Identifier | None = None,
+                        learning_rate: Annotated[str, Query(min_length=1, max_length=32)] = "0.2",
+                        min_history: Annotated[int, Query(ge=0, le=1000)] = 5):
+        report = store.learning_report(app_id, profile_id=profile_id,
+                                       learning_rate=learning_rate, min_history=min_history)
+        return JSONResponse(report, headers={
+            "Content-Disposition": f'attachment; filename="{app_id}-learning.json"'
+        })
+
+    @app.post("/api/applications/{app_id}/learning-preview")
+    def learning_preview(app_id: Identifier, payload: LearningPreviewInput,
+                         actor: Annotated[str, Depends(role)]):
+        return store.learning_preview(app_id, **payload.model_dump())
 
     @app.get("/api/profiles")
     def profiles(actor: Annotated[str, Depends(role)]):

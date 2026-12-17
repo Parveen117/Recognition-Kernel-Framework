@@ -866,6 +866,75 @@ class Store:
                 raise IntegrityError("The retained application history cannot form a consistent report.",
                                      "application_history_invalid") from None
 
+    def learning_report(self, app_id: str, *, profile_id: str | None = None,
+                        learning_rate: str = "0.2", min_history: int = 5) -> dict:
+        """Replay learning from one verified read snapshot without changing evidence."""
+        from .application_reports import ApplicationReportError
+        from .learning import LearningError, build_learning_report
+        from .contracts import catalog
+        if app_id not in {entry["id"] for entry in catalog()}:
+            raise ValidationError("Select a registered application contract.", "unknown_application", field="app_id")
+        if profile_id is not None:
+            _identifier(profile_id, "profile_id")
+        with self._transaction() as connection:
+            verified = self._verify(connection)
+            if not verified["ok"]:
+                raise IntegrityError("The evidence ledger failed verification.", "ledger_integrity_failed")
+            retained = connection.execute(
+                "SELECT data FROM records WHERE app_id=? ORDER BY audit_seq LIMIT ?",
+                (app_id, APPLICATION_REPORT_LIMIT + 1),
+            ).fetchall()
+            if len(retained) > APPLICATION_REPORT_LIMIT:
+                raise LimitError("Learning reports support at most 10000 retained records; no history was truncated.",
+                                 "learning_report_limit")
+            profiles = [json.loads(row["data"]) for row in connection.execute(
+                "SELECT data FROM profiles WHERE app_id=? ORDER BY audit_seq", (app_id,)
+            )]
+            records = [self._decorate(connection, json.loads(row["data"])) for row in retained]
+            checkpoint = {"count": verified["count"], "head": verified["head"]}
+            try:
+                return build_learning_report(app_id, records, profiles, self._now(), checkpoint,
+                                             profile_id=profile_id, learning_rate=learning_rate,
+                                             min_history=min_history)
+            except LearningError as error:
+                raise ValidationError(str(error), error.code, field=error.field) from None
+            except ApplicationReportError as error:
+                if error.field in {"app_id", "profile_id", "learning_rate", "min_history", "config"}:
+                    raise ValidationError(str(error), error.code, field=error.field) from None
+                raise IntegrityError("The retained application history cannot form a consistent learning report.",
+                                     "learning_history_invalid") from None
+
+    def learning_preview(self, app_id: str, *, group_id: str, baseline: str | bool,
+                         expected_count: int, expected_head: str, expected_state_digest: str,
+                         learning_rate: str = "0.2", min_history: int = 5) -> dict:
+        """Estimate a next input against the exact snapshot reviewed by the caller."""
+        from .application_reports import ApplicationReportError
+        from .learning import predict_from_state
+        if (not isinstance(group_id, str) or not _SHA256.fullmatch(group_id)
+                or type(expected_count) is not int or expected_count < 0
+                or not isinstance(expected_head, str) or not _SHA256.fullmatch(expected_head)
+                or not isinstance(expected_state_digest, str) or not _SHA256.fullmatch(expected_state_digest)):
+            raise ValidationError("Supply a learning group and the complete reviewed ledger checkpoint.",
+                                  "invalid_learning_checkpoint", field="checkpoint")
+        report = self.learning_report(app_id, learning_rate=learning_rate, min_history=min_history)
+        if report["checkpoint"] != {"count": expected_count, "head": expected_head}:
+            raise ConflictError("The retained evidence changed. Refresh the learning report before previewing.",
+                                "learning_checkpoint_changed", field="checkpoint")
+        group = next((item for item in report["groups"] if item["id"] == group_id), None)
+        if group is None:
+            raise ValidationError("Select a learning group from the current report.",
+                                  "learning_group_not_found", field="group_id")
+        if group["state_digest"] != expected_state_digest:
+            raise ConflictError("The model differs from the reviewed state. Use the same learning configuration and refresh the report.",
+                                "learning_state_changed", field="expected_state_digest")
+        try:
+            prediction = predict_from_state(group, baseline)
+        except ApplicationReportError as error:
+            raise ValidationError(str(error), error.code, field=error.field) from None
+        return {"preview": True, "app_id": app_id, "group_id": group_id,
+                "generated_at": report["generated_at"], "checkpoint": report["checkpoint"],
+                "config": report["config"], "prediction": prediction}
+
     def ingest_pilot_batch(self, pilot_id: str, items: list[dict], actor: str, evaluator: Callable) -> list[dict]:
         """Atomic ordinary ingestion constrained to one immutable pilot plan."""
         from .pilots import validate_envelope

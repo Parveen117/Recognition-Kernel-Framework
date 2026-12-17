@@ -30,6 +30,14 @@ grouped by saved policy, unit and contract version.
 creates templates, previews CSV files, commits against a reviewed file digest and
 ledger checkpoint, and exports application reports. It covers the same 30 contracts.
 
+**Learn from recorded outcomes:** the [learning workbench](applications/recognition_ops/ADAPTIVE_LEARNING.md)
+compares earlier-outcome corrections with original forecasts for seven eligible
+contracts, shows improvement or deterioration, and previews the next estimate from
+a reviewed model. A separate [quantum calculator comparison](applications/recognition_ops/QUANTUM_LEARNING.md)
+tests cold and warm training on declared features with an untouched holdout and
+a same-feature classical baseline. [Run evidence](applications/recognition_ops/LEARNING_VERIFICATION.md)
+keeps synthetic controls and field performance distinct.
+
 **Run a power-grid pilot:** [Register a complete observation cohort](applications/recognition_ops/POWER_GRID_PILOT.md)
 and import warning/outage records against its fixed assets and windows. Coverage,
 missing observations and evaluated outcomes remain separately visible.

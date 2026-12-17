@@ -53,10 +53,18 @@ def main(argv=None) -> int:
         sub.add_argument("--output", required=True, type=Path)
     from .application_cli import COMMANDS, add_commands, run as run_application
     add_commands(commands)
+    from .learning_cli import COMMANDS as LEARNING_COMMANDS, add_commands as add_learning, run as run_learning
+    add_learning(commands)
+    from .quantum_learning import COMMANDS as QUANTUM_COMMANDS, add_commands as add_quantum, run as run_quantum
+    add_quantum(commands)
     try:
         args = parser.parse_args(argv)
         if args.command in COMMANDS:
             return run_application(args)
+        if args.command in LEARNING_COMMANDS:
+            return run_learning(args)
+        if args.command in QUANTUM_COMMANDS:
+            return run_quantum(args)
         if args.command == "init-secrets":
             directory = args.directory.resolve()
             directory.mkdir(parents=True, mode=0o700, exist_ok=True)

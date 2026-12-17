@@ -211,6 +211,26 @@ legend { display: block; width: 100%; font-size: 12px; font-weight: 650; color: 
 .application-report-group .application-counts > div { padding: 10px; }
 .application-report-group .application-counts dd { font-size: 22px; }
 .application-profile-settings, .application-checkpoint { font-size: 11px; color: var(--muted); margin-top: 19px; }
+.learning-group { margin: 18px 0; padding: 18px; border: 1px solid var(--line); border-radius: 8px; }
+.learning-group > summary { cursor: pointer; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; font-size: 12px; }
+.learning-group > summary > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.learning-group .field-help { display: block; overflow-wrap: anywhere; }
+.learning-comparison { display: inline-block; padding: 4px 9px; border-radius: 20px; font-size: 10px; font-weight: 600; white-space: nowrap; background: var(--blue-soft); color: var(--blue); }
+.learning-comparison.improved { background: var(--teal-soft); color: #2a7157; }
+.learning-comparison.worse { background: #fbeeea; color: var(--red); }
+.learning-comparison.equal { background: #eff3f3; color: #5c6d72; }
+.learning-score-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 18px 0; }
+.learning-score-grid > div { min-width: 0; border: 1px solid var(--line); border-radius: 7px; padding: 14px; }
+.learning-score-grid dt { color: var(--muted); font-size: 10px; line-height: 1.5; }
+.learning-score-grid dd { margin: 8px 0 0; font-size: 21px; font-weight: 550; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.learning-history { margin-top: 18px; }
+.learning-history > summary { color: #426b5d; cursor: pointer; font-size: 11px; font-weight: 550; }
+.learning-history .application-data-table { min-width: 800px; }
+.learning-preview-section { margin-top: 25px; border-top: 1px solid var(--line); padding-top: 22px; }
+.learning-preview-section h4, #learning-content h4 { font-size: 14px; margin: 0 0 9px; }
+.learning-preview-result { margin-top: 20px; padding: 16px; background: #f6f9f7; border: 1px solid var(--line); border-radius: 8px; }
+.learning-preview-result .learning-score-grid { margin: 12px 0; }
+@media (max-width: 480px) { .learning-group { padding: 13px; } .learning-group > summary { flex-direction: column; } .learning-score-grid { gap: 8px; } .learning-score-grid > div { padding: 11px; } .learning-score-grid dd { font-size: 18px; } }
 .application-profile-settings > summary, .application-checkpoint > summary { cursor: pointer; font-weight: 550; color: #426b5d; }
 .application-checkpoint .detail-definition { font-size: 10px; overflow-wrap: anywhere; }
 .boundary-note { border-left: 3px solid #c6dcb9; background: #f6f9f2; color: #566950; border-radius: 0 6px 6px 0; padding: 11px 14px; font-size: 11px; margin-bottom: 26px; }

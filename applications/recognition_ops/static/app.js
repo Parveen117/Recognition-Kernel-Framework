@@ -14,12 +14,15 @@ const state = {
   applicationFile: null, applicationPreview: null, applicationPreviewGeneration: 0,
   applicationImporting: false, applicationReport: null, applicationReportGeneration: 0,
   applicationReportLoading: false, applicationReportFilters: {profile_id: "", start: "", end: ""},
+  learningReport: null, learningReportGeneration: 0, learningReportLoading: false,
+  learningPreviewGeneration: 0, learningSettings: {profile_id: "", learning_rate: "0.2", min_history: 5},
 };
 
 const $ = (id) => document.getElementById(id);
 const dataTools = globalThis.RecognitionData;
 const pilotTools = globalThis.RecognitionPilotData;
 const applicationTools = globalThis.RecognitionApplicationData;
+const learningTools = globalThis.RecognitionLearningData;
 const labels = {
   accepted: "Within configured rule",
   needs_review: "Needs review",
@@ -230,6 +233,12 @@ function updatePermissions() {
   $("application-report-fields").disabled = !applicationReady;
   $("application-report-refresh").disabled = !applicationReady || state.applicationReportLoading || $("application-report-refresh").getAttribute("aria-busy") === "true";
   $("application-report-export").disabled = !applicationReady || state.audit?.ok === false || $("application-report-export").getAttribute("aria-busy") === "true";
+  $("learning-fields").disabled = !applicationReady;
+  $("learning-refresh").disabled = !applicationReady || state.learningReportLoading || $("learning-refresh").getAttribute("aria-busy") === "true";
+  $("learning-export").disabled = !applicationReady || !state.learningReport || state.learningReportLoading || state.audit?.ok === false || $("learning-export").getAttribute("aria-busy") === "true";
+  const canPreviewLearning = applicationReady && state.learningReport?.eligibility.supported && state.learningReport.groups.length > 0 && !state.learningReportLoading && state.audit?.ok !== false;
+  $("learning-preview-fields").disabled = !canPreviewLearning;
+  $("learning-preview-button").disabled = !canPreviewLearning || $("learning-preview-button").getAttribute("aria-busy") === "true";
 }
 
 async function loadWorkspace() {
@@ -250,7 +259,7 @@ async function loadWorkspace() {
   renderPilotOptions();
   updateProfileOptions(); updateSourceOptions(); updatePermissions();
   updateApplicationReportProfiles();
-  await Promise.all([loadRecords(), loadPilotReport(), state.selectedAppId ? loadApplicationSchema() : Promise.resolve(), state.applicationMode === "report" || state.applicationReport ? loadApplicationReport() : Promise.resolve()]);
+  await Promise.all([loadRecords(), loadPilotReport(), state.selectedAppId ? loadApplicationSchema() : Promise.resolve(), state.applicationMode === "report" || state.applicationReport ? loadApplicationReport() : Promise.resolve(), state.applicationMode === "learning" || state.learningReport ? loadLearningReport() : Promise.resolve()]);
 }
 
 function disconnect() {
@@ -462,14 +471,15 @@ function selectApplication(id, completion = null) {
 }
 
 function setApplicationMode(mode) {
-  state.applicationMode = ["single", "batch", "report"].includes(mode) ? mode : "single";
-  for (const name of ["single", "batch", "report"]) $(`application-${name}-panel`).hidden = name !== state.applicationMode;
+  state.applicationMode = ["single", "batch", "report", "learning"].includes(mode) ? mode : "single";
+  for (const name of ["single", "batch", "report", "learning"]) $(`application-${name}-panel`).hidden = name !== state.applicationMode;
   for (const button of document.querySelectorAll("[data-application-mode]")) {
     const selected = button.dataset.applicationMode === state.applicationMode;
     button.classList.toggle("selected", selected);
     button.setAttribute("aria-pressed", String(selected));
   }
   if (state.applicationMode === "report" && currentApp() && !state.applicationReport && !state.applicationReportLoading) loadApplicationReport().catch(reportError);
+  if (state.applicationMode === "learning" && currentApp() && !state.learningReportLoading) loadLearningReport().catch(reportError);
 }
 
 function resetApplicationPreview() {
@@ -492,15 +502,20 @@ function resetApplicationWorkspace() {
   $("application-csv-schema").replaceChildren(element("p", "Select an application to load its columns."));
   $("application-report-message").textContent = ""; $("application-report-message").hidden = true;
   $("application-report-content").replaceChildren(element("p", "Select this report to load retained outcomes.", "empty-state"));
+  state.learningSettings = {profile_id: "", learning_rate: "0.2", min_history: 5};
+  $("learning-form").reset(); $("learning-preview-form").reset();
+  invalidateLearningReport();
   updateApplicationReportProfiles();
 }
 
 function updateApplicationReportProfiles() {
-  const select = $("application-report-profile");
-  const prior = select.value;
-  select.replaceChildren(new Option("All profiles for this application", ""));
-  for (const profile of state.profiles.filter((item) => item.app_id === state.selectedAppId)) select.add(new Option(`${profile.name} · ${profile.id}`, profile.id));
-  select.value = Array.from(select.options).some((option) => option.value === prior) ? prior : "";
+  for (const id of ["application-report-profile", "learning-profile"]) {
+    const select = $(id);
+    const prior = select.value;
+    select.replaceChildren(new Option("All profiles for this application", ""));
+    for (const profile of state.profiles.filter((item) => item.app_id === state.selectedAppId)) select.add(new Option(`${profile.name} · ${profile.id}`, profile.id));
+    select.value = Array.from(select.options).some((option) => option.value === prior) ? prior : "";
+  }
 }
 
 async function loadApplicationSchema() {
@@ -712,6 +727,176 @@ function renderApplicationReport() {
     section.append(policy); container.append(section);
   }
   appendApplicationCheckpoint(container, report.checkpoint, report.generated_at, "Report generated");
+}
+
+function clearLearningPreview() {
+  state.learningPreviewGeneration += 1;
+  $("learning-preview-result").replaceChildren(); $("learning-preview-result").hidden = true;
+}
+
+function invalidateLearningReport(message = "Select Learning to compare retained forecasts and outcomes.") {
+  state.learningReportGeneration += 1;
+  state.learningReport = null; state.learningReportLoading = false;
+  clearLearningPreview();
+  $("learning-group").replaceChildren();
+  $("learning-preview-section").hidden = true;
+  $("learning-message").textContent = ""; $("learning-message").hidden = true;
+  $("learning-content").replaceChildren(element("p", message, "empty-state"));
+  updatePermissions();
+}
+
+function learningReportPath(id = state.selectedAppId, settings = state.learningSettings) {
+  const params = new URLSearchParams({learning_rate: settings.learning_rate, min_history: String(settings.min_history)});
+  if (settings.profile_id) params.set("profile_id", settings.profile_id);
+  return `/api/applications/${encodeURIComponent(id)}/learning-report?${params}`;
+}
+
+function currentLearningRequest(generation = state.learningReportGeneration) {
+  return {appId: state.selectedAppId, generation, epoch: state.epoch};
+}
+
+function learningSettingsFromForm() {
+  const history = $("learning-history").value;
+  if (!/^(0|[1-9]\d{0,3})$/.test(history) || Number(history) > 1000) throw new Error("Choose a warm-up count from 0 to 1000.");
+  const rate = $("learning-rate").value;
+  if (!["0.05", "0.1", "0.2", "0.5", "1"].includes(rate)) throw new Error("Choose one of the displayed outcome weights.");
+  return {profile_id: $("learning-profile").value, learning_rate: rate, min_history: Number(history)};
+}
+
+async function loadLearningReport() {
+  const id = state.selectedAppId;
+  if (!id || !state.token) return;
+  state.learningSettings = learningSettingsFromForm();
+  const scope = {appId: id, generation: ++state.learningReportGeneration, epoch: state.epoch};
+  const settings = {...state.learningSettings};
+  state.learningReportLoading = true; state.learningReport = null;
+  clearLearningPreview(); $("learning-preview-section").hidden = true;
+  $("learning-content").replaceChildren();
+  const notice = $("learning-message"); notice.hidden = false; notice.textContent = "Comparing forecasts using earlier available outcomes…";
+  updatePermissions();
+  try {
+    const response = await api(learningReportPath(id, settings));
+    if (!learningTools.matchesRequest(scope, currentLearningRequest())) return;
+    const report = learningTools.presentReport(response, id);
+    if (report.config.learning_rate !== settings.learning_rate || report.config.min_history !== settings.min_history || (settings.profile_id && report.groups.some((group) => group.profile_id !== settings.profile_id))) {
+      throw new Error("The comparison does not match the selected settings. Compare again.");
+    }
+    state.learningReport = report;
+    renderLearningReport(); notice.hidden = true; notice.textContent = "";
+  } catch (error) {
+    if (!learningTools.matchesRequest(scope, currentLearningRequest()) || error instanceof StaleSessionError) return;
+    notice.textContent = error.message;
+    throw error;
+  } finally {
+    if (learningTools.matchesRequest(scope, currentLearningRequest())) { state.learningReportLoading = false; updatePermissions(); }
+  }
+}
+
+function appendLearningCounts(container, counts, keys) {
+  const list = element("dl", undefined, "application-counts");
+  for (const key of keys) {
+    const item = element("div");
+    item.append(element("dt", learningTools.COUNT_LABELS[key]), element("dd", number(counts[key])));
+    list.append(item);
+  }
+  container.append(list);
+}
+
+function appendLearningScores(container, baseline, adaptive, baselineLabel, adaptiveLabel) {
+  const list = element("dl", undefined, "learning-score-grid");
+  for (const [label, value] of [[baselineLabel, baseline], [adaptiveLabel, adaptive]]) {
+    const shown = value === null ? null : learningTools.displayDecimal(value);
+    const result = element("dd", shown ? shown.text : "Not yet scored");
+    if (shown) {
+      result.title = `Returned value: ${shown.exact}`;
+      result.setAttribute("aria-label", shown.approximate ? `Approximately ${shown.text.slice(2)}. Returned value ${shown.exact}.` : shown.text);
+    }
+    const item = element("div"); item.append(element("dt", label), result); list.append(item);
+  }
+  container.append(list);
+}
+
+function renderLearningReport() {
+  const report = state.learningReport, container = $("learning-content");
+  container.replaceChildren();
+  if (!report) return;
+  container.append(element("h4", report.eligibility.supported ? "Historical comparison" : "Keep this check deterministic"), element("p", report.eligibility.reason, "field-help"));
+  container.append(element("p", `Generated ${utcDate(report.generated_at)} · Latest-outcome weight ${report.config.learning_rate} · Warm-up requires ${number(report.config.min_history)} earlier outcomes.`, "field-help"));
+  if (!report.eligibility.supported) {
+    container.append(element("p", "The application's original evidence checks remain available under Single record, CSV batch and Application report.", "field-help"));
+    appendApplicationCheckpoint(container, report.checkpoint, report.generated_at, "Comparison generated");
+    return;
+  }
+  appendLearningCounts(container, report.counts, ["evaluated", "scored", "pending", "excluded"]);
+  container.append(element("p", `${number(report.counts.warmup)} known outcomes are shown as warm-up and omitted from the error comparison. ${number(report.counts.groups)} groups keep each profile, subject, source model and unit separate.`, "field-help"));
+  container.append(element("p", "Both estimates are scored on the same eligible rows. Lower error here describes this replay; future performance and independent field validation remain open.", "field-help"));
+  container.append(element("p", "≈ marks a display rounded to six decimal places. Hover or use the JSON download for the full returned value.", "field-help"));
+  if (!report.groups.length) container.append(element("p", "No eligible forecast group is available. Import comparable forecasts with their issue times and observed outcomes to begin.", "empty-state"));
+  if (report.groups.length > 20) container.append(element("p", "Showing the first 20 comparable groups. The JSON download includes every group; all groups remain available for an estimate preview below.", "field-help"));
+  for (const group of report.groups.slice(0, 20)) {
+    const section = element("details", undefined, "learning-group"); section.open = true;
+    const summary = element("summary"), identity = element("span");
+    identity.append(element("strong", group.subject), element("span", `${group.profile_name} · ${group.model_id || "warning outcomes"} · ${group.unit || "probability"}`, "field-help"));
+    summary.append(identity, element("span", learningTools.COMPARISONS[group.metrics.comparison], `learning-comparison ${group.metrics.comparison}`)); section.append(summary);
+    const metric = group.kind === "numeric_forecast" ? `Mean absolute error${group.unit ? ` (${group.unit})` : ""}` : "Mean squared probability error (Brier score)";
+    appendLearningScores(section, group.metrics.baseline, group.metrics.adaptive, `${metric} · original`, `${metric} · adaptive`);
+    section.append(element("p", group.metrics.difference === null ? "No comparison is defined until eligible outcomes pass the chosen warm-up." : `Original error minus adaptive error: ${group.metrics.difference}. Positive means lower adaptive error; negative means higher adaptive error.`, "field-help"));
+    appendLearningCounts(section, group.counts, ["scored", "warmup", "pending", "updates"]);
+    if (group.counts.excluded !== 0 && group.counts.excluded !== "0") section.append(element("p", `${number(group.counts.excluded)} records in this group were excluded.`, "field-help"));
+    const history = element("details", undefined, "learning-history"); history.append(element("summary", "Inspect the prediction history"));
+    const rows = group.trajectory.slice(-20);
+    history.append(element("p", `Showing the latest ${number(rows.length)} of ${number(group.trajectory.length)} predictions by issue time. The JSON download includes the complete trajectory.`, "field-help"));
+    const table = applicationTable(["Forecast issued (UTC)", "Earlier outcomes learned", "Original", "Adaptive", "Observed", "Scoring", "Original loss", "Adaptive loss"], "Prediction history");
+    for (const item of rows) {
+      const row = element("tr"), time = element("td", utcDate(item.issued_at));
+      time.append(element("small", item.record_id, "field-help"));
+      const scoring = item.status === "pending" ? "Pending outcome" : item.scored ? "Scored" : "Warm-up";
+      row.append(time, element("td", number(item.trained_on_count)), element("td", item.baseline), element("td", item.adaptive), element("td", item.observation ?? "Pending"), element("td", scoring), element("td", item.baseline_loss ?? "—"), element("td", item.adaptive_loss ?? "—"));
+      table.body.append(row);
+    }
+    history.append(table.wrapper); section.append(history); container.append(section);
+  }
+  appendApplicationCheckpoint(container, report.checkpoint, report.generated_at, "Comparison generated");
+  const select = $("learning-group"); select.replaceChildren();
+  for (const group of report.groups) select.add(new Option(`${group.subject} · ${group.profile_name} · ${group.model_id || "warning outcomes"}`, group.id));
+  $("learning-preview-section").hidden = !report.groups.length;
+  updateLearningPreviewGroup();
+}
+
+function updateLearningPreviewGroup() {
+  clearLearningPreview();
+  const group = state.learningReport?.groups.find((item) => item.id === $("learning-group").value);
+  const binary = group?.kind === "binary_outcome";
+  $("learning-number-field").hidden = !group || binary;
+  $("learning-binary-field").hidden = !group || !binary;
+  $("learning-baseline").disabled = !group || binary; $("learning-baseline").required = Boolean(group && !binary);
+  $("learning-warning").disabled = !group || !binary; $("learning-warning").required = Boolean(group && binary);
+  $("learning-baseline").value = ""; $("learning-warning").value = "";
+  $("learning-unit").textContent = group && !binary ? `Use the group's original unit: ${group.unit || "not declared"}.` : "";
+  updatePermissions();
+}
+
+async function previewLearningEstimate() {
+  const report = state.learningReport;
+  const group = report?.groups.find((item) => item.id === $("learning-group").value);
+  if (!report || !group) throw new Error("Load a learning comparison and choose a group first.");
+  const baseline = learningTools.baselineInput(group.kind, $(group.kind === "binary_outcome" ? "learning-warning" : "learning-baseline").value);
+  const scope = {appId: report.app_id, generation: ++state.learningPreviewGeneration, epoch: state.epoch};
+  const result = $("learning-preview-result"); result.replaceChildren(); result.hidden = true;
+  try {
+    const response = await api(`/api/applications/${encodeURIComponent(report.app_id)}/learning-preview`, {method: "POST", rawBody: true, body: learningTools.previewBody(report, group, baseline)});
+    if (!learningTools.matchesRequest(scope, currentLearningRequest(state.learningPreviewGeneration))) return;
+    const preview = learningTools.presentPreview(response, report, group, baseline);
+    result.append(element("strong", group.kind === "binary_outcome" ? "Event-probability preview" : "Adjusted-forecast preview"));
+    appendLearningScores(result, preview.prediction.baseline, preview.prediction.adaptive, group.kind === "binary_outcome" ? "Original warning (0 or 1)" : "Original forecast", group.kind === "binary_outcome" ? "Adaptive event probability" : "Adaptive forecast");
+    result.append(element("p", `${number(preview.prediction.trained_on_count)} outcomes informed this estimate. Generated ${utcDate(preview.generated_at)}.`, "field-help"), element("p", "Preview only. No forecast or rule has been retained or changed.", "field-help"));
+    result.append(element("p", "≈ marks a display rounded to six decimal places; each value retains the full returned number in its tooltip.", "field-help"));
+    result.hidden = false;
+  } catch (error) {
+    if (!learningTools.matchesRequest(scope, currentLearningRequest(state.learningPreviewGeneration)) || error instanceof StaleSessionError) return;
+    result.append(element("p", error.message, "application-error")); result.hidden = false;
+    throw error;
+  }
 }
 
 function updateProfileOptions(selected) {
@@ -1348,6 +1533,30 @@ $("application-report-export").addEventListener("click", () => withBusy($("appli
   const blob = await api(applicationReportPath(id), {responseKind: "blob"});
   downloadBlob(blob, `recognition-${id.replace(/[^A-Za-z0-9_-]/g, "_")}-report-${new Date().toISOString().slice(0, 10)}.json`);
   showMessage(`A fresh report for ${appTitle(id)} with the applied filters was downloaded. Its original JSON retains exact values and the evidence checkpoint.`);
+}).catch(reportError));
+
+$("learning-form").addEventListener("submit", (event) => {
+  event.preventDefault(); clearMessage();
+  withBusy($("learning-refresh"), "Comparing…", loadLearningReport).catch(reportError);
+});
+for (const id of ["learning-profile", "learning-rate", "learning-history"]) {
+  $(id).addEventListener(id === "learning-history" ? "input" : "change", () => invalidateLearningReport("Settings changed. Compare again to evaluate the selected settings."));
+}
+$("learning-group").addEventListener("change", updateLearningPreviewGroup);
+$("learning-baseline").addEventListener("input", clearLearningPreview);
+$("learning-warning").addEventListener("change", clearLearningPreview);
+$("learning-preview-form").addEventListener("submit", (event) => {
+  event.preventDefault(); clearMessage();
+  withBusy($("learning-preview-button"), "Calculating…", previewLearningEstimate).catch(reportError);
+});
+$("learning-export").addEventListener("click", () => withBusy($("learning-export"), "Preparing…", async () => {
+  if (!state.learningReport) return;
+  const id = state.selectedAppId, settings = {...state.learningSettings};
+  const scope = currentLearningRequest();
+  const blob = await api(learningReportPath(id, settings), {responseKind: "blob"});
+  if (!learningTools.matchesRequest(scope, currentLearningRequest())) return;
+  downloadBlob(blob, `recognition-${id.replace(/[^A-Za-z0-9_-]/g, "_")}-learning-${new Date().toISOString().slice(0, 10)}.json`);
+  showMessage("A fresh learning comparison was downloaded with its original exact values, full prediction history and evidence checkpoint.");
 }).catch(reportError));
 
 $("record-form").addEventListener("submit", async (event) => {
