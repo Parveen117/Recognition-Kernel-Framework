@@ -62,6 +62,11 @@ keeps pending evidence distinct and shows adverse results as well as improvement
 An optional [quantum calculator adapter](applications/recognition_ops/QUANTUM_LEARNING.md)
 compares cold and warm training for three warning tasks using explicit features,
 held-out outcomes and a classical comparator.
+The [prospective learning workflow](applications/recognition_ops/PROSPECTIVE_LEARNING.md)
+retains a reviewed forecast before a future target and records its outcome later.
+Only earlier server-received outcomes in the same declared cohort train subsequent
+estimates. Original/adaptive scores stay fixed, and pending or overdue observations
+remain unresolved in the report.
 The original replay above remains the first review step and retains its published
 inputs and commitment. The service has its own software verification and deployment
 instructions; forecasts and measurements still need their independent domain evidence.

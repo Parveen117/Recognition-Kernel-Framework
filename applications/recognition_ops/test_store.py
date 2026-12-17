@@ -436,7 +436,7 @@ class PilotStoreTests(unittest.TestCase):
         with self.assertRaises(StoreError):
             self.store.add_pilot(pilot_plan(id="other"), "operator")
         with sqlite3.connect(self.store.path) as connection:
-            self.assertEqual(connection.execute("PRAGMA user_version").fetchone()[0], 2)
+            self.assertEqual(connection.execute("PRAGMA user_version").fetchone()[0], 3)
             for statement in ("UPDATE pilots SET plan_digest='changed'", "DELETE FROM pilots"):
                 with self.assertRaises(sqlite3.IntegrityError):
                     connection.execute(statement)
@@ -585,7 +585,7 @@ class MigrationTests(unittest.TestCase):
         self.assertEqual(self.path.read_bytes(), original_bytes)
         receipt = Store.migrate(self.path, self.backup, expected_version=1,
                                 expected_count=self.old_checkpoint["count"], expected_head=self.old_checkpoint["head"])
-        self.assertEqual((receipt["from_version"], receipt["to_version"]), (1, 2))
+        self.assertEqual((receipt["from_version"], receipt["to_version"]), (1, 3))
         self.assertEqual(receipt["checkpoint"], {"count": self.old_checkpoint["count"], "head": self.old_checkpoint["head"]})
         self.assertEqual(self.rows(self.path), self.old_rows)
         self.assertEqual(self.rows(self.backup), self.old_rows)

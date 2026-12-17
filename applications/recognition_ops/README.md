@@ -37,6 +37,15 @@ input. The [optional quantum calculator comparison](QUANTUM_LEARNING.md) execute
 the existing circuit trainer on declared binary tasks with cold/warm starts and
 a same-feature classical baseline. See [learning verification](LEARNING_VERIFICATION.md).
 
+Service **0.6.0** adds [registration before the outcome](PROSPECTIVE_LEARNING.md).
+It freezes a reviewed original/adaptive prediction before a future target, retains
+the later outcome, and uses earlier received outcomes for the next prediction.
+The interface and local CLI support all seven learning contracts with cold starts,
+separate synthetic/field histories and pending/overdue/completed reports. Existing
+workspaces require the [explicit schema-3 upgrade](PROSPECTIVE_LEARNING.md#upgrade-an-existing-workspace).
+See [prospective verification](PROSPECTIVE_VERIFICATION.md) for executed controls
+and remaining field evidence.
+
 The application is a **single-host evidence and reconciliation pilot**. It evaluates
 forecasts and observations supplied by external systems. Upstream predictive models,
 sensor accuracy, independent domain validation and site acceptance remain separate
@@ -72,6 +81,8 @@ the [original application inventory](../../GLOBAL_APPLICATIONS.md) still apply.
 | Local application jobs | Four CLI commands cover all 30 contracts. Import checks the reviewed CSV digest and compares the ledger checkpoint inside the write transaction; changed history requires a fresh preview. |
 | Learning workspace | Seven outcome-bearing contracts compare original and adaptive predictions in availability order. Warm-up, pending evidence, learned state and adverse results remain visible. |
 | Reviewed estimate preview | A new input is evaluated against a reviewed model digest and ledger checkpoint, without changing retained policies or records. |
+| Registered learning predictions | Seven contracts lock reviewed forecasts before future targets, retain complete outcomes later, and learn from earlier server-received outcomes in the same declared cohort. |
+| Prospective reports and recovery | Exact frozen scores, separate warm-up/pending/overdue counts, private exports and idempotent registration/outcome receipt recovery. |
 | Quantum learning comparison | Optional use of the pinned circuit trainer for three warning tasks; chronological holdout, cold/warm costs, classical comparator and explicit unavailable outcomes. |
 | Durable decisions | SQLite transactions retain input pairs, source references, exact calculations, reasons and server ingestion time. |
 | Pending completion | Binary warning windows and deliveries receive a linked successor record. Original predictions, schedules, profiles and source references remain retained. |
@@ -349,8 +360,8 @@ candidate backup against its independently retained checkpoint, and place the ve
 copy on the service's local volume with appropriate ownership and mode `0600`.
 Restart and check readiness, audit status and representative records before resuming
 ingestion. Practice this process on a separate test workspace before relying on it.
-Schema 2 refuses unknown database schemas. A schema-1 workspace requires the explicit
-backed-up [migration command](POWER_GRID_PILOT.md#upgrade-an-existing-v33-workspace);
+Schema 3 refuses unknown database schemas. A schema-1 or schema-2 workspace requires the explicit
+backed-up [migration command](PROSPECTIVE_LEARNING.md#upgrade-an-existing-workspace);
 the service never silently migrates or discards an older database.
 
 ## Privacy and evidence boundaries
@@ -384,7 +395,8 @@ pairwise agreement; independent reference measurements are still needed.
 node --check applications/recognition_ops/static/app.js
 node --check applications/recognition_ops/static/application-data.js
 node --check applications/recognition_ops/static/learning-data.js
-node --test applications/recognition_ops/test_frontend.cjs applications/recognition_ops/test_pilot_frontend.cjs applications/recognition_ops/test_application_frontend.cjs applications/recognition_ops/test_learning_frontend.cjs
+node --check applications/recognition_ops/static/prospective-data.js
+node --test applications/recognition_ops/test_frontend.cjs applications/recognition_ops/test_pilot_frontend.cjs applications/recognition_ops/test_application_frontend.cjs applications/recognition_ops/test_learning_frontend.cjs applications/recognition_ops/test_prospective_frontend.cjs
 docker build -f applications/recognition_ops/Dockerfile -t recognition-ops:ci .
 python3.12 -m applications.recognition_ops.container_smoke --image recognition-ops:ci
 ```

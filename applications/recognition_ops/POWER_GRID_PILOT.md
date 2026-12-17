@@ -149,11 +149,13 @@ python3.12 -m applications.recognition_ops migrate \
   --expected-head YOUR_RETAINED_64_CHARACTER_HASH
 ```
 
-The migration verifies the old evidence, creates an exclusive backup, adds the
-pilot storage and verifies the upgraded database. Historical audit events and
+The current service migration verifies the old evidence, creates an exclusive
+backup, adds pilot and prospective storage, and verifies schema 3. For a
+schema-2 workspace use the [prospective upgrade guide](PROSPECTIVE_LEARNING.md#upgrade-an-existing-workspace)
+with `--expected-version 2`. Historical audit events and
 their count/head remain unchanged. An existing backup path, unsupported schema
 or failed integrity/checkpoint test stops the upgrade. Restart the new service
-only after migration succeeds. The old software does not support schema 2;
+only after migration succeeds. The old software does not support schema 3;
 rollback uses the preserved schema-1 backup in a separate workspace.
 
 ## Site and data acceptance

@@ -11,6 +11,7 @@
   <script src="/static/pilot-data.js" defer></script>
   <script src="/static/application-data.js" defer></script>
   <script src="/static/learning-data.js" defer></script>
+  <script src="/static/prospective-data.js" defer></script>
   <script src="/static/app.js" defer></script>
 </head>
 <body>
@@ -208,6 +209,46 @@
                       <div id="learning-binary-field" class="form-field span-two" hidden><label for="learning-warning">Original warning</label><select id="learning-warning"><option value="">Choose a warning</option><option value="true">Event warning</option><option value="false">No event warning</option></select></div>
                     </div><div class="form-actions"><span class="field-help">The evidence checkpoint must still match the displayed report.</span><button id="learning-preview-button" type="submit" class="button button-secondary" disabled>Preview estimate</button></div></fieldset></form>
                     <div id="learning-preview-result" class="learning-preview-result" aria-live="polite" hidden></div>
+                  </section>
+                  <section id="prospective-section" class="prospective-section" aria-labelledby="prospective-title" hidden>
+                    <div class="application-section-heading"><div><span class="eyebrow">Before the result is known</span><h3 id="prospective-title">Register a forecast, then follow its outcome.</h3></div></div>
+                    <p class="field-help">Start a new sequence from a saved profile. Only earlier outcomes from this registered sequence inform the adjustment; historical uploads and synthetic or field records remain separate. The first forecast starts without learned corrections.</p>
+                    <details id="prospective-create" class="prospective-create" open><summary>Register before outcome</summary>
+                      <form id="prospective-form"><fieldset id="prospective-fields" disabled><div class="form-grid">
+                        <div class="form-field"><label for="prospective-profile">Operating profile</label><select id="prospective-profile" required></select><small id="prospective-unit" class="field-help"></small></div>
+                        <div class="form-field"><label for="prospective-subject">Asset / subject</label><input id="prospective-subject" type="text" maxlength="120" autocomplete="off" required></div>
+                        <div id="prospective-model-field" class="form-field"><label for="prospective-model">Original forecast model ID</label><input id="prospective-model" type="text" maxlength="120" autocomplete="off"></div>
+                        <div class="form-field"><label for="prospective-mode">Evidence mode</label><select id="prospective-mode" required><option value="">Choose the source of these records</option><option value="synthetic">Synthetic exercise</option><option value="field">Field observations (declared)</option></select></div>
+                        <div class="form-field"><label for="prospective-rate">Weight of each new outcome</label><select id="prospective-rate"><option value="0.05">0.05 · slower adjustment</option><option value="0.1">0.1</option><option value="0.2" selected>0.2</option><option value="0.5">0.5</option><option value="1">1 · latest outcome only</option></select></div>
+                        <div class="form-field"><label for="prospective-history">Outcomes required before scoring</label><input id="prospective-history" type="number" min="0" max="1000" step="1" value="5" required></div>
+                        <div id="prospective-number-field" class="form-field"><label for="prospective-baseline">Original forecast</label><input id="prospective-baseline" type="text" inputmode="decimal" maxlength="80" autocomplete="off"></div>
+                        <div id="prospective-binary-field" class="form-field" hidden><label for="prospective-warning">Original warning</label><select id="prospective-warning"><option value="">Choose a warning</option><option value="true">Event warning</option><option value="false">No event warning</option></select></div>
+                        <div id="prospective-target-field" class="form-field"><label for="prospective-target">Forecast target (UTC)</label><input id="prospective-target" type="datetime-local" step="1"></div>
+                        <div id="prospective-start-field" class="form-field" hidden><label for="prospective-start">Window starts (UTC)</label><input id="prospective-start" type="datetime-local" step="1"></div>
+                        <div id="prospective-end-field" class="form-field" hidden><label for="prospective-end">Window ends (UTC)</label><input id="prospective-end" type="datetime-local" step="1"></div>
+                        <div class="form-field"><label for="prospective-forecast-source">Forecast evidence source</label><select id="prospective-forecast-source" required></select></div>
+                        <div class="form-field"><label for="prospective-observation-source">Planned observation source</label><select id="prospective-observation-source" required></select></div>
+                      </div><p class="field-help">Keep the learning settings fixed for a comparison. The server assigns the registration time and checks that the target or full observation window is still ahead.</p><div class="form-actions"><span id="prospective-role-note" class="field-help">Preview is available to readers. Registration requires operator or administrator access.</span><button id="prospective-preview-button" type="submit" class="button button-secondary" disabled>Review forecast</button></div></fieldset></form>
+                      <div id="prospective-preview-result" class="learning-preview-result" aria-live="polite" hidden></div>
+                      <div id="prospective-register-actions" class="form-actions" hidden><span class="field-help">Retain the reviewed original and adaptive estimates before entering an outcome.</span><button id="prospective-register-button" type="button" class="button button-primary" disabled>Register reviewed forecast</button></div>
+                      <p id="prospective-request-note" class="inline-note" role="status" hidden></p>
+                      <button id="prospective-request-clear" type="button" class="button button-quiet" hidden>Unlock local form</button>
+                    </details>
+                    <div class="application-section-heading prospective-report-heading"><div><span class="eyebrow">Locked predictions</span><h4>Registered forecast report</h4></div><button id="prospective-export" type="button" class="button button-secondary" disabled>Download JSON ↓</button></div>
+                    <form id="prospective-report-form" class="application-report-filters"><fieldset id="prospective-report-fields" disabled><div class="form-grid"><div class="form-field"><label for="prospective-report-profile">Operating profile</label><select id="prospective-report-profile"><option value="">All profiles</option></select></div><div class="form-field"><label for="prospective-report-mode">Evidence mode</label><select id="prospective-report-mode"><option value="">Both modes, in separate groups</option><option value="synthetic">Synthetic exercises</option><option value="field">Declared field observations</option></select></div></div><div class="application-filter-actions"><button id="prospective-refresh" type="submit" class="button button-secondary">Refresh registered forecasts</button></div></fieldset></form>
+                    <p id="prospective-report-message" class="inline-note" role="status" hidden></p>
+                    <div id="prospective-content" aria-live="polite"><p class="empty-state">Register a forecast before its outcome to begin a new sequence.</p></div>
+                    <section id="prospective-outcome-section" class="prospective-outcome-section" aria-labelledby="prospective-outcome-title" hidden>
+                      <div class="application-section-heading"><h4 id="prospective-outcome-title">Record the completed outcome</h4><button id="prospective-outcome-cancel" type="button" class="button button-quiet">Close outcome form</button></div>
+                      <p id="prospective-outcome-context" class="field-help"></p>
+                      <form id="prospective-outcome-form"><fieldset id="prospective-outcome-fields" disabled><div class="form-grid">
+                        <div id="prospective-outcome-number-field" class="form-field"><label for="prospective-observation">Observed value</label><input id="prospective-observation" type="text" inputmode="decimal" maxlength="80" autocomplete="off"></div>
+                        <div id="prospective-outcome-binary-field" class="form-field" hidden><label for="prospective-event">Outcome across the entire window</label><select id="prospective-event"><option value="">Choose the completed outcome</option><option value="true">Event occurred</option><option value="false">No event occurred</option></select></div>
+                        <div class="form-field"><label for="prospective-observed-at">Outcome available at (UTC)</label><input id="prospective-observed-at" type="datetime-local" step="1" required></div>
+                        <div class="form-field span-two"><label for="prospective-outcome-source">Declared observation source</label><input id="prospective-outcome-source" type="text" readonly></div>
+                      </div><p class="field-help">Enter only a completed observation from the declared source. Missing or late observations stay pending; they never become a “no event” result.</p></fieldset><div class="form-actions"><span class="field-help">The retained forecast cannot be rewritten.</span><button id="prospective-outcome-button" type="submit" class="button button-primary" disabled>Record outcome</button></div></form>
+                      <p id="prospective-outcome-note" class="inline-note" role="status" hidden></p>
+                    </section>
                   </section>
                 </section>
               </div></article></div>

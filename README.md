@@ -38,6 +38,12 @@ tests cold and warm training on declared features with an untouched holdout and
 a same-feature classical baseline. [Run evidence](applications/recognition_ops/LEARNING_VERIFICATION.md)
 keeps synthetic controls and field performance distinct.
 
+**Register the next prediction before its outcome:** the
+[prospective learning workflow](applications/recognition_ops/PROSPECTIVE_LEARNING.md)
+locks the reviewed original/adaptive pair, records the complete outcome later,
+and uses earlier received outcomes for the next estimate. The interface and CLI
+preserve pending/overdue forecasts and separate synthetic/field learning histories.
+
 **Run a power-grid pilot:** [Register a complete observation cohort](applications/recognition_ops/POWER_GRID_PILOT.md)
 and import warning/outage records against its fixed assets and windows. Coverage,
 missing observations and evaluated outcomes remain separately visible.

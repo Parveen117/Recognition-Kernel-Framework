@@ -201,6 +201,30 @@ def main(argv=None):
         report = request("/api/pilots/grid-smoke-pilot/report")
         assert report["counts"]["evaluated"] == 1 and report["counts"]["missing"] == 3
         assert report["outcomes"]["hit"] == 1 and not report["gates"]["complete_due_coverage"]
+        # Lock a new, future prediction through the packaged service. Its outcome
+        # remains unknown throughout the smoke; restart must preserve that fact.
+        prospective_route = "/api/applications/grid.warning_outcome"
+        prospective_now = datetime.now(timezone.utc)
+        proposal = {"profile_id": "grid-smoke-policy", "subject": "grid-prospective-smoke",
+            "data_mode": "synthetic", "baseline": False, "learning_rate": "0.2", "min_history": 5,
+            "window_start": stamp(prospective_now + timedelta(hours=1)),
+            "window_end": stamp(prospective_now + timedelta(hours=2)),
+            "forecast_source_id": "grid-smoke-forecast", "observation_source_id": "grid-smoke-observation"}
+        prospective_preview = request(prospective_route + "/prospective-preview", proposal)
+        registration = {**prospective_preview["proposal"],
+            "expected_count": prospective_preview["checkpoint"]["count"],
+            "expected_head": prospective_preview["checkpoint"]["head"],
+            "expected_state_digest": prospective_preview["state_digest"],
+            "expected_preview_digest": prospective_preview["preview_digest"]}
+        registered_prediction = request(prospective_route + "/predictions", registration,
+            key="prospective-container-request")["prediction"]
+        assert registered_prediction["status"] == "pending" and registered_prediction["outcome"] is None
+        assert request(prospective_route + "/predictions", registration,
+            key="prospective-container-request")["replayed"]
+        prospective_report = request(prospective_route + "/prospective-report")
+        assert prospective_report["counts"]["registered"] == prospective_report["counts"]["pending"] == 1
+        assert prospective_report["counts"]["completed"] == prospective_report["counts"]["scored"] == 0
+        assert "RecognitionProspectiveData" in request("/static/prospective-data.js", authenticate=False, text_response=True)
         before = request("/api/audit")
         docker("restart", name)
         # An automatically allocated host port can change when Docker reconnects
@@ -218,12 +242,20 @@ def main(argv=None):
         restored = request("/api/pilots/grid-smoke-pilot/report")
         assert restored["plan_digest"] == report["plan_digest"] and restored["counts"] == report["counts"]
         assert restored["checkpoint"] == {"count": after["count"], "head": after["head"]}
+        restored_prospective = request(prospective_route + "/prospective-report")
+        assert restored_prospective["counts"] == prospective_report["counts"]
+        restored_prediction = restored_prospective["predictions"][0]
+        assert restored_prediction["id"] == registered_prediction["id"]
+        assert restored_prediction["state_digest"] == registered_prediction["state_digest"]
+        assert restored_prediction["baseline"] == registered_prediction["baseline"]
+        assert restored_prediction["adaptive"] == registered_prediction["adaptive"]
+        assert restored_prediction["outcome"] is None
         from .site_check import check_site
         preflight = check_site(base, token, "grid-smoke-pilot")
         assert preflight["ok"] and len(preflight["checks"]) == 7
         assert preflight["checkpoint"] == restored["checkpoint"]
         assert preflight["pilot"]["counts"] == restored["counts"]
-        print("PASS: unprivileged container, authentication, 30 contracts, exact decimals, flat CSV preview/import/report, guarded local application CLI, complete-cohort grid import, restart persistence and read-only site preflight.")
+        print("PASS: unprivileged container, authentication, 30 contracts, exact decimals, flat CSV preview/import/report, guarded local application CLI, complete-cohort grid import, locked prospective prediction persistence and read-only site preflight.")
         return 0
     finally:
         docker("rm", "-f", name, required=False)

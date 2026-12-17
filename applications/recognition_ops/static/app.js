@@ -16,6 +16,9 @@ const state = {
   applicationReportLoading: false, applicationReportFilters: {profile_id: "", start: "", end: ""},
   learningReport: null, learningReportGeneration: 0, learningReportLoading: false,
   learningPreviewGeneration: 0, learningSettings: {profile_id: "", learning_rate: "0.2", min_history: 5},
+  prospectiveReport: null, prospectiveReportGeneration: 0, prospectiveReportLoading: false,
+  prospectiveFormGeneration: 0, prospectivePreview: null, prospectiveRegistration: null,
+  prospectiveOutcome: null, prospectiveOutcomeRequest: null, prospectiveMutation: false,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -23,6 +26,7 @@ const dataTools = globalThis.RecognitionData;
 const pilotTools = globalThis.RecognitionPilotData;
 const applicationTools = globalThis.RecognitionApplicationData;
 const learningTools = globalThis.RecognitionLearningData;
+const prospectiveTools = globalThis.RecognitionProspectiveData;
 const labels = {
   accepted: "Within configured rule",
   needs_review: "Needs review",
@@ -239,6 +243,23 @@ function updatePermissions() {
   const canPreviewLearning = applicationReady && state.learningReport?.eligibility.supported && state.learningReport.groups.length > 0 && !state.learningReportLoading && state.audit?.ok !== false;
   $("learning-preview-fields").disabled = !canPreviewLearning;
   $("learning-preview-button").disabled = !canPreviewLearning || $("learning-preview-button").getAttribute("aria-busy") === "true";
+  const prospectiveReady = applicationReady && prospectiveTools.kindFor(state.selectedAppId) !== "deterministic" && state.audit?.ok !== false;
+  $("prospective-fields").disabled = !prospectiveReady || state.prospectiveMutation || Boolean(state.prospectiveRegistration);
+  $("prospective-preview-button").disabled = !prospectiveReady || state.prospectiveMutation || Boolean(state.prospectiveRegistration) || $("prospective-preview-button").getAttribute("aria-busy") === "true";
+  $("prospective-register-button").disabled = !prospectiveReady || !writer || !state.prospectivePreview || state.prospectiveMutation || $("prospective-register-button").getAttribute("aria-busy") === "true";
+  if ($("prospective-register-button").getAttribute("aria-busy") !== "true") $("prospective-register-button").textContent = state.prospectiveRegistration ? "Retry the same registration" : "Register reviewed forecast";
+  $("prospective-request-clear").hidden = !state.prospectiveRegistration;
+  $("prospective-request-clear").disabled = state.prospectiveMutation;
+  $("prospective-report-fields").disabled = !prospectiveReady;
+  $("prospective-refresh").disabled = !prospectiveReady || state.prospectiveReportLoading || $("prospective-refresh").getAttribute("aria-busy") === "true";
+  $("prospective-export").disabled = !prospectiveReady || state.prospectiveReportLoading || $("prospective-export").getAttribute("aria-busy") === "true";
+  $("prospective-outcome-fields").disabled = !prospectiveReady || !writer || !state.prospectiveOutcome || state.prospectiveMutation || Boolean(state.prospectiveOutcomeRequest);
+  // A retry button remains enabled while its exact form is locked after an uncertain response.
+  $("prospective-outcome-button").disabled = !prospectiveReady || !writer || !state.prospectiveOutcome || state.prospectiveMutation || $("prospective-outcome-button").getAttribute("aria-busy") === "true";
+  if ($("prospective-outcome-button").getAttribute("aria-busy") !== "true") $("prospective-outcome-button").textContent = state.prospectiveOutcomeRequest ? "Retry the same outcome" : "Record outcome";
+  $("prospective-outcome-cancel").disabled = state.prospectiveMutation;
+  for (const button of document.querySelectorAll("[data-prospective-outcome]")) button.disabled = !prospectiveReady || !writer || Boolean(state.prospectiveMutation);
+  $("prospective-role-note").textContent = writer ? "Review first, then register the locked estimates. No operational action is issued." : "You may review estimates. Operator or administrator access is required to register forecasts and outcomes.";
 }
 
 async function loadWorkspace() {
@@ -259,7 +280,7 @@ async function loadWorkspace() {
   renderPilotOptions();
   updateProfileOptions(); updateSourceOptions(); updatePermissions();
   updateApplicationReportProfiles();
-  await Promise.all([loadRecords(), loadPilotReport(), state.selectedAppId ? loadApplicationSchema() : Promise.resolve(), state.applicationMode === "report" || state.applicationReport ? loadApplicationReport() : Promise.resolve(), state.applicationMode === "learning" || state.learningReport ? loadLearningReport() : Promise.resolve()]);
+  await Promise.all([loadRecords(), loadPilotReport(), state.selectedAppId ? loadApplicationSchema() : Promise.resolve(), state.applicationMode === "report" || state.applicationReport ? loadApplicationReport() : Promise.resolve(), state.applicationMode === "learning" || state.learningReport ? loadLearningReport() : Promise.resolve(), state.applicationMode === "learning" || state.prospectiveReport ? loadProspectiveReport() : Promise.resolve()]);
 }
 
 function disconnect() {
@@ -480,6 +501,7 @@ function setApplicationMode(mode) {
   }
   if (state.applicationMode === "report" && currentApp() && !state.applicationReport && !state.applicationReportLoading) loadApplicationReport().catch(reportError);
   if (state.applicationMode === "learning" && currentApp() && !state.learningReportLoading) loadLearningReport().catch(reportError);
+  if (state.applicationMode === "learning" && currentApp() && !state.prospectiveReportLoading) loadProspectiveReport().catch(reportError);
 }
 
 function resetApplicationPreview() {
@@ -505,6 +527,7 @@ function resetApplicationWorkspace() {
   state.learningSettings = {profile_id: "", learning_rate: "0.2", min_history: 5};
   $("learning-form").reset(); $("learning-preview-form").reset();
   invalidateLearningReport();
+  resetProspectiveWorkspace();
   updateApplicationReportProfiles();
 }
 
@@ -516,6 +539,7 @@ function updateApplicationReportProfiles() {
     for (const profile of state.profiles.filter((item) => item.app_id === state.selectedAppId)) select.add(new Option(`${profile.name} · ${profile.id}`, profile.id));
     select.value = Array.from(select.options).some((option) => option.value === prior) ? prior : "";
   }
+  updateProspectiveOptions();
 }
 
 async function loadApplicationSchema() {
@@ -899,6 +923,266 @@ async function previewLearningEstimate() {
   }
 }
 
+function prospectiveScope(generation = state.prospectiveFormGeneration) {
+  return {appId: state.selectedAppId, generation, epoch: state.epoch};
+}
+
+function clearProspectivePreview() {
+  state.prospectiveFormGeneration += 1;
+  state.prospectivePreview = null; state.prospectiveRegistration = null;
+  $("prospective-preview-result").replaceChildren(); $("prospective-preview-result").hidden = true;
+  $("prospective-register-actions").hidden = true;
+  $("prospective-request-note").textContent = ""; $("prospective-request-note").hidden = true;
+}
+
+function closeProspectiveOutcome() {
+  const uncertain = Boolean(state.prospectiveOutcomeRequest);
+  state.prospectiveOutcome = null; state.prospectiveOutcomeRequest = null;
+  $("prospective-outcome-form").reset(); $("prospective-outcome-section").hidden = true;
+  $("prospective-outcome-context").textContent = "";
+  $("prospective-outcome-note").textContent = ""; $("prospective-outcome-note").hidden = true;
+  if (uncertain && state.token) showMessage("The local outcome form was closed. An earlier submission may already be retained; refresh the registered forecast report before submitting a different outcome.", "warning");
+  updatePermissions();
+}
+
+function resetProspectiveWorkspace() {
+  state.prospectiveReportGeneration += 1;
+  state.prospectiveReport = null; state.prospectiveReportLoading = false; state.prospectiveMutation = false;
+  clearProspectivePreview();
+  state.prospectiveOutcome = null; state.prospectiveOutcomeRequest = null;
+  for (const id of ["prospective-form", "prospective-report-form", "prospective-outcome-form"]) $(id).reset();
+  $("prospective-outcome-section").hidden = true;
+  $("prospective-outcome-context").textContent = "";
+  $("prospective-outcome-note").textContent = ""; $("prospective-outcome-note").hidden = true;
+  $("prospective-report-message").textContent = ""; $("prospective-report-message").hidden = true;
+  $("prospective-content").replaceChildren(element("p", "Register a forecast before its outcome to begin a new sequence.", "empty-state"));
+  updateProspectiveOptions();
+}
+
+function updateProspectiveOptions() {
+  const profiles = state.profiles.filter((profile) => profile.app_id === state.selectedAppId);
+  for (const id of ["prospective-profile", "prospective-report-profile"]) {
+    const select = $(id), prior = select.value;
+    select.replaceChildren(new Option(id === "prospective-profile" ? "Choose an operating profile" : "All profiles", ""));
+    for (const profile of profiles) select.add(new Option(`${profile.name} · ${profile.id}`, profile.id));
+    select.value = profiles.some((profile) => profile.id === prior) ? prior : "";
+  }
+  for (const id of ["prospective-forecast-source", "prospective-observation-source"]) {
+    const select = $(id), prior = select.value;
+    select.replaceChildren(new Option("Choose a registered source", ""));
+    for (const source of state.sources) select.add(new Option(`${source.id} · ${humanize(source.kind)}${source.subject ? ` · ${source.subject}` : ""}`, source.id));
+    select.value = state.sources.some((source) => source.id === prior) ? prior : "";
+  }
+  updateProspectiveKind();
+}
+
+function updateProspectiveKind() {
+  const kind = prospectiveTools.kindFor(state.selectedAppId), binary = kind === "binary_outcome";
+  $("prospective-section").hidden = kind === "deterministic";
+  for (const suffix of ["model", "number", "target"]) $("prospective-" + suffix + "-field").hidden = binary;
+  for (const suffix of ["binary", "start", "end"]) $("prospective-" + suffix + "-field").hidden = !binary;
+  for (const suffix of ["model", "baseline", "target"]) { $("prospective-" + suffix).disabled = binary; $("prospective-" + suffix).required = !binary; }
+  for (const suffix of ["warning", "start", "end"]) { $("prospective-" + suffix).disabled = !binary; $("prospective-" + suffix).required = binary; }
+  const profile = state.profiles.find((item) => item.id === $("prospective-profile").value);
+  $("prospective-unit").textContent = profile ? binary ? `Minimum warning lead: ${profile.policy?.minimum_lead_seconds ?? "see saved policy"} seconds.` : `Forecast and observation unit: ${profile.policy?.unit || "see saved policy"}.` : "An administrator creates profiles under Sources & profiles.";
+}
+
+function prospectiveProposalFromForm() {
+  const kind = prospectiveTools.kindFor(state.selectedAppId), history = $("prospective-history").value;
+  if (!/^(0|[1-9]\d{0,3})$/.test(history) || Number(history) > 1000) throw new Error("Use a whole number from zero through 1000 for the required earlier outcomes.");
+  const request = {
+    profile_id: $("prospective-profile").value, subject: $("prospective-subject").value.trim(),
+    data_mode: $("prospective-mode").value, learning_rate: $("prospective-rate").value, min_history: Number(history),
+    baseline: learningTools.baselineInput(kind, $(kind === "binary_outcome" ? "prospective-warning" : "prospective-baseline").value),
+    forecast_source_id: $("prospective-forecast-source").value, observation_source_id: $("prospective-observation-source").value,
+  };
+  if (kind === "numeric_forecast") {
+    request.model_id = $("prospective-model").value.trim();
+    request.target_at = fromControlDate($("prospective-target").value, "Forecast target");
+    if (!request.target_at) throw new Error("Enter the future forecast target in UTC.");
+  } else {
+    request.window_start = fromControlDate($("prospective-start").value, "Window start");
+    request.window_end = fromControlDate($("prospective-end").value, "Window end");
+    if (!request.window_start || !request.window_end || request.window_start >= request.window_end) throw new Error("Enter a future window with an end after its start, in UTC.");
+  }
+  return request;
+}
+
+async function previewProspectiveForecast() {
+  const request = prospectiveProposalFromForm();
+  clearProspectivePreview();
+  const scope = prospectiveScope(), result = $("prospective-preview-result");
+  const response = await api(`/api/applications/${encodeURIComponent(scope.appId)}/prospective-preview`, {method: "POST", body: request});
+  if (!prospectiveTools.requestScopeMatches(scope, prospectiveScope())) return;
+  const preview = prospectiveTools.presentPreview(response, scope.appId, request);
+  state.prospectivePreview = {preview, request, fingerprint: JSON.stringify(request)};
+  result.append(element("strong", "Review before registration"));
+  const binary = preview.prediction.kind === "binary_outcome";
+  appendLearningScores(result, preview.prediction.baseline, preview.prediction.adaptive, binary ? "Original warning (0 or 1)" : "Original forecast", binary ? "Adaptive event probability" : "Adaptive forecast");
+  result.append(element("p", `${number(preview.prediction.trained_on_count)} earlier outcomes from this registered sequence informed the estimate. ${preview.prediction.scoring_eligible ? "Eligible for scoring when its outcome is completed." : "Retained as warm-up until the configured earlier-outcome requirement is met."}`, "field-help"));
+  result.append(element("p", `${humanize(preview.proposal.data_mode)} records · ${preview.group.subject} · ${preview.group.unit || "event probability"} · weight ${preview.config.learning_rate}.`, "field-help"));
+  result.append(element("p", "The server will record the issue time when you register. A changed model or evidence checkpoint requires a fresh review.", "field-help"));
+  result.hidden = false; $("prospective-register-actions").hidden = false;
+  updatePermissions();
+}
+
+async function registerProspectiveForecast() {
+  const loaded = state.prospectivePreview;
+  if (!mayWrite() || !loaded) return;
+  if (!state.prospectiveRegistration && loaded.fingerprint !== JSON.stringify(prospectiveProposalFromForm())) throw new Error("The forecast fields changed. Review the forecast again before registering.");
+  const scope = prospectiveScope();
+  const body = prospectiveTools.registrationBody(loaded.preview);
+  state.prospectiveRegistration = prospectiveTools.pendingRequest(state.prospectiveRegistration, scope.appId, body, uniqueId());
+  const pending = state.prospectiveRegistration;
+  state.prospectiveMutation = pending; updatePermissions();
+  try {
+    const response = await api(`/api/applications/${encodeURIComponent(scope.appId)}/predictions`, {method: "POST", body: pending.body, rawBody: true, requestId: pending.requestId});
+    if (!prospectiveTools.requestScopeMatches(scope, prospectiveScope()) || state.prospectiveRegistration !== pending) return;
+    const receipt = prospectiveTools.presentReceipt(response, scope.appId, {preview: loaded.preview});
+    clearProspectivePreview();
+    showMessage(`${receipt.replayed ? "Recovered" : "Registered"} forecast ${receipt.prediction.id}. The original and adaptive estimates are retained with issue time ${utcDate(receipt.prediction.created_at)}.`);
+    await Promise.all([refreshSummaries(), loadProspectiveReport()]);
+  } catch (error) {
+    if (!prospectiveTools.requestScopeMatches(scope, prospectiveScope()) || error instanceof StaleSessionError) return;
+    if ([401, 403, 409, 422].includes(error.status)) {
+      clearProspectivePreview();
+      $("prospective-request-note").textContent = `${error.message} Review the forecast again before registering.`;
+    } else {
+      $("prospective-request-note").textContent = `${error.message} The response is unconfirmed. Retry with the same request ID ${pending.requestId}; the fields are locked to preserve the exact request. You can also inspect the registered forecast report.`;
+    }
+    $("prospective-request-note").hidden = false;
+    throw error;
+  } finally {
+    if (state.prospectiveMutation === pending) { state.prospectiveMutation = false; updatePermissions(); }
+  }
+}
+
+function prospectiveReportPath() {
+  const params = new URLSearchParams();
+  if ($("prospective-report-profile").value) params.set("profile_id", $("prospective-report-profile").value);
+  if ($("prospective-report-mode").value) params.set("data_mode", $("prospective-report-mode").value);
+  return `/api/applications/${encodeURIComponent(state.selectedAppId)}/prospective-report${params.size ? "?" + params : ""}`;
+}
+
+async function loadProspectiveReport() {
+  const appId = state.selectedAppId;
+  if (!appId || !state.token || prospectiveTools.kindFor(appId) === "deterministic") return;
+  const scope = prospectiveScope(++state.prospectiveReportGeneration);
+  state.prospectiveReportLoading = true; state.prospectiveReport = null;
+  $("prospective-content").replaceChildren();
+  const notice = $("prospective-report-message"); notice.textContent = "Loading locked forecasts and completed outcomes…"; notice.hidden = false;
+  updatePermissions();
+  try {
+    const response = await api(prospectiveReportPath());
+    if (!prospectiveTools.requestScopeMatches(scope, prospectiveScope(state.prospectiveReportGeneration))) return;
+    const report = prospectiveTools.presentReport(response, appId);
+    if (($("prospective-report-profile").value && report.predictions.some((row) => row.profile_id !== $("prospective-report-profile").value)) || ($("prospective-report-mode").value && report.predictions.some((row) => row.data_mode !== $("prospective-report-mode").value))) throw new Error("The report did not match the selected filters. Refresh it.");
+    state.prospectiveReport = report; renderProspectiveReport();
+    notice.hidden = true; notice.textContent = "";
+  } catch (error) {
+    if (!prospectiveTools.requestScopeMatches(scope, prospectiveScope(state.prospectiveReportGeneration)) || error instanceof StaleSessionError) return;
+    notice.textContent = error.message; notice.hidden = false;
+    throw error;
+  } finally {
+    if (prospectiveTools.requestScopeMatches(scope, prospectiveScope(state.prospectiveReportGeneration))) { state.prospectiveReportLoading = false; updatePermissions(); }
+  }
+}
+
+function renderProspectiveReport() {
+  const report = state.prospectiveReport, container = $("prospective-content");
+  container.replaceChildren(); if (!report) return;
+  const counts = element("dl", undefined, "application-counts");
+  for (const key of ["registered", "pending", "overdue", "completed"]) {
+    const item = element("div"); item.append(element("dt", prospectiveTools.COUNT_LABELS[key]), element("dd", number(report.counts[key]))); counts.append(item);
+  }
+  container.append(counts, element("p", `${number(report.counts.scored)} completed outcomes are scored; ${number(report.counts.warmup)} are warm-up. Awaiting outcomes are never treated as zero or no-event observations.`, "field-help"));
+  container.append(element("p", "Scores compare the estimates stored at registration on the same completed outcomes. These records do not establish independent field validation or coverage of every real-world event.", "field-help"));
+  if (!report.predictions.length) container.append(element("p", "No registered forecasts match these filters. You can review a first forecast with zero earlier outcomes using the form above.", "empty-state"));
+  if (report.groups.length > 20) container.append(element("p", "Showing the first 20 comparison groups. The JSON report contains every group.", "field-help"));
+  for (const group of report.groups.slice(0, 20)) {
+    const section = element("section", undefined, "prospective-cohort");
+    section.append(element("h5", `${group.subject} · ${group.profile_id} · ${humanize(group.data_mode)}`));
+    section.append(element("p", `${group.model_id || "Warning outcomes"} · ${group.unit || "probability"} · weight ${group.config.learning_rate} · ${group.config.min_history} prior outcomes required · ${number(group.counts.scored)} scored.`, "field-help"));
+    section.append(element("span", prospectiveTools.COMPARISONS[group.metrics.comparison], `learning-comparison ${group.metrics.comparison}`));
+    const metric = group.kind === "numeric_forecast" ? `Mean absolute error${group.unit ? " (" + group.unit + ")" : ""}` : "Brier probability score";
+    appendLearningScores(section, group.metrics.baseline, group.metrics.adaptive, `${metric} · original`, `${metric} · adaptive`);
+    container.append(section);
+  }
+  if (report.predictions.length) {
+    const rows = report.predictions.slice(-20);
+    container.append(element("p", `Showing the latest ${number(rows.length)} of ${number(report.predictions.length)} registered forecasts. The JSON report contains the complete retained set.`, "field-help"));
+    const table = applicationTable(["Forecast", "Target / window (UTC)", "Original", "Adaptive", "Outcome", "State", "Action"], "Registered forecast history");
+    table.wrapper.querySelector("table").classList.add("prospective-predictions");
+    for (const prediction of rows) {
+      const row = element("tr"), identity = element("td", prediction.subject);
+      identity.append(element("small", prediction.id), element("small", `Registered ${utcDate(prediction.created_at)} · ${humanize(prediction.data_mode)}`));
+      const target = prediction.kind === "numeric_forecast" ? utcDate(prediction.target_at) : `${utcDate(prediction.window_start)} → ${utcDate(prediction.window_end)}`;
+      const outcome = prediction.outcome ? prediction.kind === "binary_outcome" ? prediction.outcome.observation === "1" ? "Event occurred" : "No event occurred" : prediction.outcome.observation : "Awaiting observation";
+      const status = prediction.status === "completed" ? prediction.scored ? "Completed · scored" : "Completed · warm-up" : prediction.status === "overdue" ? "Past target · awaiting outcome" : "Awaiting outcome";
+      const action = element("td");
+      if (prediction.status !== "completed") {
+        const button = element("button", "Record outcome", "button button-quiet"); button.type = "button"; button.dataset.prospectiveOutcome = prediction.id; button.disabled = !mayWrite() || Boolean(state.prospectiveMutation);
+        button.addEventListener("click", () => openProspectiveOutcome(prediction)); action.append(button);
+      } else action.textContent = "Retained";
+      row.append(identity, element("td", target), element("td", prediction.baseline), element("td", prediction.adaptive), element("td", outcome), element("td", status), action); table.body.append(row);
+    }
+    container.append(table.wrapper);
+  }
+  appendApplicationCheckpoint(container, report.checkpoint, report.generated_at, "Registered forecast report");
+}
+
+function openProspectiveOutcome(prediction) {
+  if (!mayWrite() || state.prospectiveMutation || prediction.status === "completed") return;
+  if (state.prospectiveOutcomeRequest) {
+    showMessage("An outcome response is still unconfirmed. Retry the locked outcome request, or close its form and inspect the refreshed report before opening another.", "warning");
+    $("prospective-outcome-button").focus({preventScroll: false});
+    return;
+  }
+  state.prospectiveOutcome = prediction; state.prospectiveOutcomeRequest = null;
+  $("prospective-outcome-form").reset();
+  $("prospective-outcome-note").textContent = ""; $("prospective-outcome-note").hidden = true;
+  const binary = prediction.kind === "binary_outcome";
+  $("prospective-outcome-number-field").hidden = binary; $("prospective-outcome-binary-field").hidden = !binary;
+  $("prospective-observation").disabled = binary; $("prospective-observation").required = !binary;
+  $("prospective-event").disabled = !binary; $("prospective-event").required = binary;
+  $("prospective-outcome-source").value = prediction.observation_source_id;
+  $("prospective-outcome-context").textContent = `${prediction.id} · ${prediction.subject} · ${humanize(prediction.data_mode)} · ${binary ? "complete window ending" : "target"} ${utcDate(binary ? prediction.window_end : prediction.target_at)}${prediction.unit ? " · " + prediction.unit : ""}.`;
+  $("prospective-outcome-section").hidden = false;
+  updatePermissions();
+  $(binary ? "prospective-event" : "prospective-observation").focus({preventScroll: false});
+}
+
+async function completeProspectiveOutcome() {
+  const prediction = state.prospectiveOutcome;
+  if (!prediction || !mayWrite()) return;
+  const scope = prospectiveScope();
+  let pending = state.prospectiveOutcomeRequest;
+  if (!pending) {
+    const body = {observation: prospectiveTools.outcomeInput(prediction.kind, $(prediction.kind === "binary_outcome" ? "prospective-event" : "prospective-observation").value), observed_at: fromControlDate($("prospective-observed-at").value, "Outcome availability"), source_id: prediction.observation_source_id};
+    if (!body.observed_at) throw new Error("Enter when the completed outcome became available, in UTC.");
+    pending = {...prospectiveTools.pendingRequest(null, scope.appId, JSON.stringify(body), uniqueId()), predictionId: prediction.id, values: body};
+    state.prospectiveOutcomeRequest = pending;
+  }
+  state.prospectiveMutation = pending; updatePermissions();
+  try {
+    const response = await api(`/api/predictions/${encodeURIComponent(prediction.id)}/outcome`, {method: "POST", body: pending.body, rawBody: true, requestId: pending.requestId});
+    if (scope.appId !== state.selectedAppId || scope.epoch !== state.epoch || state.prospectiveOutcomeRequest !== pending) return;
+    const receipt = prospectiveTools.presentReceipt(response, scope.appId, {predictionId: prediction.id, body: pending.values});
+    state.prospectiveOutcomeRequest = null; closeProspectiveOutcome();
+    clearProspectivePreview();
+    showMessage(`${receipt.replayed ? "Recovered" : "Recorded"} the completed outcome for ${prediction.id}. The original forecast pair remains unchanged.`);
+    await Promise.all([refreshSummaries(), loadProspectiveReport()]);
+  } catch (error) {
+    if (scope.appId !== state.selectedAppId || scope.epoch !== state.epoch || error instanceof StaleSessionError) return;
+    if ([401, 403, 409, 422].includes(error.status)) state.prospectiveOutcomeRequest = null;
+    $("prospective-outcome-note").textContent = `${error.message}${state.prospectiveOutcomeRequest ? ` The response is unconfirmed. Retry the same outcome with request ID ${pending.requestId}; its fields remain locked.` : " Refresh the registered forecast report before trying again."}`;
+    $("prospective-outcome-note").hidden = false;
+    throw error;
+  } finally {
+    if (state.prospectiveMutation === pending) { state.prospectiveMutation = false; updatePermissions(); }
+  }
+}
+
 function updateProfileOptions(selected) {
   const select = $("record-profile");
   const prior = selected || select.value;
@@ -936,6 +1220,7 @@ function updateSourceOptions(selected) {
     select.add(option);
   }
   if (!state.sources.length) { const option = new Option("Register a source before submitting", ""); option.disabled = true; select.add(option); }
+  updateProspectiveOptions();
 }
 
 function renderPolicyFields() {
@@ -1558,6 +1843,43 @@ $("learning-export").addEventListener("click", () => withBusy($("learning-export
   downloadBlob(blob, `recognition-${id.replace(/[^A-Za-z0-9_-]/g, "_")}-learning-${new Date().toISOString().slice(0, 10)}.json`);
   showMessage("A fresh learning comparison was downloaded with its original exact values, full prediction history and evidence checkpoint.");
 }).catch(reportError));
+
+$("prospective-form").addEventListener("input", () => { clearProspectivePreview(); updatePermissions(); });
+$("prospective-form").addEventListener("change", () => { clearProspectivePreview(); updatePermissions(); });
+$("prospective-profile").addEventListener("change", updateProspectiveKind);
+$("prospective-form").addEventListener("submit", (event) => {
+  event.preventDefault(); clearMessage();
+  withBusy($("prospective-preview-button"), "Reviewing…", previewProspectiveForecast).catch(reportError);
+});
+$("prospective-register-button").addEventListener("click", () => {
+  clearMessage(); withBusy($("prospective-register-button"), "Registering…", registerProspectiveForecast).catch(reportError);
+});
+$("prospective-request-clear").addEventListener("click", () => {
+  if (state.prospectiveMutation) return;
+  clearProspectivePreview(); updatePermissions();
+  showMessage("The local form is unlocked. This does not cancel an earlier submission; refresh the registered forecast report before registering different data.", "warning");
+});
+$("prospective-report-form").addEventListener("change", () => {
+  state.prospectiveReportGeneration += 1; state.prospectiveReport = null; state.prospectiveReportLoading = false;
+  $("prospective-content").replaceChildren(element("p", "Filters changed. Refresh the report to load the selected records.", "empty-state"));
+  $("prospective-report-message").hidden = true; updatePermissions();
+});
+$("prospective-report-form").addEventListener("submit", (event) => {
+  event.preventDefault(); clearMessage();
+  withBusy($("prospective-refresh"), "Refreshing…", loadProspectiveReport).catch(reportError);
+});
+$("prospective-export").addEventListener("click", () => withBusy($("prospective-export"), "Preparing…", async () => {
+  const scope = prospectiveScope(state.prospectiveReportGeneration);
+  const blob = await api(prospectiveReportPath(), {responseKind: "blob"});
+  if (!prospectiveTools.requestScopeMatches(scope, prospectiveScope(state.prospectiveReportGeneration))) return;
+  downloadBlob(blob, `recognition-${scope.appId.replace(/[^A-Za-z0-9_-]/g, "_")}-registered-forecasts-${new Date().toISOString().slice(0, 10)}.json`);
+  showMessage("The registered forecast report was downloaded with the original exact values and retained outcomes.");
+}).catch(reportError));
+$("prospective-outcome-form").addEventListener("submit", (event) => {
+  event.preventDefault(); clearMessage();
+  withBusy($("prospective-outcome-button"), "Recording…", completeProspectiveOutcome).catch(reportError);
+});
+$("prospective-outcome-cancel").addEventListener("click", closeProspectiveOutcome);
 
 $("record-form").addEventListener("submit", async (event) => {
   event.preventDefault(); clearMessage();

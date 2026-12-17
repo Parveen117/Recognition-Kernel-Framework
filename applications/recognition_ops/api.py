@@ -84,6 +84,34 @@ class LearningPreviewInput(StrictModel):
     min_history: Annotated[int, Field(strict=True, ge=0, le=1000)] = 5
 
 
+class ProspectivePreviewInput(StrictModel):
+    profile_id: Identifier
+    subject: Identifier
+    model_id: Identifier | None = None
+    data_mode: Literal["synthetic", "field"]
+    learning_rate: Annotated[str, Field(min_length=1, max_length=32)] = "0.2"
+    min_history: Annotated[int, Field(strict=True, ge=0, le=1000)] = 5
+    baseline: Annotated[str, Field(min_length=1, max_length=80)] | bool
+    target_at: Annotated[str | None, Field(min_length=20, max_length=40)] = None
+    window_start: Annotated[str | None, Field(min_length=20, max_length=40)] = None
+    window_end: Annotated[str | None, Field(min_length=20, max_length=40)] = None
+    forecast_source_id: Identifier
+    observation_source_id: Identifier
+
+
+class ProspectiveRegistrationInput(ProspectivePreviewInput):
+    expected_count: Annotated[int, Field(strict=True, ge=0)]
+    expected_head: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
+    expected_state_digest: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
+    expected_preview_digest: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
+
+
+class ProspectiveOutcomeInput(StrictModel):
+    observation: Annotated[str, Field(min_length=1, max_length=80)] | bool
+    observed_at: Annotated[str, Field(min_length=20, max_length=40)]
+    source_id: Identifier
+
+
 class PilotInput(StrictModel):
     id: Identifier
     name: Annotated[str, Field(min_length=1, max_length=120)]
@@ -364,6 +392,37 @@ def create_app(settings: Settings | None = None, store: Store | None = None) -> 
     def learning_preview(app_id: Identifier, payload: LearningPreviewInput,
                          actor: Annotated[str, Depends(role)]):
         return store.learning_preview(app_id, **payload.model_dump())
+
+    @app.post("/api/applications/{app_id}/prospective-preview")
+    def prospective_preview(app_id: Identifier, payload: ProspectivePreviewInput,
+                            actor: Annotated[str, Depends(role)]):
+        return store.prospective_preview(app_id, payload.model_dump(exclude_none=True))
+
+    @app.post("/api/applications/{app_id}/predictions")
+    def register_prediction(app_id: Identifier, payload: ProspectiveRegistrationInput,
+                            actor: Annotated[str, Depends(writer)],
+                            idempotency_key: Annotated[str, Header(min_length=1, max_length=120,
+                                pattern=r"^[A-Za-z0-9][A-Za-z0-9_.:-]*$")]):
+        result = store.register_prediction(app_id, payload.model_dump(exclude_none=True),
+                                           idempotency_key, actor)
+        return JSONResponse(result, status_code=200 if result["replayed"] else 201)
+
+    @app.post("/api/predictions/{prediction_id}/outcome")
+    def complete_prediction(prediction_id: Identifier, payload: ProspectiveOutcomeInput,
+                            actor: Annotated[str, Depends(writer)],
+                            idempotency_key: Annotated[str, Header(min_length=1, max_length=120,
+                                pattern=r"^[A-Za-z0-9][A-Za-z0-9_.:-]*$")]):
+        result = store.complete_prediction(prediction_id, payload.model_dump(), idempotency_key, actor)
+        return JSONResponse(result, status_code=200 if result["replayed"] else 201)
+
+    @app.get("/api/applications/{app_id}/prospective-report")
+    def prospective_report(app_id: Identifier, actor: Annotated[str, Depends(role)],
+                           profile_id: Identifier | None = None,
+                           data_mode: Literal["synthetic", "field"] | None = None):
+        result = store.prospective_report(app_id, profile_id=profile_id, data_mode=data_mode)
+        return JSONResponse(result, headers={
+            "Content-Disposition": f'attachment; filename="{app_id}-prospective.json"'
+        })
 
     @app.get("/api/profiles")
     def profiles(actor: Annotated[str, Depends(role)]):

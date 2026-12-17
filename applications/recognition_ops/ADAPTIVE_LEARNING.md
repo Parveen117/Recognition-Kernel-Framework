@@ -1,5 +1,10 @@
 # Learn from recorded outcomes
 
+For predictions registered before their outcomes, use the additive
+[prospective workflow](PROSPECTIVE_LEARNING.md) in service 0.6. It has its own
+retained learning history and explicit schema-3 upgrade. This page describes
+the historical replay workbench introduced in 0.5.
+
 Recognition Operations 0.5 adds a learning workbench to the existing application
 service. It asks: **would a correction learned from earlier outcomes have improved
 the next forecast?** The original forecast remains visible beside the adaptive

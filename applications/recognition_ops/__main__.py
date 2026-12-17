@@ -38,7 +38,7 @@ def main(argv=None) -> int:
     migrate = commands.add_parser("migrate", help="Explicitly back up and upgrade a supported older database")
     migrate.add_argument("--db", required=True, type=Path)
     migrate.add_argument("--backup", required=True, type=Path)
-    migrate.add_argument("--expected-version", type=int, choices=[1], default=1)
+    migrate.add_argument("--expected-version", type=int, choices=[1, 2], default=1)
     migrate.add_argument("--expected-count", type=int)
     migrate.add_argument("--expected-head")
     pilot_report = commands.add_parser("pilot-report", help="Export a complete-cohort report from retained evidence")
@@ -57,6 +57,8 @@ def main(argv=None) -> int:
     add_learning(commands)
     from .quantum_learning import COMMANDS as QUANTUM_COMMANDS, add_commands as add_quantum, run as run_quantum
     add_quantum(commands)
+    from .prospective_cli import COMMANDS as PROSPECTIVE_COMMANDS, add_commands as add_prospective, run as run_prospective
+    add_prospective(commands)
     try:
         args = parser.parse_args(argv)
         if args.command in COMMANDS:
@@ -65,6 +67,8 @@ def main(argv=None) -> int:
             return run_learning(args)
         if args.command in QUANTUM_COMMANDS:
             return run_quantum(args)
+        if args.command in PROSPECTIVE_COMMANDS:
+            return run_prospective(args)
         if args.command == "init-secrets":
             directory = args.directory.resolve()
             directory.mkdir(parents=True, mode=0o700, exist_ok=True)

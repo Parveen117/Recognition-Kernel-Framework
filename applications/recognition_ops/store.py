@@ -28,7 +28,7 @@ from typing import Any, Callable, Iterator
 import uuid
 
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 APPLICATION_ID = 0x524B4F50
 ZERO_HASH = "0" * 64
 APPLICATION_REPORT_LIMIT = 10_000
@@ -52,10 +52,16 @@ _ENTITY_COLUMNS_V1 = {
                 "received_at", "request_id", "payload_digest", "supersedes"),
     "reviews": ("id", "record_id", "decision", "created_at"),
 }
-_KINDS = {**_KINDS_V1, "pilot.created": "pilots"}
-_ENTITY_COLUMNS = {**_ENTITY_COLUMNS_V1, "pilots": (
+_KINDS_V2 = {**_KINDS_V1, "pilot.created": "pilots"}
+_ENTITY_COLUMNS_V2 = {**_ENTITY_COLUMNS_V1, "pilots": (
     "id", "profile_id", "forecast_source_id", "observation_source_id", "created_at", "plan_digest",
 )}
+_KINDS = {**_KINDS_V2, "prediction.registered": "predictions", "prediction.outcome_recorded": "prediction_outcomes"}
+_ENTITY_COLUMNS = {**_ENTITY_COLUMNS_V2,
+    "predictions": ("id", "app_id", "profile_id", "subject", "group_id", "cohort_id", "target_key",
+                    "forecast_source_id", "observation_source_id", "request_id", "payload_digest", "created_at"),
+    "prediction_outcomes": ("id", "prediction_id", "source_id", "request_id", "payload_digest", "created_at"),
+}
 _SCHEMA_V1 = (
     """CREATE TABLE audit_events (
         seq INTEGER PRIMARY KEY, kind TEXT NOT NULL, entity_id TEXT NOT NULL,
@@ -101,7 +107,25 @@ _PILOT_SCHEMA = (
         audit_seq INTEGER NOT NULL UNIQUE REFERENCES audit_events(seq),
         data TEXT NOT NULL)""",
 )
-_SCHEMA = _SCHEMA_V1 + _PILOT_SCHEMA
+_SCHEMA_V2 = _SCHEMA_V1 + _PILOT_SCHEMA
+_PROSPECTIVE_SCHEMA = (
+    """CREATE TABLE predictions (
+        id TEXT PRIMARY KEY, app_id TEXT NOT NULL,
+        profile_id TEXT NOT NULL REFERENCES profiles(id), subject TEXT NOT NULL,
+        group_id TEXT NOT NULL, cohort_id TEXT NOT NULL, target_key TEXT NOT NULL UNIQUE,
+        forecast_source_id TEXT NOT NULL REFERENCES sources(id),
+        observation_source_id TEXT NOT NULL REFERENCES sources(id),
+        request_id TEXT NOT NULL UNIQUE, payload_digest TEXT NOT NULL, created_at TEXT NOT NULL,
+        audit_seq INTEGER NOT NULL UNIQUE REFERENCES audit_events(seq), data TEXT NOT NULL)""",
+    """CREATE TABLE prediction_outcomes (
+        id TEXT PRIMARY KEY, prediction_id TEXT NOT NULL UNIQUE REFERENCES predictions(id),
+        source_id TEXT NOT NULL REFERENCES sources(id), request_id TEXT NOT NULL UNIQUE,
+        payload_digest TEXT NOT NULL, created_at TEXT NOT NULL,
+        audit_seq INTEGER NOT NULL UNIQUE REFERENCES audit_events(seq), data TEXT NOT NULL)""",
+    "CREATE INDEX predictions_application ON predictions(app_id,audit_seq)",
+    "CREATE INDEX predictions_group ON predictions(group_id,audit_seq)",
+)
+_SCHEMA = _SCHEMA_V2 + _PROSPECTIVE_SCHEMA
 
 
 class StoreError(ValueError):
@@ -282,6 +306,21 @@ def _prepare_file(path: Path, *, exclusive: bool = False) -> bool:
         return True
 
 
+def _backup_destination(source: Path, target: Path) -> None:
+    """Keep an export away from SQLite's source file and disposable auxiliaries."""
+    try:
+        resolved_source = source.resolve()
+        resolved_target = target.resolve()
+        reserved = {Path(str(resolved_source) + suffix) for suffix in ("", "-journal", "-wal", "-shm")}
+        reserved.update(Path(str(source) + suffix).resolve() for suffix in ("", "-journal", "-wal", "-shm"))
+        same_file = target.exists() and source.exists() and os.path.samefile(source, target)
+    except (OSError, RuntimeError):
+        raise ValidationError("Use a separate regular backup destination.", "invalid_backup_destination") from None
+    if resolved_target in reserved or same_file:
+        raise ValidationError("The backup must be separate from the source database and its SQLite auxiliary paths.",
+                              "invalid_backup_destination")
+
+
 class Store:
     def __init__(self, path: str | Path, clock: Callable[[], str] | None = None):
         if str(path) == ":memory:":
@@ -327,8 +366,8 @@ class Store:
                 _guards(connection, (*_ENTITY_COLUMNS, "record_sources", "audit_events"))
                 connection.execute(f"PRAGMA application_id = {APPLICATION_ID}")
                 connection.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
-            elif version == 1 and application == APPLICATION_ID:
-                raise IntegrityError("Schema 1 requires an explicit verified-backup migration before this service opens it.",
+            elif version in (1, 2) and application == APPLICATION_ID:
+                raise IntegrityError("An older schema requires an explicit verified-backup migration before this service opens it.",
                                      "migration_required")
             elif version != SCHEMA_VERSION or application != APPLICATION_ID:
                 raise IntegrityError("The database schema is not supported.", "unsupported_schema")
@@ -344,24 +383,32 @@ class Store:
         for statement in _PILOT_SCHEMA:
             connection.execute(statement)
         _guards(connection, ("pilots",))
+        Store._upgrade_schema_2(connection)
+
+    @staticmethod
+    def _upgrade_schema_2(connection: sqlite3.Connection) -> None:
+        for statement in _PROSPECTIVE_SCHEMA:
+            connection.execute(statement)
+        _guards(connection, ("predictions", "prediction_outcomes"))
         connection.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
 
     @classmethod
     def migrate(cls, path: str | Path, backup_destination: str | Path, *,
                 expected_version: int = 1, expected_count: int | None = None,
                 expected_head: str | None = None) -> dict:
-        """Explicit additive v1→v2 migration with a verified, exclusive backup.
+        """Explicit additive v1/v2→v3 migration with a verified, exclusive backup.
 
         A reserved write lock excludes other writers during verification, backup
-        and DDL. A separate read-only connection copies the committed v1 snapshot;
+        and DDL. A separate read-only connection copies the committed old snapshot;
         backing up the connection's own open write transaction would block.
         The old ledger is not appended, rewritten or rehashed by migration.
         """
-        if type(expected_version) is not int or expected_version != 1:
-            raise ValidationError("Only an explicitly expected schema 1 database can be migrated.", "invalid_migration_version")
+        if type(expected_version) is not int or expected_version not in (1, 2):
+            raise ValidationError("Only an explicitly expected schema 1 or 2 database can be migrated.", "invalid_migration_version")
         _checkpoint_arguments(expected_count, expected_head)
         source = Path(path).absolute()
         target = Path(backup_destination).absolute()
+        _backup_destination(source, target)
         if source.is_symlink() or not source.is_file():
             raise UnavailableError("Use an existing regular database file.", "storage_unavailable")
         migrating = object.__new__(cls)
@@ -373,10 +420,10 @@ class Store:
             connection.execute("BEGIN IMMEDIATE")
             if (connection.execute("PRAGMA user_version").fetchone()[0] != expected_version
                     or connection.execute("PRAGMA application_id").fetchone()[0] != APPLICATION_ID):
-                raise IntegrityError("The source database is not the explicitly expected schema 1 application.", "unsupported_schema")
-            verified = cls._verify(connection, expected_count, expected_head, schema_version=1)
+                raise IntegrityError("The source database is not the explicitly expected older application schema.", "unsupported_schema")
+            verified = cls._verify(connection, expected_count, expected_head, schema_version=expected_version)
             if not verified["ok"]:
-                raise IntegrityError("The schema 1 ledger failed verification; migration is disabled.", "ledger_integrity_failed")
+                raise IntegrityError("The older ledger failed verification; migration is disabled.", "ledger_integrity_failed")
             checkpoint = {"count": verified["count"], "head": verified["head"]}
             backup_created = _prepare_file(target, exclusive=True)
             with closing(sqlite3.connect(source.as_uri() + "?mode=ro", uri=True, timeout=5.0)) as copy_source:
@@ -385,7 +432,7 @@ class Store:
                     backup.execute("PRAGMA synchronous = FULL")
                     copy_source.backup(backup)
                     backup.execute("BEGIN")
-                    checked = cls._verify(backup, checkpoint["count"], checkpoint["head"], schema_version=1)
+                    checked = cls._verify(backup, checkpoint["count"], checkpoint["head"], schema_version=expected_version)
                     if not checked["ok"]:
                         raise IntegrityError("The migration backup failed verification.", "backup_integrity_failed")
                     backup.commit()
@@ -393,14 +440,17 @@ class Store:
                 os.fsync(durable_backup.fileno())
             directory_synced = _sync_directory(target.parent)
             backup_verified = True
-            cls._upgrade_schema_1(connection)
+            if expected_version == 1:
+                cls._upgrade_schema_1(connection)
+            else:
+                cls._upgrade_schema_2(connection)
             after = cls._verify(connection, checkpoint["count"], checkpoint["head"])
             if not after["ok"]:
                 raise IntegrityError("The additive migration did not preserve the verified evidence checkpoint.", "migration_verification_failed")
             connection.commit()
-            return {"from_version": 1, "to_version": SCHEMA_VERSION,
+            return {"from_version": expected_version, "to_version": SCHEMA_VERSION,
                     "backup": {"path": str(target), "bytes": target.stat().st_size,
-                               "schema_version": 1, "directory_synced": directory_synced,
+                               "schema_version": expected_version, "directory_synced": directory_synced,
                                "checkpoint": checkpoint},
                     "checkpoint": checkpoint}
         except StoreError:
@@ -645,6 +695,12 @@ class Store:
             if existing["payload_digest"] != digest:
                 raise ConflictError("The idempotency key already identifies different evidence.", "idempotency_conflict")
             return {"record": self._decorate(connection, json.loads(existing["data"])), "replayed": True}
+        from .prospective import ordinary_target_key
+        reserved_target = ordinary_target_key(payload)
+        if reserved_target is not None and connection.execute(
+                "SELECT 1 FROM predictions WHERE target_key=?", (reserved_target,)).fetchone():
+            raise ConflictError("This target belongs to a prospective registration; use its outcome endpoint.",
+                                "prospective_target_reserved", field="inputs")
         found = connection.execute("SELECT data FROM profiles WHERE id=?", (payload["profile_id"],)).fetchone()
         if found is None:
             raise NotFoundError("The profile does not exist.", "profile_not_found")
@@ -935,6 +991,149 @@ class Store:
                 "generated_at": report["generated_at"], "checkpoint": report["checkpoint"],
                 "config": report["config"], "prediction": prediction}
 
+    @staticmethod
+    def _prospective_call(operation, *args, **kwargs):
+        from .prospective import ProspectiveError
+        try:
+            return operation(*args, **kwargs)
+        except ProspectiveError as error:
+            error_type = ConflictError if error.conflict else ValidationError
+            raise error_type(str(error), error.code, field=error.field) from None
+
+    def _prospective_now(self, connection: sqlite3.Connection) -> str:
+        now = self._now()
+        latest = max((_timestamp(row[0], "retained_time") for row in connection.execute(
+            "SELECT created_at FROM audit_events")), default=None)
+        if latest is not None and now < latest:
+            raise UnavailableError("The host clock precedes retained evidence; prospective operations are paused.",
+                                   "prospective_clock_regressed")
+        return now
+
+    @staticmethod
+    def _prospective_snapshot(connection: sqlite3.Connection) -> tuple:
+        from .prospective import LIMIT
+        predictions = connection.execute("SELECT data FROM predictions ORDER BY audit_seq LIMIT ?", (LIMIT + 1,)).fetchall()
+        if len(predictions) > LIMIT:
+            raise LimitError("The prospective workspace exceeds its bounded prediction limit; export for offline review.",
+                             "prospective_prediction_limit")
+        return (
+            {row["id"]: json.loads(row["data"]) for row in connection.execute("SELECT id,data FROM profiles")},
+            {row["id"]: json.loads(row["data"]) for row in connection.execute("SELECT id,data FROM sources")},
+            [json.loads(row["data"]) for row in predictions],
+            [json.loads(row["data"]) for row in connection.execute("SELECT data FROM prediction_outcomes ORDER BY audit_seq")],
+        )
+
+    @staticmethod
+    def _ordinary_target_guard(connection, app_id, proposal):
+        from .prospective import ordinary_target_key, target_key
+        key = target_key(app_id, proposal)
+        for row in connection.execute("SELECT data FROM records WHERE app_id=? AND subject=?", (app_id, proposal["subject"])):
+            if ordinary_target_key(json.loads(row["data"])) == key:
+                raise ConflictError("This target already has ordinary retained evidence; choose a new future target.",
+                                    "prospective_target_reserved", field="target")
+
+    @staticmethod
+    def _prospective_decorate(connection, prediction, now):
+        from .prospective import decorate_prediction
+        found = connection.execute("SELECT data FROM prediction_outcomes WHERE prediction_id=?", (prediction["id"],)).fetchone()
+        return decorate_prediction(prediction, json.loads(found["data"]) if found else None, now)
+
+    def prospective_preview(self, app_id: str, payload: dict) -> dict:
+        """Review a future prediction without reserving a target or changing state."""
+        from .prospective import build_preview, normalize_proposal
+        proposal = self._prospective_call(normalize_proposal, app_id, payload)
+        with self._transaction() as connection:
+            checked = self._verify(connection)
+            if not checked["ok"]:
+                raise IntegrityError("The evidence ledger failed verification.", "ledger_integrity_failed")
+            now = self._prospective_now(connection)
+            profiles, sources, predictions, outcomes = self._prospective_snapshot(connection)
+            self._ordinary_target_guard(connection, app_id, proposal)
+            checkpoint = {"count": checked["count"], "head": checked["head"]}
+            return self._prospective_call(build_preview, app_id, proposal, profiles.get(proposal["profile_id"]),
+                                          sources, predictions, outcomes, now, checkpoint)
+
+    def register_prediction(self, app_id: str, payload: dict, idempotency_key: str, actor: str) -> dict:
+        """Lock source/adaptive channels before a future target, in one transaction."""
+        from .prospective import LIMIT, _hash, build_preview, make_prediction, normalize_proposal, GUARDS
+        _actor(actor, {"admin", "operator"})
+        key = _identifier(idempotency_key, "idempotency_key")
+        request = self._prospective_call(normalize_proposal, app_id, payload, registration=True)
+        with self._transaction(write=True) as connection:
+            existing = connection.execute("SELECT data FROM predictions WHERE request_id=?", (key,)).fetchone()
+            if existing:
+                prediction = json.loads(existing["data"])
+                if prediction["app_id"] != app_id or prediction["payload_digest"] != _hash(request):
+                    raise ConflictError("The request ID already identifies another prediction.", "idempotency_conflict")
+                return {"prediction": self._prospective_decorate(connection, prediction, self._now()),
+                        "replayed": True, "checkpoint": self._audit_checkpoint(connection)}
+            checkpoint = self._audit_checkpoint(connection)
+            if checkpoint != {"count": request["expected_count"], "head": request["expected_head"]}:
+                raise ConflictError("The ledger changed after preview; review a fresh prediction.",
+                                    "prospective_checkpoint_changed", field="checkpoint")
+            now = self._prospective_now(connection)
+            profiles, sources, predictions, outcomes = self._prospective_snapshot(connection)
+            if len(predictions) >= LIMIT:
+                raise LimitError("The prospective workspace has reached its prediction limit.", "prospective_prediction_limit")
+            proposal = {field: value for field, value in request.items() if field not in GUARDS}
+            self._ordinary_target_guard(connection, app_id, proposal)
+            preview = self._prospective_call(build_preview, app_id, proposal, profiles.get(proposal["profile_id"]),
+                                             sources, predictions, outcomes, now, checkpoint)
+            if preview["state_digest"] != request["expected_state_digest"]:
+                raise ConflictError("The model differs from the reviewed state; review a fresh prediction.",
+                                    "prospective_state_changed", field="expected_state_digest")
+            if preview["preview_digest"] != request["expected_preview_digest"]:
+                raise ConflictError("The prediction inputs differ from the reviewed preview; review them again before registration.",
+                                    "prospective_preview_changed", field="expected_preview_digest")
+            prediction = make_prediction(preview, request, uuid.uuid4().hex, key, actor)
+            self._insert(connection, "prediction.registered", prediction)
+            return {"prediction": self._prospective_decorate(connection, prediction, now),
+                    "replayed": False, "checkpoint": self._audit_checkpoint(connection)}
+
+    def complete_prediction(self, prediction_id: str, payload: dict, idempotency_key: str, actor: str) -> dict:
+        """Retain one complete outcome; never recalculate the locked prediction."""
+        from .prospective import _hash, make_outcome, normalize_outcome
+        _actor(actor, {"admin", "operator"})
+        _identifier(prediction_id, "prediction_id")
+        key = _identifier(idempotency_key, "idempotency_key")
+        with self._transaction(write=True) as connection:
+            found = connection.execute("SELECT data FROM predictions WHERE id=?", (prediction_id,)).fetchone()
+            if found is None:
+                raise NotFoundError("The prediction does not exist.", "prediction_not_found")
+            prediction = json.loads(found["data"])
+            value = self._prospective_call(normalize_outcome, prediction, payload)
+            request_digest = _hash({"prediction_id": prediction_id, **value})
+            existing = connection.execute("SELECT data FROM prediction_outcomes WHERE request_id=?", (key,)).fetchone()
+            if existing:
+                outcome = json.loads(existing["data"])
+                if outcome["payload_digest"] != request_digest:
+                    raise ConflictError("The request ID already identifies another outcome.", "idempotency_conflict")
+                return {"prediction": self._prospective_decorate(connection, prediction, self._now()),
+                        "outcome": outcome, "replayed": True, "checkpoint": self._audit_checkpoint(connection)}
+            if connection.execute("SELECT 1 FROM prediction_outcomes WHERE prediction_id=?", (prediction_id,)).fetchone():
+                raise ConflictError("This prediction already has its immutable outcome.", "prospective_outcome_exists")
+            now = self._prospective_now(connection)
+            profile = json.loads(connection.execute("SELECT data FROM profiles WHERE id=?", (prediction["profile_id"],)).fetchone()[0])
+            outcome = self._prospective_call(make_outcome, prediction, value, profile, now, uuid.uuid4().hex, key, actor)
+            self._insert(connection, "prediction.outcome_recorded", outcome)
+            return {"prediction": self._prospective_decorate(connection, prediction, now),
+                    "outcome": outcome, "replayed": False, "checkpoint": self._audit_checkpoint(connection)}
+
+    def prospective_report(self, app_id: str, *, profile_id: str | None = None, data_mode: str | None = None) -> dict:
+        """Report the complete retained prediction population and frozen losses."""
+        from .prospective import build_report
+        with self._transaction() as connection:
+            checked = self._verify(connection)
+            if not checked["ok"]:
+                raise IntegrityError("The evidence ledger failed verification.", "ledger_integrity_failed")
+            now = self._prospective_now(connection)
+            profiles, sources, predictions, outcomes = self._prospective_snapshot(connection)
+            if profile_id is not None and (profile_id not in profiles or profiles[profile_id]["app_id"] != app_id):
+                raise ValidationError("Select a profile for this application.", "prospective_profile_mismatch", field="profile_id")
+            return self._prospective_call(build_report, app_id, predictions, outcomes, now,
+                                          {"count": checked["count"], "head": checked["head"]},
+                                          profile_id=profile_id, data_mode=data_mode)
+
     def ingest_pilot_batch(self, pilot_id: str, items: list[dict], actor: str, evaluator: Callable) -> list[dict]:
         """Atomic ordinary ingestion constrained to one immutable pilot plan."""
         from .pilots import validate_envelope
@@ -1044,8 +1243,8 @@ class Store:
         errors = []
         previous = ZERO_HASH
         count = 0
-        entity_columns = _ENTITY_COLUMNS_V1 if schema_version == 1 else _ENTITY_COLUMNS
-        kinds = _KINDS_V1 if schema_version == 1 else _KINDS
+        entity_columns = {1: _ENTITY_COLUMNS_V1, 2: _ENTITY_COLUMNS_V2, 3: _ENTITY_COLUMNS}.get(schema_version, _ENTITY_COLUMNS)
+        kinds = {1: _KINDS_V1, 2: _KINDS_V2, 3: _KINDS}.get(schema_version, _KINDS)
         expected = {table: {} for table in entity_columns}
         if (connection.execute("PRAGMA user_version").fetchone()[0] != schema_version
                 or connection.execute("PRAGMA application_id").fetchone()[0] != APPLICATION_ID):
@@ -1116,13 +1315,19 @@ class Store:
                 errors.append("invalid_record_references")
         if links != {tuple(row) for row in connection.execute("SELECT record_id,source_id,position FROM record_sources")}:
             errors.append("source_link_projection_mismatch")
-        if schema_version == 2:
+        if schema_version >= 2:
             from .pilots import PilotError, validate_stored_plan
             for plan in actual["pilots"].values():
                 try:
                     validate_stored_plan(plan, actual["profiles"].get(plan["profile_id"]), actual["sources"])
                 except (PilotError, TypeError, KeyError, AttributeError):
                     errors.append("pilot_contract_mismatch")
+        if schema_version == 3 and not errors:
+            from .prospective import validate_history
+            try:
+                validate_history(json.loads(row["data"]) for row in connection.execute("SELECT data FROM audit_events ORDER BY seq"))
+            except (ValueError, TypeError, KeyError, AttributeError, OverflowError):
+                errors.append("prospective_contract_mismatch")
         if connection.execute("PRAGMA foreign_key_check").fetchone():
             errors.append("foreign_key_mismatch")
         if expected_count is not None and count != expected_count:
@@ -1157,6 +1362,7 @@ class Store:
 
     def backup(self, destination: str | Path) -> dict:
         target = Path(destination).absolute()
+        _backup_destination(self.path, target)
         created = False
         try:
             with self._transaction() as connection:

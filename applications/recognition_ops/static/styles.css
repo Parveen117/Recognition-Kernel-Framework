@@ -369,6 +369,20 @@ dialog::backdrop { background: #0c263b65; backdrop-filter: blur(2px); }
 .pilot-preview-scroll th, .pilot-preview-scroll td { padding: 9px 11px; font-size: 10px; overflow-wrap: anywhere; }
 .pilot-preview-scroll th { font-size: 9px; }
 
+.prospective-section { margin-top: 32px; padding-top: 25px; border-top: 2px solid var(--line); }
+.prospective-create { margin: 20px 0 24px; padding: 18px; border: 1px solid var(--line); border-radius: 8px; background: #fafcfb; }
+.prospective-create > summary { font-size: 13px; }
+.prospective-create[open] > summary { margin-bottom: 20px; }
+.prospective-report-heading h4 { margin: 7px 0 0; font-size: 17px; }
+.prospective-outcome-section { margin-top: 24px; padding: 20px; border: 1px solid #c6d9e6; border-radius: 8px; background: #f4f8fc; }
+.prospective-outcome-section h4 { margin: 0; }
+.prospective-predictions { min-width: 820px; }
+.prospective-predictions td small { display: block; margin-top: 4px; color: var(--muted); font-size: 9px; overflow-wrap: anywhere; max-width: 200px; }
+.prospective-predictions .button { white-space: nowrap; }
+.prospective-cohort { padding: 17px 0; border-bottom: 1px solid var(--line); }
+.prospective-cohort h5 { margin: 0 0 9px; font-size: 13px; overflow-wrap: anywhere; }
+.prospective-cohort:last-child { border-bottom: 0; }
+@media (max-width: 480px) { .prospective-create, .prospective-outcome-section { padding: 13px; } .prospective-section { margin-top: 25px; padding-top: 20px; } }
 @keyframes appear { from { opacity: .6; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 @media (max-width: 780px) { .application-section-heading { flex-direction: column; gap: 12px; } .application-counts { grid-template-columns: repeat(2,minmax(0,1fr)); } }
