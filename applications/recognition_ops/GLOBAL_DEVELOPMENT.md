@@ -46,8 +46,8 @@ A data owner must confirm permissions, scope, timestamps and independent labels.
 | Research: `research.calibration_link` | Check calibration validity, instrument association, uncertainty and provenance; not just registry membership. | Ordinary manifest/date checks; independent instrument records and reviewer labels. |
 | Quantum: `quantum.shot_reconciliation` | Ingest circuit/run metadata and labeled bitstring counts; compare distributions separately from total counts. | Exact classical simulation on tractable circuits and ordinary shot-sum checks; held-out hardware readouts and independent count-integrity labels. |
 | Quantum: `quantum.error_count_excess` | Normalize by exposure, retain repeated calibration and error observations; test error indicator across run conditions. | Standard exposure-normalized error count; independent calibration/test-run labels; no hardware advantage claim. |
-| Pollution: `environment.air_quality_error` | Align archived air-quality forecasts with monitored station, pollutant, unit and averaging interval; blocked time/station evaluation. | Persistence, seasonal and conventional statistical forecast; independent monitor observations, MAE. |
-| Pollution: `environment.emissions_balance` | Join plant/period-level component and total emissions with unit and boundary checks. | Conventional mass balance; independently reviewed emissions records, no regulatory compliance claim. |
+| Environmental monitoring: `environment.air_quality_error` | Align archived air-quality forecasts with monitored station, measured constituent, unit and averaging interval; blocked time/station evaluation. | Persistence, seasonal and conventional statistical forecast; independent monitor observations, MAE. |
+| Environmental monitoring: `environment.emissions_balance` | Join plant/period-level component and total emissions with unit and boundary checks. | Conventional mass balance; independently reviewed emissions records, no regulatory compliance claim. |
 
 ## Shared offline benchmark (first implementation)
 
