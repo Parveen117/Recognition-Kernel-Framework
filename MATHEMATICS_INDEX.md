@@ -1,5 +1,7 @@
 # Canonical Mathematics Index
 
+Recognition Dynamics research · [RD-01–RD-03](research/recognition_dynamics/rd03/README.md): finite cut-exponential adapter, exact nonlinear three-update recognition, and sharp sign-pair suppression exponent under stated polynomial coupling; prior [RD-01](research/recognition_dynamics/README.md) and [RD-02](research/recognition_dynamics/rd02/README.md) remain frozen. Finite exact certificates; general neural and full native-carrier identifications open.
+
 Pāṇini programme · [Completion map at PG1001](research/panini_grammar/COMPLETION_MAP.md): current census, source and construction gates, implementation boundary and branch integration status.
 
 Cross-family grammar instance · [Rāma with gam/bhū/labh finite profile](research/panini_grammar/FIRST_VERTICAL_SLICE.md): eighteen typed root/number/boundary inputs across parasmaipada and ātmanepada, a runnable nominal/verbal/kāraka/junction composition, and the local PG14 zero-specialization proof on its retained histories; wider grammar and native implementation remain Open.
