@@ -1,5 +1,7 @@
 # Canonical Mathematics Index
 
+Recognition Dynamics continuation · [RD-06](research/recognition_dynamics/rd06/README.md): exact weighted target-relative adaptive cost and fixed pair cover; robust budget/coverage frontier with overlapping replies; finite learned-sensor comparison and calibration/refusal failure controls. Explicit scope, not a general neural or physical law.
+
 Recognition Dynamics continuation · [RD-05](research/recognition_dynamics/rd05/README.md): exact target-relative perturbation radius, isospectral all-depth recognition obstruction, finite-resolution/unknown-calibration bounds, nonlinear metric increment radius and adaptive cut depth; scoped written proofs and rational replay, no universal neural or physical law claim.
 
 Recognition Dynamics continuation · [RD-04](research/recognition_dynamics/rd04/README.md): analytic sign-pair suppression and spectrally invisible odd-leak obstruction, matched learned cross-transfer controls and independent residual-network observer/spectral probe experiment. Exact local theorem and finite replay; no universal neural or pretrained language-model claim.

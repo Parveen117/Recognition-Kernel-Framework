@@ -1,0 +1,901 @@
+{
+  "action_costs": {
+    "calibration": 1,
+    "selector": 1,
+    "signed_left": 2,
+    "signed_right": 2
+  },
+  "noise": ".25",
+  "scope": "frozen finite quantized learned forward-table planning, not uniform field accuracy",
+  "seeds": [
+    {
+      "budget_3": {
+        "correct": 0,
+        "maximum_cost": 0,
+        "mean_cost": 0.0,
+        "refuse": 32,
+        "wrong": 0
+      },
+      "fixed_actions": [
+        "selector",
+        "calibration",
+        "signed_left",
+        "signed_right"
+      ],
+      "fixed_cost": 6,
+      "greedy_cost": 4,
+      "greedy_exhaustive_audit": [
+        4,
+        13
+      ],
+      "greedy_first_action": "selector",
+      "greedy_modeled_center": {
+        "correct": 32,
+        "maximum_cost": 4,
+        "mean_cost": 4.0,
+        "refuse": 0,
+        "wrong": 0
+      },
+      "held_codebook_sensor_accuracy": 1.0,
+      "held_test_sensor_accuracy": 1.0,
+      "held_test_sensor_rmse": 0.01176316,
+      "ideal_center_retained_source": {
+        "correct": 32,
+        "maximum_cost": 4,
+        "mean_cost": 4.0,
+        "refuse": 0,
+        "wrong": 0
+      },
+      "ideal_center_wrong_calibration": {
+        "correct": 16,
+        "maximum_cost": 3,
+        "mean_cost": 3.0,
+        "refuse": 0,
+        "wrong": 16
+      },
+      "ideal_centers_outside_declared_noise": 0,
+      "modeled_center": {
+        "correct": 32,
+        "maximum_cost": 4,
+        "mean_cost": 4.0,
+        "refuse": 0,
+        "wrong": 0
+      },
+      "noise_1": {
+        "correct": 0,
+        "maximum_cost": 0,
+        "mean_cost": 0.0,
+        "refuse": 32,
+        "wrong": 0
+      },
+      "optimal_cost": 4,
+      "optimal_exhaustive_audit": [
+        4,
+        13
+      ],
+      "optimal_first_action": "selector",
+      "seed": 201,
+      "table": [
+        [
+          -20,
+          -20,
+          20,
+          20
+        ],
+        [
+          -20,
+          -20,
+          20,
+          20
+        ],
+        [
+          -20,
+          20,
+          -20,
+          -20
+        ],
+        [
+          -20,
+          20,
+          -20,
+          -20
+        ],
+        [
+          -20,
+          -20,
+          20,
+          -20
+        ],
+        [
+          -20,
+          -20,
+          20,
+          -20
+        ],
+        [
+          -20,
+          20,
+          -20,
+          20
+        ],
+        [
+          -20,
+          20,
+          -20,
+          20
+        ],
+        [
+          -20,
+          -19,
+          -20,
+          19
+        ],
+        [
+          -20,
+          -20,
+          -20,
+          20
+        ],
+        [
+          -20,
+          20,
+          20,
+          -20
+        ],
+        [
+          -20,
+          20,
+          20,
+          -20
+        ],
+        [
+          -20,
+          -20,
+          -20,
+          -20
+        ],
+        [
+          -20,
+          -20,
+          -20,
+          -20
+        ],
+        [
+          -20,
+          20,
+          20,
+          20
+        ],
+        [
+          -20,
+          20,
+          20,
+          20
+        ],
+        [
+          20,
+          -20,
+          20,
+          20
+        ],
+        [
+          20,
+          -20,
+          20,
+          20
+        ],
+        [
+          20,
+          20,
+          -20,
+          -20
+        ],
+        [
+          20,
+          20,
+          -20,
+          -20
+        ],
+        [
+          20,
+          -20,
+          20,
+          -20
+        ],
+        [
+          20,
+          -20,
+          20,
+          -20
+        ],
+        [
+          20,
+          20,
+          -20,
+          20
+        ],
+        [
+          20,
+          20,
+          -20,
+          20
+        ],
+        [
+          20,
+          -20,
+          -20,
+          20
+        ],
+        [
+          20,
+          -20,
+          -20,
+          20
+        ],
+        [
+          20,
+          20,
+          20,
+          -20
+        ],
+        [
+          20,
+          20,
+          20,
+          -20
+        ],
+        [
+          20,
+          -20,
+          -20,
+          -20
+        ],
+        [
+          20,
+          -20,
+          -19,
+          -19
+        ],
+        [
+          20,
+          20,
+          20,
+          20
+        ],
+        [
+          20,
+          20,
+          20,
+          20
+        ]
+      ],
+      "targets": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        1,
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "budget_3": {
+        "correct": 0,
+        "maximum_cost": 0,
+        "mean_cost": 0.0,
+        "refuse": 32,
+        "wrong": 0
+      },
+      "fixed_actions": [
+        "selector",
+        "calibration",
+        "signed_left",
+        "signed_right"
+      ],
+      "fixed_cost": 6,
+      "greedy_cost": 4,
+      "greedy_exhaustive_audit": [
+        4,
+        36
+      ],
+      "greedy_first_action": "selector",
+      "greedy_modeled_center": {
+        "correct": 32,
+        "maximum_cost": 4,
+        "mean_cost": 4.0,
+        "refuse": 0,
+        "wrong": 0
+      },
+      "held_codebook_sensor_accuracy": 1.0,
+      "held_test_sensor_accuracy": 1.0,
+      "held_test_sensor_rmse": 0.01165404,
+      "ideal_center_retained_source": {
+        "correct": 32,
+        "maximum_cost": 4,
+        "mean_cost": 4.0,
+        "refuse": 0,
+        "wrong": 0
+      },
+      "ideal_center_wrong_calibration": {
+        "correct": 16,
+        "maximum_cost": 3,
+        "mean_cost": 3.0,
+        "refuse": 0,
+        "wrong": 16
+      },
+      "ideal_centers_outside_declared_noise": 0,
+      "modeled_center": {
+        "correct": 32,
+        "maximum_cost": 4,
+        "mean_cost": 4.0,
+        "refuse": 0,
+        "wrong": 0
+      },
+      "noise_1": {
+        "correct": 0,
+        "maximum_cost": 0,
+        "mean_cost": 0.0,
+        "refuse": 32,
+        "wrong": 0
+      },
+      "optimal_cost": 4,
+      "optimal_exhaustive_audit": [
+        4,
+        36
+      ],
+      "optimal_first_action": "selector",
+      "seed": 202,
+      "table": [
+        [
+          -20,
+          -20,
+          20,
+          20
+        ],
+        [
+          -20,
+          -20,
+          20,
+          19
+        ],
+        [
+          -20,
+          19,
+          -20,
+          -19
+        ],
+        [
+          -20,
+          19,
+          -20,
+          -19
+        ],
+        [
+          -20,
+          -20,
+          20,
+          -20
+        ],
+        [
+          -20,
+          -20,
+          20,
+          -19
+        ],
+        [
+          -20,
+          20,
+          -20,
+          20
+        ],
+        [
+          -20,
+          20,
+          -19,
+          20
+        ],
+        [
+          -20,
+          -20,
+          -20,
+          20
+        ],
+        [
+          -20,
+          -20,
+          -20,
+          20
+        ],
+        [
+          -20,
+          20,
+          20,
+          -20
+        ],
+        [
+          -20,
+          20,
+          20,
+          -20
+        ],
+        [
+          -20,
+          -20,
+          -20,
+          -20
+        ],
+        [
+          -20,
+          -20,
+          -20,
+          -20
+        ],
+        [
+          -20,
+          20,
+          19,
+          20
+        ],
+        [
+          -20,
+          20,
+          20,
+          20
+        ],
+        [
+          20,
+          -20,
+          20,
+          20
+        ],
+        [
+          20,
+          -20,
+          20,
+          19
+        ],
+        [
+          20,
+          20,
+          -20,
+          -20
+        ],
+        [
+          20,
+          20,
+          -20,
+          -20
+        ],
+        [
+          19,
+          -20,
+          20,
+          -20
+        ],
+        [
+          20,
+          -20,
+          20,
+          -20
+        ],
+        [
+          20,
+          20,
+          -20,
+          19
+        ],
+        [
+          20,
+          20,
+          -20,
+          20
+        ],
+        [
+          20,
+          -20,
+          -20,
+          20
+        ],
+        [
+          20,
+          -20,
+          -20,
+          20
+        ],
+        [
+          20,
+          20,
+          20,
+          -20
+        ],
+        [
+          20,
+          20,
+          20,
+          -20
+        ],
+        [
+          20,
+          -20,
+          -19,
+          -19
+        ],
+        [
+          20,
+          -20,
+          -20,
+          -20
+        ],
+        [
+          20,
+          20,
+          20,
+          20
+        ],
+        [
+          20,
+          20,
+          20,
+          20
+        ]
+      ],
+      "targets": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        1,
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "budget_3": {
+        "correct": 0,
+        "maximum_cost": 0,
+        "mean_cost": 0.0,
+        "refuse": 32,
+        "wrong": 0
+      },
+      "fixed_actions": [
+        "selector",
+        "calibration",
+        "signed_left",
+        "signed_right"
+      ],
+      "fixed_cost": 6,
+      "greedy_cost": 4,
+      "greedy_exhaustive_audit": [
+        4,
+        24
+      ],
+      "greedy_first_action": "selector",
+      "greedy_modeled_center": {
+        "correct": 32,
+        "maximum_cost": 4,
+        "mean_cost": 4.0,
+        "refuse": 0,
+        "wrong": 0
+      },
+      "held_codebook_sensor_accuracy": 1.0,
+      "held_test_sensor_accuracy": 1.0,
+      "held_test_sensor_rmse": 0.01260568,
+      "ideal_center_retained_source": {
+        "correct": 32,
+        "maximum_cost": 4,
+        "mean_cost": 4.0,
+        "refuse": 0,
+        "wrong": 0
+      },
+      "ideal_center_wrong_calibration": {
+        "correct": 16,
+        "maximum_cost": 3,
+        "mean_cost": 3.0,
+        "refuse": 0,
+        "wrong": 16
+      },
+      "ideal_centers_outside_declared_noise": 0,
+      "modeled_center": {
+        "correct": 32,
+        "maximum_cost": 4,
+        "mean_cost": 4.0,
+        "refuse": 0,
+        "wrong": 0
+      },
+      "noise_1": {
+        "correct": 0,
+        "maximum_cost": 0,
+        "mean_cost": 0.0,
+        "refuse": 32,
+        "wrong": 0
+      },
+      "optimal_cost": 4,
+      "optimal_exhaustive_audit": [
+        4,
+        24
+      ],
+      "optimal_first_action": "selector",
+      "seed": 203,
+      "table": [
+        [
+          -20,
+          -20,
+          19,
+          20
+        ],
+        [
+          -20,
+          -20,
+          20,
+          20
+        ],
+        [
+          -20,
+          20,
+          -20,
+          -20
+        ],
+        [
+          -20,
+          20,
+          -20,
+          -20
+        ],
+        [
+          -20,
+          -20,
+          20,
+          -20
+        ],
+        [
+          -20,
+          -20,
+          20,
+          -20
+        ],
+        [
+          -20,
+          20,
+          -20,
+          20
+        ],
+        [
+          -20,
+          19,
+          -20,
+          19
+        ],
+        [
+          -20,
+          -20,
+          -19,
+          20
+        ],
+        [
+          -20,
+          -20,
+          -20,
+          20
+        ],
+        [
+          -20,
+          20,
+          20,
+          -20
+        ],
+        [
+          -20,
+          20,
+          20,
+          -20
+        ],
+        [
+          -20,
+          -20,
+          -19,
+          -20
+        ],
+        [
+          -20,
+          -20,
+          -20,
+          -19
+        ],
+        [
+          -20,
+          20,
+          20,
+          20
+        ],
+        [
+          -20,
+          20,
+          20,
+          20
+        ],
+        [
+          20,
+          -20,
+          20,
+          20
+        ],
+        [
+          20,
+          -20,
+          20,
+          20
+        ],
+        [
+          20,
+          20,
+          -20,
+          -20
+        ],
+        [
+          20,
+          20,
+          -20,
+          -20
+        ],
+        [
+          20,
+          -20,
+          20,
+          -20
+        ],
+        [
+          20,
+          -20,
+          20,
+          -20
+        ],
+        [
+          20,
+          19,
+          -20,
+          19
+        ],
+        [
+          20,
+          20,
+          -20,
+          20
+        ],
+        [
+          20,
+          -20,
+          -20,
+          20
+        ],
+        [
+          20,
+          -20,
+          -20,
+          20
+        ],
+        [
+          20,
+          20,
+          20,
+          -20
+        ],
+        [
+          20,
+          20,
+          20,
+          -20
+        ],
+        [
+          20,
+          -20,
+          -20,
+          -19
+        ],
+        [
+          20,
+          -20,
+          -20,
+          -20
+        ],
+        [
+          20,
+          20,
+          20,
+          20
+        ],
+        [
+          20,
+          20,
+          20,
+          19
+        ]
+      ],
+      "targets": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        1,
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "unit": "1/20"
+}
