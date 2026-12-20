@@ -97,3 +97,5 @@ Four direct new controls passed under Python 3.12.16. Both external scripts
 executed with public source files and emitted the attached result JSON.
 No broad repo CI, source timestamp authentication, independent external
 review, prospective validation, or production deployment is claimed.
+
+- [Role-sensitive four-corner evidence gate and HANS challenge](FOUR_CORNER_RECOGNITION.md) (10% coverage; scoped experiment).
