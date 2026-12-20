@@ -32,9 +32,10 @@ jobs:
         run: python -c 'import sys; assert sys.version_info[:2] == (3, 12)'
       - name: Run dependency-free typed scope, signed rule and demo controls
         run: |
-          python -B -m unittest -v test_four_corner_recognition test_scoped_relational_reasoning test_relational_intelligence_demo test_recognition_completion test_completion_quantum_bridge test_relational_computing test_relational_calibration
+          python -B -m unittest -v test_four_corner_recognition test_scoped_relational_reasoning test_relational_intelligence_demo test_recognition_completion test_completion_quantum_bridge test_relational_computing test_relational_calibration test_model_adequacy_challenge
           python -B relational_intelligence_demo.py
           python -B relational_computing.py --verify relational_computing_result.json
+          python -B model_adequacy_challenge.py --verify model_adequacy_challenge_result.json
 
   raw-language-controls:
     runs-on: ubuntu-latest
@@ -50,4 +51,4 @@ jobs:
       - name: Install benchmark control dependencies
         run: python -m pip install numpy==2.3.5 scipy==1.17.0 scikit-learn==1.8.0
       - name: Check raw-language feature controls (no external dataset)
-        run: python -B -m unittest -v question_audit_test multilingual_recognition_test relational_classical_wine_tests
+        run: python -B -m unittest -v question_audit_test multilingual_recognition_test relational_classical_wine_tests model_adequacy_real_tests

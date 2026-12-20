@@ -114,3 +114,5 @@ it does not supersede the measured scope of the typed proof layer.
 - [Raw-language automatic extraction pilot](language_extractor_methodology.md) — SICK and XNLI raw test results, including abstentions.
 
 - [Relational Computing comparative architecture](RELATIONAL_COMPUTING.md) — exact controller and receipts, real-data classical tests, calibration and finite-shot native quantum comparison.
+
+**Next validation stage:** [Model challenge: distinguishing answer correctness from model adequacy](MODEL_ADEQUACY.md).

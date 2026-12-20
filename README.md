@@ -27,6 +27,12 @@ The synthetic demonstration asks whether a feeder trip caused an outage. A quest
 
 **Automatic extraction pilot:** [SICK natural-language inference](applications/external_benchmarks/language_extractor_methodology.md), 142/142 correct decisions on 4,906 raw test pairs (2.89% coverage). All 4,764 abstentions are counted separately; the same strict automatic language adapter made no decisions on 5,010 English XNLI test pairs. The extraction gate is still far from general language capability.
 
+### Model challenge — a correct answer can come from the wrong model
+
+**3,623 → 1 false admissions** across 4,096 freshly seeded, materially off-model simulated quantum trials after independent confirmation. The calculator also reproduces an exact collision: two distinct preparations share two observation signatures, but a third observation separates them at both 2 and 2,056 sites. A matched conventional balanced validation gate also admits just one off-model case; confirmation costs extra observations and admits only 2,521/4,096 in-family cases. Near-grid failures remain. This is a structured ideal simulation, not quantum hardware or a unique performance advantage.
+
+[Model challenge: exact witness, fresh simulation and real-data comparisons](applications/external_benchmarks/MODEL_ADEQUACY.md) · Run `python3.12 applications/external_benchmarks/model_adequacy_challenge.py`.
+
 ### Relational Computing — comparative reference architecture
 
 [Run the end-to-end controller](applications/external_benchmarks/relational_computing.py) (Python 3.12, stdlib) and inspect its [architecture, comparator methodology and claim boundaries](applications/external_benchmarks/RELATIONAL_COMPUTING.md). It combines a typed task, evidence-source policy, finite candidate model, budgeted next-observation selection, explicit uncertainty and replayable receipts.

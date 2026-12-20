@@ -1,0 +1,211 @@
+{
+  "costs": {
+    "XX": 1,
+    "YX": 1,
+    "ZZ": 1
+  },
+  "inside": [
+    {
+      "id": "GHZ+",
+      "readings": {
+        "XX": "1",
+        "YX": "0",
+        "ZZ": "1"
+      },
+      "target": "GHZ_plus_phase"
+    }
+  ],
+  "outside": [
+    {
+      "id": "product++",
+      "readings": {
+        "XX": "1",
+        "YX": "0",
+        "ZZ": "0"
+      },
+      "target": "outside"
+    }
+  ],
+  "records": [
+    {
+      "evidence_scope": "DECLARED_FINITE_MODELS_ONLY",
+      "membership_certificate": {
+        "ambiguity_witness": [
+          "GHZ+",
+          "product++"
+        ],
+        "certificate_sha256": "aae071610d2906c7e3fdcd91500d55eea7d7109e8411d2ec918ab5363c0c24bc",
+        "compatible_worlds": [
+          "GHZ+",
+          "product++"
+        ],
+        "input_sha256": "f952e59197c274d608ce6fe0e3408374e164d43f388c2375dce4654699fdf81e",
+        "irreducible_witness": null,
+        "minimum_adaptive": {
+          "tree": {
+            "branches": {
+              "0": {
+                "target": "alternative"
+              },
+              "1": {
+                "target": "nominal"
+              }
+            },
+            "probe": "ZZ"
+          },
+          "worst_case_cost": 1
+        },
+        "minimum_static": {
+          "cost": 1,
+          "probes": [
+            "ZZ"
+          ]
+        },
+        "possible_targets": [
+          "alternative",
+          "nominal"
+        ],
+        "status": "unresolved"
+      },
+      "next_challenge_probe": "ZZ",
+      "nominal_answer": "GHZ_plus_phase",
+      "nominal_certificate": {
+        "ambiguity_witness": null,
+        "certificate_sha256": "5b0647c8bfefb2d3d1458124840ed7e1dc78a36bf0fbd94cf9889267e67eec7b",
+        "compatible_worlds": [
+          "GHZ+"
+        ],
+        "input_sha256": "4e77b8c8039ef4907ce363753ccd005940556c090e4b34143aa60273d236e018",
+        "irreducible_witness": null,
+        "minimum_adaptive": {
+          "tree": {
+            "target": "GHZ_plus_phase"
+          },
+          "worst_case_cost": 0
+        },
+        "minimum_static": {
+          "cost": 0,
+          "probes": []
+        },
+        "possible_targets": [
+          "GHZ_plus_phase"
+        ],
+        "status": "resolved"
+      },
+      "observed": {
+        "XX": "1",
+        "YX": "0"
+      },
+      "scoped_answer": null,
+      "sha256": "9823d0df115066197738a0bd83c88475ae69bf421027e82ed531f59cf7539537",
+      "status": "challenge_required"
+    },
+    {
+      "evidence_scope": "DECLARED_FINITE_MODELS_ONLY",
+      "membership_certificate": {
+        "ambiguity_witness": null,
+        "certificate_sha256": "696bb5982ad8f3af834beb2edad99963bebbb6df6a3055a454d2b98b0be434d0",
+        "compatible_worlds": [
+          "product++"
+        ],
+        "input_sha256": "b0a95cd6e7977fa9cb020f861973f888d394e292f837a7dd70feaabb10f8ed9d",
+        "irreducible_witness": null,
+        "minimum_adaptive": {
+          "tree": {
+            "target": "alternative"
+          },
+          "worst_case_cost": 0
+        },
+        "minimum_static": {
+          "cost": 0,
+          "probes": []
+        },
+        "possible_targets": [
+          "alternative"
+        ],
+        "status": "resolved"
+      },
+      "next_challenge_probe": null,
+      "nominal_answer": null,
+      "nominal_certificate": {
+        "ambiguity_witness": null,
+        "certificate_sha256": "869673d4e806a534b616e9afb8fe59b95d832cdda2ada0a3dafddaaa0a1f0223",
+        "compatible_worlds": [],
+        "input_sha256": "a3cfb53a998a3839ec1fc51aba61f423cad3eec36750517c554eac10571a2633",
+        "irreducible_witness": null,
+        "minimum_adaptive": null,
+        "minimum_static": null,
+        "possible_targets": [],
+        "status": "inconsistent_model"
+      },
+      "observed": {
+        "XX": "1",
+        "YX": "0",
+        "ZZ": "0"
+      },
+      "scoped_answer": null,
+      "sha256": "40065fdeef7727a01b1e7fa69a6b8bae7223e656d94b777f2ab7d041cade0ba0",
+      "status": "nominal_model_rejected"
+    },
+    {
+      "evidence_scope": "DECLARED_FINITE_MODELS_ONLY",
+      "membership_certificate": {
+        "ambiguity_witness": null,
+        "certificate_sha256": "a9c2466e67aa83e55fb50fec2744ad145798ae0947956c65fa9ff719f706507b",
+        "compatible_worlds": [
+          "GHZ+"
+        ],
+        "input_sha256": "bfb59a6da419e23586ffc5d3b94dbdec4613d91711f7de7f785e1009bb16b7d7",
+        "irreducible_witness": null,
+        "minimum_adaptive": {
+          "tree": {
+            "target": "nominal"
+          },
+          "worst_case_cost": 0
+        },
+        "minimum_static": {
+          "cost": 0,
+          "probes": []
+        },
+        "possible_targets": [
+          "nominal"
+        ],
+        "status": "resolved"
+      },
+      "next_challenge_probe": null,
+      "nominal_answer": "GHZ_plus_phase",
+      "nominal_certificate": {
+        "ambiguity_witness": null,
+        "certificate_sha256": "7bb44a02e2004cdb70b461923828eed85fe8a264ae3841bae36a9a58378db201",
+        "compatible_worlds": [
+          "GHZ+"
+        ],
+        "input_sha256": "5b2c4a47828a2de72b07a15b30c089905b7a6865262007eeea434c38d7b729dd",
+        "irreducible_witness": null,
+        "minimum_adaptive": {
+          "tree": {
+            "target": "GHZ_plus_phase"
+          },
+          "worst_case_cost": 0
+        },
+        "minimum_static": {
+          "cost": 0,
+          "probes": []
+        },
+        "possible_targets": [
+          "GHZ_plus_phase"
+        ],
+        "status": "resolved"
+      },
+      "observed": {
+        "XX": "1",
+        "YX": "0",
+        "ZZ": "1"
+      },
+      "scoped_answer": "GHZ_plus_phase",
+      "sha256": "db223b8292c00915f3059af8925b2627c377ea215d51ab853360dcdb13cbe3ed",
+      "status": "declared_alternatives_excluded"
+    }
+  ],
+  "scope": "exact ideal signature fixture; separate native source replay"
+}

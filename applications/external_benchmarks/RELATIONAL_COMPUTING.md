@@ -191,3 +191,5 @@ system. New controls check budget, stale lease, altered/rehashed records,
 conflict, source replay, conventional equivalence, quantile rank and statistical
 abstention. Extend with independent heldout cohorts and predeclared uncertainty
 models before changing claims of empirical accuracy or physical performance.
+
+**Next validation stage:** [Model challenge: distinguishing answer correctness from model adequacy](MODEL_ADEQUACY.md).
