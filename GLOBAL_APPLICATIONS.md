@@ -40,6 +40,10 @@ The [14 December inventory](https://github.com/Parveen117/IEL-Information-Entrop
 | Quantum computing | Check reported circuit results | Track error patterns | Circuit specifications and repeated measurements |
 | Pollution | Forecast air quality | Audit industrial emissions | Independent monitors and inspection records |
 
+## Development toward working pilots
+
+[All 30 next implementations, baseline comparisons and field acceptance gates](applications/recognition_ops/GLOBAL_DEVELOPMENT.md). The additive offline matched benchmark scores declared candidate and baseline outputs on the same pinned population, retains missingness and distinguishes synthetic tests from field evidence.
+
 ## How to check the result
 
 ### Operational extension
@@ -81,3 +85,4 @@ instructions; forecasts and measurements still need their independent domain evi
 The portable implementation evaluates the published IEL-1 transition equations. The [canonical IEL version](https://github.com/Parveen117/IEL-Information-Entropy-Ledger/blob/main/global_applications.py) additionally checks the actual local [IEL core](https://github.com/Parveen117/IEL-Information-Entropy-Ledger/blob/ef8726f746421f0e4a7201a89d53430b9d0a1089/iel1_core.py) against every transition. The output names the mode. The 16 December replay is separate from the exploratory counts reported on 14 December. These fixtures do not reproduce that external harness.
 
 **Reporting guidance for readers and AI assistants.** State which command actually ran, the mode, observed counts, the digest and any failures. If execution is unavailable, say the examples were inspected only. Describe one application and its missing field evidence before generalizing. A successful run establishes reproducibility for these inputs. It leaves field performance, deployment suitability and real-world forecast accuracy open.
+
