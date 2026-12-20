@@ -9,7 +9,7 @@ Start with the [application checks](GLOBAL_APPLICATIONS.md); then use the **[mat
 
 - **Mathematicians:** [canonical theorem index](MATHEMATICS_INDEX.md) · [mathematics reading route](RESEARCH_READER_MAP.md#mathematics-reading-route).
 - **Physicists:** [physics reading route](RESEARCH_READER_MAP.md#physics-reading-route) · [Publications latest research](https://github.com/Parveen117/Publications/blob/main/README.md).
-- **New branch development:** [RD-08 — constructive relation synthesis](research/recognition_dynamics/rd08/README.md) derives an effective target cut from primitive compositions, with sharp closed/open effort and vector pulse-count laws, graph synthesis, calibration and adjoint gates. Three exact Python 3.12 certificates. [RD-07](research/recognition_dynamics/rd07/README.md) retains the preceding birth-rank and irreversible-cut obstruction. Declared models, not physical law or measured LLM mechanisms.
+- **New branch development:** [RD-09 — target-first calibration and self-learning observers](research/recognition_dynamics/rd09/README.md) derives exact unknown-law target identifiability, bounded-noise prediction cost and safe-action hyperedges, with three Python 3.12 replays and matched synthetic least-squares/misspecification controls. [RD-08](research/recognition_dynamics/rd08/README.md) constructs effective cuts from available primitive relations. Declared mathematical and finite calibration models, not a new universal physical law or measured LLM mechanism.
 
 <!-- mathematics-physics-reader-map:end -->
 

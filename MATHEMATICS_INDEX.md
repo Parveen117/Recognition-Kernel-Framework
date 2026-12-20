@@ -1,5 +1,7 @@
 # Canonical Mathematics Index
 
+Recognition Dynamics continuation · [RD-09](research/recognition_dynamics/rd09/README.md): rank-constrained target-first unknown-law calibration, sharp bounded-noise l1 prediction, declared RD08 effort/error laws and at-most-d universal price, exact noisy-state ellipsoid, safe-action obstruction hyperedges, finite source and matched calibration/LS controls with missing-model failures. Written scoped proofs and three exact replays; no general LLM/physics law.
+
 Recognition Dynamics continuation · [RD-08](research/recognition_dynamics/rd08/README.md): exact synthesized central cut, closed/open amplitude effort and sharp paired-read error, minimum vector pulse count from preimage tensor rank, graph/EMK word-access obstruction, source-calibration gauge and adjoint-derived return with pairing gates. Scoped proofs and three exact Python replays; no general physical/LLM mechanism.
 
 [Mathematics and physics reader map](RESEARCH_READER_MAP.md) · source-pinned entry points for core algebra/calculus, Spectral I/II, nonlinear recovery, RH, thermodynamics, geometry, quantum gravity and quantum evidence.
