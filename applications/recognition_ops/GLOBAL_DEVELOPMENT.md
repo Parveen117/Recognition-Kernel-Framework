@@ -5,6 +5,10 @@ The [30 application contracts](contracts.py), [CSV/API/CLI workflows](APPLICATIO
 [verification history](APPLICATION_VERIFICATION.md), and [prospective learning](PROSPECTIVE_LEARNING.md)
 already exist. Do not rebuild these or count synthetic replays as field evidence.
 
+## Flagship: AI result certification and black-box assurance
+
+The dedicated [implemented AI verification stack and scoped benchmark evidence](../../GLOBAL_APPLICATIONS.md#flagship-global-challenge-ai-result-certification-and-black-box-assurance) is the starting point, not a new proposed system. Reuse RNKE answer certificates, mathematical proof-carrying checks, elision obligations and RNKE Gate receipts. The two Recognition Operations contracts remain lightweight entry checks. The next work is independent held-out semantic evidence testing, exact proof/answer baselines, cross-model adapter integration and an external shadow-mode pilot, not rebuilding the existing service.
+
 ## Development backlog
 
 Every row has an existing executable reconciliation operator. The next entry is
@@ -24,7 +28,7 @@ A data owner must confirm permissions, scope, timestamps and independent labels.
 | Food security: `food_security.inventory_balance` | Reconcile dated trade, deliveries, demand and stock; add uncertainty and shortage review. | Conventional stock-flow balance; independent stock counts and shortage adjudication. |
 | Healthcare: `health.report_evidence_link` | Connect deidentified report assertions to exact evidence spans; separate missing sources from unsupported meaning. | Citation lookup; independently adjudicated evidence support by qualified reviewers. No clinical decision automation. |
 | Healthcare: `health.monitoring_gap` | Build monitoring timestamp adapter including device downtime, clock drift and missingness. | Conventional interval alarm; independently reviewed monitoring gaps. No diagnosis or patient treatment. |
-| AI reliability: `ai.claim_source_link` | Extract claims and source spans, add an entailment/abstention gate and frozen unseen bilingual set. | Retrieval/citation-only and conventional entailment comparator; independently labeled supported/contradicted/unknown claims. |
+| AI reliability: `ai.claim_source_link` | Reuse the existing RNKE answer-certification stack and assistant abstention; add independently labeled claim/source spans, entailment and frozen unseen bilingual evaluation. | Retrieval/citation-only and conventional entailment comparator; independently labeled supported/contradicted/unknown claims. |
 | AI reliability: `ai.sum_reconciliation` | Parse typed calculation traces, recompute with exact arithmetic and retain failed steps. | Ordinary exact calculator; independently generated reference answers including adversarial mistakes. |
 | Water: `water.groundwater_forecast_error` | Normalize well datum, timestamps and missing records; forecast levels on withheld wells/windows. | Persistence and seasonal regression; independent dated well observations, MAE. |
 | Water: `water.paired_lab_difference` | Import paired measurements with method, unit, calibration and uncertainty metadata. | Existing tolerance/control chart; independently reviewed paired-lab discrepancy labels, not a drinking-water safety verdict. |
