@@ -1,0 +1,70 @@
+{
+  "SL1": {
+    "constructed_extensions": 4095,
+    "finite_matrix_case_checks": 2187,
+    "incompatible": 13869,
+    "inside_compatible": 1413,
+    "outside_compatible": 2682,
+    "posterior_cases": 17964
+  },
+  "SL2": {
+    "primal_dual_equalities": 2050,
+    "redundant_1D_l1_vs_least_squares": {
+      "least_squares_l1": "3/5",
+      "min_l1": "1/2"
+    },
+    "unspanned_perturbation_controls": 4,
+    "zero_record_lower_witnesses": 6150
+  },
+  "SL2c": {
+    "orthogonal_optimum_controls": [
+      {
+        "dimension": 1,
+        "ratio_squared": 1
+      },
+      {
+        "dimension": 2,
+        "ratio_squared": 32
+      },
+      {
+        "dimension": 3,
+        "ratio_squared": 243
+      },
+      {
+        "dimension": 4,
+        "ratio_squared": 1024
+      },
+      {
+        "dimension": 5,
+        "ratio_squared": 3125
+      },
+      {
+        "dimension": 6,
+        "ratio_squared": 7776
+      },
+      {
+        "dimension": 7,
+        "ratio_squared": 16807
+      },
+      {
+        "dimension": 8,
+        "ratio_squared": 32768
+      }
+    ],
+    "rational_2D_designs": 270
+  },
+  "SL3": {
+    "ellipsoid_interval_checks": 848,
+    "exact_target_feasibility": 7056,
+    "nonzero_target_noise_controls": 1356,
+    "rank_one_source_witnesses": 212,
+    "sharp_axis_extrema": 48
+  },
+  "runtime": "Python 3.12 exact integer/Fraction",
+  "scope": "Finite controls of written rank/prediction/noisy calibration theorems, not external validation",
+  "source_sha256": {
+    "THEOREM.md": "6ea341fb85ed7eaa291da9e0af839e933d3831adfcb0f1a30906c23a1b6dba5d",
+    "verify.py": "5325aff0edbe104672853a5ce8ca7b94449fbfe1171676788971e90f078f2ab9"
+  },
+  "status": "PASS"
+}

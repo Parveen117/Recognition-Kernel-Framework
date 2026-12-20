@@ -1,0 +1,190 @@
+{
+  "additional_controls": {
+    "correlated_offset_witness": "separate overlaps, joint differences distinct",
+    "duplicate_witnesses": [
+      [
+        1,
+        [
+          2,
+          3,
+          2
+        ]
+      ],
+      [
+        4,
+        [
+          2,
+          3,
+          3
+        ]
+      ],
+      [
+        5,
+        [
+          2,
+          3,
+          3
+        ]
+      ],
+      [
+        8,
+        [
+          2,
+          3,
+          3
+        ]
+      ]
+    ],
+    "overlap_frontier_controls": 5832,
+    "overlap_guaranteed_only": "C",
+    "protected_subset_controls": 5832,
+    "two_pair_boolean_policy_cost": 4,
+    "uniform_refusal_controls": 5832,
+    "weighted_trap": {
+      "fixed": 4,
+      "greedy": 4,
+      "guaranteed_counts_budget_0_to_3": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "optimal": 3
+    },
+    "world_certificate_max": 2
+  },
+  "fixture_digest": "6a40daaacb2c8b8d9b404cb69194229afc42732b0f506aecd7b79ebd48fafa24",
+  "runtime": "Python 3.12 exact integer/Fraction",
+  "scope": "Finite exact witnesses; use the separately written proofs under their stated hypotheses",
+  "source_sha256": {
+    "THEOREM.md": "ca7c16fdd82f4d44bc5bf3a7e28c58b66e649e8e01ee5685ceeb67da78c35dc0",
+    "verify.py": "e21f6c3faee56335cbf3a3f0a3bf9309d004046261d52dfdb20ff03ef5f410df"
+  },
+  "status": "PASS",
+  "weighted_binary_sweep": {
+    "distinct": {
+      "adaptive_strict_fixed": 15552,
+      "adaptive_strict_pair_greedy": 8064,
+      "adaptive_strict_world_greedy": 8064,
+      "instances": 110592,
+      "max_fixed_regret": 3,
+      "max_pair_regret": 1,
+      "max_world_regret": 1,
+      "maximum_regret_witnesses": {
+        "fixed": {
+          "costs": [
+            3,
+            3,
+            1
+          ],
+          "fixed": 7,
+          "masks": [
+            1,
+            2,
+            5
+          ],
+          "optimal": 4,
+          "pair_greedy": 4,
+          "world_greedy": 4
+        },
+        "pair": {
+          "costs": [
+            1,
+            1,
+            2
+          ],
+          "fixed": 4,
+          "masks": [
+            1,
+            2,
+            5
+          ],
+          "optimal": 3,
+          "pair_greedy": 4,
+          "world_greedy": 4
+        },
+        "world": {
+          "costs": [
+            1,
+            1,
+            2
+          ],
+          "fixed": 4,
+          "masks": [
+            1,
+            2,
+            5
+          ],
+          "optimal": 3,
+          "pair_greedy": 4,
+          "world_greedy": 4
+        }
+      },
+      "pair_greedy_strict_world_greedy": 0,
+      "recoverable": 45360,
+      "world_greedy_strict_pair_greedy": 0
+    },
+    "two_targets": {
+      "adaptive_strict_fixed": 6144,
+      "adaptive_strict_pair_greedy": 17328,
+      "adaptive_strict_world_greedy": 21696,
+      "instances": 110592,
+      "max_fixed_regret": 3,
+      "max_pair_regret": 3,
+      "max_world_regret": 4,
+      "maximum_regret_witnesses": {
+        "fixed": {
+          "costs": [
+            3,
+            3,
+            1
+          ],
+          "fixed": 7,
+          "masks": [
+            1,
+            4,
+            6
+          ],
+          "optimal": 4,
+          "pair_greedy": 4,
+          "world_greedy": 4
+        },
+        "pair": {
+          "costs": [
+            3,
+            3,
+            3
+          ],
+          "fixed": 6,
+          "masks": [
+            1,
+            4,
+            7
+          ],
+          "optimal": 6,
+          "pair_greedy": 9,
+          "world_greedy": 9
+        },
+        "world": {
+          "costs": [
+            3,
+            3,
+            1
+          ],
+          "fixed": 3,
+          "masks": [
+            1,
+            3,
+            4
+          ],
+          "optimal": 3,
+          "pair_greedy": 4,
+          "world_greedy": 7
+        }
+      },
+      "pair_greedy_strict_world_greedy": 6672,
+      "recoverable": 65016,
+      "world_greedy_strict_pair_greedy": 768
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "EMK": {
+    "circular": 108,
+    "closed_interval_checks": 3456,
+    "hyperbolic": 102,
+    "nilpotent": 78,
+    "singular_excluded": 6
+  },
+  "RB2": {
+    "basis_invariance": 192,
+    "complete": 1792,
+    "pair_bank": 64,
+    "positive_total_zero_target": 1536,
+    "single": 4096,
+    "synergistic": 6
+  },
+  "RB3": {
+    "bank_comparisons": 3072,
+    "models": 1024,
+    "sharp_filtration_witnesses": [
+      {
+        "dimension": 2,
+        "necessary_T_count": 1
+      },
+      {
+        "dimension": 3,
+        "necessary_T_count": 2
+      },
+      {
+        "dimension": 4,
+        "necessary_T_count": 3
+      },
+      {
+        "dimension": 5,
+        "necessary_T_count": 4
+      },
+      {
+        "dimension": 6,
+        "necessary_T_count": 5
+      },
+      {
+        "dimension": 7,
+        "necessary_T_count": 6
+      },
+      {
+        "dimension": 8,
+        "necessary_T_count": 7
+      },
+      {
+        "dimension": 9,
+        "necessary_T_count": 8
+      }
+    ],
+    "strict_round_histogram": {
+      "0": 836,
+      "1": 188
+    },
+    "target_checks": 12288
+  },
+  "runtime": "Python 3.12 integer/Fraction",
+  "scope": "Exact finite controls; proofs under declared access/target assumptions in THEOREM.md",
+  "source_sha256": {
+    "THEOREM.md": "240da017e2f752a8971e88f95c676d9662f7d8d2176cf859b5b4c4075c8847b4",
+    "verify.py": "7bf6572f731bae44826a19bab6d4efbce7c9ba7fc069e8bc6495501796e2ff54"
+  },
+  "status": "PASS"
+}

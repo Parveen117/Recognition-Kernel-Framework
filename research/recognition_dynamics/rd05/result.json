@@ -1,0 +1,39 @@
+{
+  "adaptive_table_summary": {
+    "adaptive_depth_histogram": {
+      "2": 1488,
+      "3": 192,
+      "None": 2416
+    },
+    "fixed_depth_histogram": {
+      "2": 912,
+      "3": 768,
+      "None": 2416
+    },
+    "strict_adaptive_wins": 576
+  },
+  "counts": {
+    "adaptive_binary_tables": 4096,
+    "adaptive_noise_failures": 4096,
+    "adaptive_persistence_controls": 1,
+    "calibration_scale_controls": 60,
+    "compatible_radius": 72,
+    "isospectral_source_families": 24,
+    "isospectral_words": 600,
+    "linear_quotient": 54,
+    "metric_extension_controls": 9,
+    "sector_margin_controls": 324,
+    "sector_pointwise_controls": 324,
+    "two_read_minimax_controls": 144,
+    "uncalibrated_collision_controls": 3,
+    "unrestricted_zero_radius": 36
+  },
+  "fixture_digest": "dcff00ddfc4a3315222f22775f01321cb9fb78764e2c2836ebab869ca0b6f249",
+  "runtime": "Python 3.12 exact Fraction",
+  "scope": "Finite exact witnesses, distinct from written universal proofs",
+  "source_sha256": {
+    "THEOREM.md": "c3737ce54440a1de9bb718a78d8133382de5604c42c5412c9f445fc0b3c54867",
+    "verify.py": "e1ea19fd456f2c3bc1217ede5c1cb360d36dd9c9dd675ad65329f778ff07c490"
+  },
+  "status": "PASS"
+}

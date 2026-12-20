@@ -1,0 +1,104 @@
+{
+  "fixture": {
+    "all_four_first_center_queries_target_independent": 4,
+    "bounded_error_minimax_thresholds": {
+      "0": 4,
+      "1": null,
+      "1/2": null,
+      "1/4": 4,
+      "3/4": null,
+      "49/100": 4
+    },
+    "center_replays": {
+      "greedy": {
+        "correct": 16,
+        "example_action_words": [
+          [
+            "selector",
+            "target_product",
+            "calibrate_0"
+          ],
+          [
+            "selector",
+            "target_product",
+            "calibrate_1"
+          ]
+        ],
+        "terminal_sizes": [
+          2
+        ],
+        "worst_cost": 4
+      },
+      "optimal": {
+        "correct": 16,
+        "example_action_words": [
+          [
+            "selector",
+            "target_product",
+            "calibrate_0"
+          ],
+          [
+            "selector",
+            "target_product",
+            "calibrate_1"
+          ]
+        ],
+        "terminal_sizes": [
+          2
+        ],
+        "worst_cost": 4
+      }
+    },
+    "costs": {
+      "joint": {
+        "adaptive": 6,
+        "fixed": 6,
+        "greedy": 6
+      },
+      "law": {
+        "adaptive": 4,
+        "fixed": 4,
+        "greedy": 6
+      },
+      "target": {
+        "adaptive": 4,
+        "fixed": 6,
+        "greedy": 4
+      }
+    },
+    "law_first_reference_first": 6,
+    "omitted_law": {
+      "worlds": 16,
+      "wrong": 8
+    },
+    "reference_target_gain_mismatch": {
+      "refusals": 0,
+      "worlds": 16,
+      "wrong": 16
+    },
+    "worlds": 16,
+    "zero_target_model": {
+      "guaranteed_world_coverage_budgets_0_to_4": [
+        0,
+        8,
+        8,
+        8,
+        24
+      ],
+      "worlds": 24
+    }
+  },
+  "runtime": "Python 3.12 standard library exact integers/Fraction",
+  "safe_action_hyperedges": {
+    "exact_bank_comparisons": 1000188,
+    "fixed_banks_per_assignment": 4,
+    "guaranteed_safe_banks": 572652,
+    "safe_action_assignments": 343,
+    "triple_only_conflict_assignments": 6,
+    "two_query_tables": 729,
+    "wrong_pairwise_only_certifications": 10584
+  },
+  "scope": "Finite persistent law/context/target worlds, static independently bounded one-use scalar readouts; declared model only, no learned real device",
+  "source_sha256": "18fe461515087dee3f3d044428525a15e36cd7b6b2ee0ea7415859c31ca5c1e2",
+  "status": "PASS"
+}

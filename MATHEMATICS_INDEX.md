@@ -1,5 +1,21 @@
 # Canonical Mathematics Index
 
+Recognition Dynamics continuation · [RD-09](research/recognition_dynamics/rd09/README.md): rank-constrained target-first unknown-law calibration, sharp bounded-noise l1 prediction, declared RD08 effort/error laws and at-most-d universal price, exact noisy-state ellipsoid, safe-action obstruction hyperedges, finite source and matched calibration/LS controls with missing-model failures. Written scoped proofs and three exact replays; no general LLM/physics law.
+
+Recognition Dynamics continuation · [RD-08](research/recognition_dynamics/rd08/README.md): exact synthesized central cut, closed/open amplitude effort and sharp paired-read error, minimum vector pulse count from preimage tensor rank, graph/EMK word-access obstruction, source-calibration gauge and adjoint-derived return with pairing gates. Scoped proofs and three exact Python replays; no general physical/LLM mechanism.
+
+[Mathematics and physics reader map](RESEARCH_READER_MAP.md) · source-pinned entry points for core algebra/calculus, Spectral I/II, nonlinear recovery, RH, thermodynamics, geometry, quantum gravity and quantum evidence.
+
+Recognition Dynamics continuation · [RD-07](research/recognition_dynamics/rd07/README.md): invariant blind-quotient transport rank, exact target gain/intersection and synergistic zero-individual-gain example, new-intervention filtration, EMK sector/alias control and irreversible experiment obstruction. Written scoped proofs and two exact Python replays; no general law or LLM/hardware claim.
+
+Recognition Dynamics continuation · [RD-06](research/recognition_dynamics/rd06/README.md): exact weighted target-relative adaptive cost and fixed pair cover; robust budget/coverage frontier with overlapping replies; finite learned-sensor comparison and calibration/refusal failure controls. Explicit scope, not a general neural or physical law.
+
+Recognition Dynamics continuation · [RD-05](research/recognition_dynamics/rd05/README.md): exact target-relative perturbation radius, isospectral all-depth recognition obstruction, finite-resolution/unknown-calibration bounds, nonlinear metric increment radius and adaptive cut depth; scoped written proofs and rational replay, no universal neural or physical law claim.
+
+Recognition Dynamics continuation · [RD-04](research/recognition_dynamics/rd04/README.md): analytic sign-pair suppression and spectrally invisible odd-leak obstruction, matched learned cross-transfer controls and independent residual-network observer/spectral probe experiment. Exact local theorem and finite replay; no universal neural or pretrained language-model claim.
+
+Recognition Dynamics research · [RD-01–RD-03](research/recognition_dynamics/rd03/README.md): finite cut-exponential adapter, exact nonlinear three-update recognition, and sharp sign-pair suppression exponent under stated polynomial coupling; prior [RD-01](research/recognition_dynamics/README.md) and [RD-02](research/recognition_dynamics/rd02/README.md) remain frozen. Finite exact certificates; general neural and full native-carrier identifications open.
+
 Pāṇini programme · [Completion map at PG1001](research/panini_grammar/COMPLETION_MAP.md): current census, source and construction gates, implementation boundary and branch integration status.
 
 Cross-family grammar instance · [Rāma with gam/bhū/labh finite profile](research/panini_grammar/FIRST_VERTICAL_SLICE.md): eighteen typed root/number/boundary inputs across parasmaipada and ātmanepada, a runnable nominal/verbal/kāraka/junction composition, and the local PG14 zero-specialization proof on its retained histories; wider grammar and native implementation remain Open.

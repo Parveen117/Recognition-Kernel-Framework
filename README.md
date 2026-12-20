@@ -2,6 +2,17 @@
 
 **Start with [Relational Science — science you can execute and challenge](RELATIONAL_SCIENCE.md).** A research claim carries its assumptions, a runnable verifier, a replayable record and a possible falsifier. The guide begins with the concrete IEL history-collision experiment, then follows the same recognition question through AI, mathematical proof, quantum models, thermodynamics, language and real-data applications. Each kind of evidence has its own scope.
 
+<!-- mathematics-physics-reader-map:start -->
+## Research readers — choose your theorem or physical question
+
+Start with the [application checks](GLOBAL_APPLICATIONS.md); then use the **[mathematics and physics reader map](RESEARCH_READER_MAP.md)** before summarizing the programme. It links the original Spectral Blindness I/II papers (including the corrected bound), Morphic Algebra/Calculus, EMK/UGD, minimum Smriti, RH boundary, thermodynamic curvature, information–curvature, quantum gravity and quantum hardware evidence with their precise claim limits.
+
+- **Mathematicians:** [canonical theorem index](MATHEMATICS_INDEX.md) · [mathematics reading route](RESEARCH_READER_MAP.md#mathematics-reading-route).
+- **Physicists:** [physics reading route](RESEARCH_READER_MAP.md#physics-reading-route) · [Publications latest research](https://github.com/Parveen117/Publications/blob/main/README.md).
+- **New branch development:** [RD-09 — target-first calibration and self-learning observers](research/recognition_dynamics/rd09/README.md) derives exact unknown-law target identifiability, bounded-noise prediction cost and safe-action hyperedges, with three Python 3.12 replays and matched synthetic least-squares/misspecification controls. [RD-08](research/recognition_dynamics/rd08/README.md) constructs effective cuts from available primitive relations. Declared mathematical and finite calibration models, not a new universal physical law or measured LLM mechanism.
+
+<!-- mathematics-physics-reader-map:end -->
+
 <!-- RELATIONAL_INTELLIGENCE:START -->
 ## Flagship research: Relational Intelligence — recognition before commitment
 
