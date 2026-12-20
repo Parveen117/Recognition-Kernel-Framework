@@ -1,0 +1,39 @@
+{
+  "archive_sha256": "4ba1d5e1afdb7161f0f23c66dc787802ccfa8a25a3ddd3b165a35e50df346ab1",
+  "counts": {
+    "en": {
+      "abstained": 5010,
+      "gold_contradiction": 1670,
+      "gold_entailment": 1670,
+      "gold_neutral": 1670,
+      "lexical_correct_total": 1736,
+      "total": 5010
+    },
+    "hi": {
+      "abstained": 5009,
+      "correct": 1,
+      "covered": 1,
+      "decision_contradiction": 1,
+      "false_admission": 0,
+      "false_refutation": 0,
+      "gold_contradiction": 1670,
+      "gold_entailment": 1670,
+      "gold_neutral": 1670,
+      "lexical_correct_covered": 1,
+      "lexical_correct_total": 1692,
+      "rule_scoped_copula": 1,
+      "total": 5010
+    }
+  },
+  "dataset": "https://dl.fbaipublicfiles.com/XNLI/XNLI-1.0.zip",
+  "errors": {
+    "en": [],
+    "hi": []
+  },
+  "input_columns": [
+    "language",
+    "sentence1",
+    "sentence2"
+  ],
+  "trace_sha256": "215408bfabca39076c6db1209afd7da7ba6acb5a0a62f98f37500eded21d7368"
+}

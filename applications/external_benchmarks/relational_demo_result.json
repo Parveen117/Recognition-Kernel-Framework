@@ -1,0 +1,583 @@
+{
+  "co_occurrence_countermodel": {
+    "action": "not_admitted",
+    "countermodel": [
+      [
+        [
+          "causal",
+          "feeder_trip",
+          "causes",
+          "outage"
+        ],
+        false
+      ],
+      [
+        [
+          "event",
+          "feeder_trip",
+          "occurred"
+        ],
+        true
+      ],
+      [
+        [
+          "event",
+          "outage",
+          "occurred"
+        ],
+        true
+      ]
+    ],
+    "status": "underdetermined",
+    "witness": [
+      [
+        [
+          "causal",
+          "feeder_trip",
+          "causes",
+          "outage"
+        ],
+        true
+      ],
+      [
+        [
+          "event",
+          "feeder_trip",
+          "occurred"
+        ],
+        true
+      ],
+      [
+        [
+          "event",
+          "outage",
+          "occurred"
+        ],
+        true
+      ]
+    ],
+    "worlds": 2
+  },
+  "decisions": [
+    {
+      "action": "ask_for_evidence",
+      "authorities": [
+        "independent_review",
+        "investigation",
+        "operator_log"
+      ],
+      "claim": [
+        "atom",
+        [
+          "causal",
+          "feeder_trip",
+          "causes",
+          "outage"
+        ]
+      ],
+      "premises": [
+        [
+          "obs",
+          "operator_log",
+          [
+            "and",
+            [
+              "atom",
+              [
+                "event",
+                "feeder_trip",
+                "occurred"
+              ]
+            ],
+            [
+              "atom",
+              [
+                "event",
+                "outage",
+                "occurred"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "refute": [],
+      "scenario": "co-occurrence only",
+      "sha256": "5c930adaf5461b746fb5a31506b4c68f0db48283bd3f20dfa1bd3c57e781aa65",
+      "state": "neither",
+      "support": [],
+      "unresolved": []
+    },
+    {
+      "action": "admit",
+      "authorities": [
+        "independent_review",
+        "investigation",
+        "operator_log"
+      ],
+      "claim": [
+        "atom",
+        [
+          "causal",
+          "feeder_trip",
+          "causes",
+          "outage"
+        ]
+      ],
+      "premises": [
+        [
+          "obs",
+          "operator_log",
+          [
+            "and",
+            [
+              "atom",
+              [
+                "event",
+                "feeder_trip",
+                "occurred"
+              ]
+            ],
+            [
+              "atom",
+              [
+                "event",
+                "outage",
+                "occurred"
+              ]
+            ]
+          ]
+        ],
+        [
+          "support",
+          "investigation",
+          [
+            "atom",
+            [
+              "causal",
+              "feeder_trip",
+              "causes",
+              "outage"
+            ]
+          ]
+        ]
+      ],
+      "refute": [],
+      "scenario": "explicit support",
+      "sha256": "7c2767319e1b8fc29d0f9f657c97bb942c88715f2a6a44b78aac63710b27593b",
+      "state": "support_only",
+      "support": [
+        "support"
+      ],
+      "unresolved": []
+    },
+    {
+      "action": "challenge_presupposition",
+      "authorities": [
+        "independent_review",
+        "investigation",
+        "operator_log"
+      ],
+      "claim": [
+        "atom",
+        [
+          "causal",
+          "feeder_trip",
+          "causes",
+          "outage"
+        ]
+      ],
+      "premises": [
+        [
+          "obs",
+          "operator_log",
+          [
+            "and",
+            [
+              "atom",
+              [
+                "event",
+                "feeder_trip",
+                "occurred"
+              ]
+            ],
+            [
+              "atom",
+              [
+                "event",
+                "outage",
+                "occurred"
+              ]
+            ]
+          ]
+        ],
+        [
+          "refutation",
+          "independent_review",
+          [
+            "not",
+            [
+              "atom",
+              [
+                "causal",
+                "feeder_trip",
+                "causes",
+                "outage"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "refute": [
+        "refutation"
+      ],
+      "scenario": "explicit refutation",
+      "sha256": "d8673e4012b25b0fe03392d72b95e1d461428713e320ce4f21e8b6fc418ec1c9",
+      "state": "refute_only",
+      "support": [],
+      "unresolved": []
+    },
+    {
+      "action": "review",
+      "authorities": [
+        "independent_review",
+        "investigation",
+        "operator_log"
+      ],
+      "claim": [
+        "atom",
+        [
+          "causal",
+          "feeder_trip",
+          "causes",
+          "outage"
+        ]
+      ],
+      "premises": [
+        [
+          "obs",
+          "operator_log",
+          [
+            "and",
+            [
+              "atom",
+              [
+                "event",
+                "feeder_trip",
+                "occurred"
+              ]
+            ],
+            [
+              "atom",
+              [
+                "event",
+                "outage",
+                "occurred"
+              ]
+            ]
+          ]
+        ],
+        [
+          "refutation",
+          "independent_review",
+          [
+            "not",
+            [
+              "atom",
+              [
+                "causal",
+                "feeder_trip",
+                "causes",
+                "outage"
+              ]
+            ]
+          ]
+        ],
+        [
+          "support",
+          "investigation",
+          [
+            "atom",
+            [
+              "causal",
+              "feeder_trip",
+              "causes",
+              "outage"
+            ]
+          ]
+        ]
+      ],
+      "refute": [
+        "refutation"
+      ],
+      "scenario": "conflicting reports",
+      "sha256": "9fcf7d387cc0523b68bd4076a0bb94a27db42111625eafb60b2055aca27a7ae3",
+      "state": "both",
+      "support": [
+        "support"
+      ],
+      "unresolved": []
+    },
+    {
+      "action": "review",
+      "authorities": [
+        "independent_review",
+        "investigation",
+        "operator_log"
+      ],
+      "claim": [
+        "atom",
+        [
+          "causal",
+          "feeder_trip",
+          "causes",
+          "outage"
+        ]
+      ],
+      "premises": [
+        [
+          "obs",
+          "operator_log",
+          [
+            "and",
+            [
+              "atom",
+              [
+                "event",
+                "feeder_trip",
+                "occurred"
+              ]
+            ],
+            [
+              "atom",
+              [
+                "event",
+                "outage",
+                "occurred"
+              ]
+            ]
+          ]
+        ],
+        [
+          "refutation",
+          "independent_review",
+          null
+        ],
+        [
+          "support",
+          "investigation",
+          [
+            "atom",
+            [
+              "causal",
+              "feeder_trip",
+              "causes",
+              "outage"
+            ]
+          ]
+        ]
+      ],
+      "refute": [],
+      "scenario": "conflicting record unavailable",
+      "sha256": "2984a749b8b7a7d1d53310f4d1446ed887aa8b16be280b4d3153695f72d7d4d9",
+      "state": "support_only",
+      "support": [
+        "support"
+      ],
+      "unresolved": [
+        "refutation"
+      ]
+    },
+    {
+      "action": "review",
+      "authorities": [
+        "independent_review",
+        "investigation",
+        "operator_log"
+      ],
+      "claim": [
+        "atom",
+        [
+          "causal",
+          "feeder_trip",
+          "causes",
+          "outage"
+        ]
+      ],
+      "premises": [
+        [
+          "prompt",
+          "prompt",
+          [
+            "atom",
+            [
+              "causal",
+              "feeder_trip",
+              "causes",
+              "outage"
+            ]
+          ]
+        ]
+      ],
+      "refute": [],
+      "scenario": "prompt assertion only",
+      "sha256": "0acc50532f84edfe67069d5ae6562f3e697b459ba280c45c790b60a13f2d03d8",
+      "state": "neither",
+      "support": [],
+      "unresolved": [
+        "prompt"
+      ]
+    }
+  ],
+  "evidence_type": "synthetic_demo",
+  "question": "Why did the feeder trip cause the outage?",
+  "sha256": "ab4ab7d27d930859bad9ce7ff50dbe687abcc8dc49b767f7f742f4a05841987b",
+  "signed_rule_demo": {
+    "facts": [
+      {
+        "id": "F1",
+        "object": "overloaded",
+        "polarity": "+",
+        "relation": "is",
+        "subject": "feeder_A"
+      },
+      {
+        "id": "F2",
+        "object": "monitored",
+        "polarity": "+",
+        "relation": "is",
+        "subject": "feeder_A"
+      }
+    ],
+    "query": {
+      "object": "review_required",
+      "polarity": "+",
+      "relation": "is",
+      "subject": "feeder_A"
+    },
+    "replay": true,
+    "rules": [
+      {
+        "conclusion": {
+          "object": "alert_candidate",
+          "polarity": "+",
+          "relation": "is",
+          "subject": "something"
+        },
+        "id": "R1",
+        "premises": [
+          {
+            "object": "overloaded",
+            "polarity": "+",
+            "relation": "is",
+            "subject": "something"
+          },
+          {
+            "object": "monitored",
+            "polarity": "+",
+            "relation": "is",
+            "subject": "something"
+          }
+        ]
+      },
+      {
+        "conclusion": {
+          "object": "review_required",
+          "polarity": "+",
+          "relation": "is",
+          "subject": "something"
+        },
+        "id": "R2",
+        "premises": [
+          {
+            "object": "alert_candidate",
+            "polarity": "+",
+            "relation": "is",
+            "subject": "something"
+          }
+        ]
+      }
+    ],
+    "state": "support_only",
+    "steps": [
+      {
+        "fact": "F1",
+        "literal": [
+          "feeder_a",
+          "is",
+          "overloaded",
+          "+"
+        ]
+      },
+      {
+        "fact": "F2",
+        "literal": [
+          "feeder_a",
+          "is",
+          "monitored",
+          "+"
+        ]
+      },
+      {
+        "binding": [
+          [
+            "something",
+            "feeder_a"
+          ]
+        ],
+        "literal": [
+          "feeder_a",
+          "is",
+          "alert_candidate",
+          "+"
+        ],
+        "premises": [
+          [
+            "feeder_a",
+            "is",
+            "overloaded",
+            "+"
+          ],
+          [
+            "feeder_a",
+            "is",
+            "monitored",
+            "+"
+          ]
+        ],
+        "rule": "R1"
+      },
+      {
+        "binding": [
+          [
+            "something",
+            "feeder_a"
+          ]
+        ],
+        "literal": [
+          "feeder_a",
+          "is",
+          "review_required",
+          "+"
+        ],
+        "premises": [
+          [
+            "feeder_a",
+            "is",
+            "alert_candidate",
+            "+"
+          ]
+        ],
+        "rule": "R2"
+      }
+    ]
+  },
+  "typed_claim": [
+    "atom",
+    [
+      "causal",
+      "feeder_trip",
+      "causes",
+      "outage"
+    ]
+  ]
+}

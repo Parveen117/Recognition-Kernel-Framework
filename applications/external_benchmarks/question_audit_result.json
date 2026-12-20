@@ -1,0 +1,155 @@
+{
+  "dataset": "CREPE (tasksource/CREPE mirror)",
+  "lexical_candidate_states": {
+    "both_candidate_cues": {
+      "false_premise_labels": 14,
+      "rows": 75
+    },
+    "contrast_cue_only": {
+      "false_premise_labels": 15,
+      "rows": 43
+    },
+    "neither_candidate_cue": {
+      "false_premise_labels": 696,
+      "rows": 2722
+    },
+    "same_polarity_only": {
+      "false_premise_labels": 26,
+      "rows": 164
+    }
+  },
+  "majority_normal_test_accuracy": 0.75,
+  "prediction_trace_sha256": "73254408c7ae3fd86057ce1512211e9e59475176ef9ac9030e1eec40a1ec7a5e",
+  "provenance": {
+    "dev": {
+      "positive": 544,
+      "rows": 2000,
+      "sha256": "33ac1ac43bd412be204ad87ffc152ea75da8cb6832dbb1832f53fad9ce9a7b64",
+      "skipped_disagreements": 0
+    },
+    "test": {
+      "positive": 751,
+      "rows": 3004,
+      "sha256": "2ac1a3a04b5124c701efb7e6842737ea2c8ee53915250b5f2ee877af284f5efe",
+      "skipped_disagreements": 0
+    },
+    "train": {
+      "positive": 907,
+      "rows": 3442,
+      "sha256": "4fc58fd4512ea34f57d12c6763a62f819bb07d008d783047f8add060e3427002",
+      "skipped_disagreements": 20
+    }
+  },
+  "question_only": {
+    "dev_f1_operating_point": {
+      "accuracy": 0.627,
+      "balanced_accuracy": 0.6540077569489334,
+      "f1": 0.5098554533508541,
+      "false_positive_rate": 0.4052197802197802,
+      "fn": 156,
+      "fp": 590,
+      "precision": 0.3967280163599182,
+      "recall": 0.7132352941176471,
+      "threshold": 0.42999999999999994,
+      "tn": 866,
+      "tp": 388
+    },
+    "dev_high_recall_operating_point": {
+      "accuracy": 0.4515,
+      "balanced_accuracy": 0.5927702811893989,
+      "f1": 0.47234247234247234,
+      "false_positive_rate": 0.717032967032967,
+      "fn": 53,
+      "fp": 1044,
+      "precision": 0.3198697068403909,
+      "recall": 0.9025735294117647,
+      "threshold": 0.30499999999999994,
+      "tn": 412,
+      "tp": 491
+    },
+    "test_average_precision": 0.4261452173920164,
+    "test_f1_operating_point": {
+      "accuracy": 0.6108521970705726,
+      "balanced_accuracy": 0.6451398135818909,
+      "f1": 0.4783578759482374,
+      "false_positive_rate": 0.4234354194407457,
+      "fn": 215,
+      "fp": 954,
+      "precision": 0.3597315436241611,
+      "recall": 0.7137150466045273,
+      "threshold": 0.42999999999999994,
+      "tn": 1299,
+      "tp": 536
+    },
+    "test_high_recall_operating_point": {
+      "accuracy": 0.427762982689747,
+      "balanced_accuracy": 0.5874389702618731,
+      "f1": 0.44206426484907496,
+      "false_positive_rate": 0.7319130048823791,
+      "fn": 70,
+      "fp": 1649,
+      "precision": 0.29227467811158797,
+      "recall": 0.9067909454061251,
+      "threshold": 0.30499999999999994,
+      "tn": 604,
+      "tp": 681
+    },
+    "test_roc_auc": 0.6941743011093952
+  },
+  "question_plus_retrieval": {
+    "dev_f1_operating_point": {
+      "accuracy": 0.6765,
+      "balanced_accuracy": 0.6534623464770524,
+      "f1": 0.5034535686876439,
+      "false_positive_rate": 0.2960164835164835,
+      "fn": 216,
+      "fp": 431,
+      "precision": 0.4321475625823452,
+      "recall": 0.6029411764705882,
+      "threshold": 0.48999999999999994,
+      "tn": 1025,
+      "tp": 328
+    },
+    "dev_high_recall_operating_point": {
+      "accuracy": 0.424,
+      "balanced_accuracy": 0.5733072074983839,
+      "f1": 0.4596622889305816,
+      "false_positive_rate": 0.7541208791208791,
+      "fn": 54,
+      "fp": 1098,
+      "precision": 0.30856423173803527,
+      "recall": 0.9007352941176471,
+      "threshold": 0.285,
+      "tn": 358,
+      "tp": 490
+    },
+    "test_average_precision": 0.4238715555877746,
+    "test_f1_operating_point": {
+      "accuracy": 0.6661118508655126,
+      "balanced_accuracy": 0.6402574345317356,
+      "f1": 0.46846846846846846,
+      "false_positive_rate": 0.30803373280071017,
+      "fn": 309,
+      "fp": 694,
+      "precision": 0.3890845070422535,
+      "recall": 0.5885486018641811,
+      "threshold": 0.48999999999999994,
+      "tn": 1559,
+      "tp": 442
+    },
+    "test_high_recall_operating_point": {
+      "accuracy": 0.41211717709720375,
+      "balanced_accuracy": 0.5854416333777186,
+      "f1": 0.4421983575489577,
+      "false_positive_rate": 0.7612072791833111,
+      "fn": 51,
+      "fp": 1715,
+      "precision": 0.2898550724637681,
+      "recall": 0.9320905459387483,
+      "threshold": 0.285,
+      "tn": 538,
+      "tp": 700
+    },
+    "test_roc_auc": 0.693837422274074
+  }
+}

@@ -1,0 +1,52 @@
+name: Relational Intelligence controls
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'applications/external_benchmarks/**'
+      - '.github/workflows/relational-intelligence.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'applications/external_benchmarks/**'
+      - '.github/workflows/relational-intelligence.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scoped-reasoning:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: applications/external_benchmarks
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Require Python 3.12
+        run: python -c 'import sys; assert sys.version_info[:2] == (3, 12)'
+      - name: Run dependency-free typed scope, signed rule and demo controls
+        run: |
+          python -B -m unittest -v test_four_corner_recognition test_scoped_relational_reasoning test_relational_intelligence_demo
+          python -B relational_intelligence_demo.py
+
+  raw-language-controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: applications/external_benchmarks
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install benchmark control dependencies
+        run: python -m pip install numpy==2.3.5 scipy==1.17.0 scikit-learn==1.8.0
+      - name: Check raw-language feature controls (no external dataset)
+        run: python -B -m unittest -v question_audit_test multilingual_recognition_test

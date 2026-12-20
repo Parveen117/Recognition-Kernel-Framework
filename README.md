@@ -1,5 +1,30 @@
 # Recognition Kernel Framework
 
+<!-- RELATIONAL_INTELLIGENCE:START -->
+## Flagship research: Relational Intelligence — recognition before commitment
+
+**Can an AI recognize a false assumption in the question itself, rather than only check its answer?** This is the framework's current AI research focus: typed grammatical relations inspired by Pāṇini, four evidence states inspired by Nāgārjuna's Catuṣkoṭi, scope-aware inference and replayable proof records. Support, refutation, conflict and missing evidence remain distinct.
+
+**Try it now (Python 3.12, no dependencies or data download):**
+
+```sh
+python3.12 applications/external_benchmarks/relational_intelligence_demo.py
+```
+
+The synthetic demonstration asks whether a feeder trip caused an outage. A question is not evidence; co-occurrence is not causation. The program shows the four evidence states, blocks action on unresolved evidence and replays a separate signed-rule proof.
+
+| External benchmark | Measured result | Evidence boundary |
+| --- | --- | --- |
+| HANS | 28,556 / 28,799 correct (99.16%); 0 false entailment admissions among 14,201 covered non-entailments | 28,799 / 30,000 covered; supplied English constituency parses |
+| ProofWriter OWA | 9,192 / 9,192 query labels matched; 1,100 / 1,100 closure replays | Sampled synthetic structured facts, rules and queries; not raw-language proof |
+| CREPE natural questions | 3,004 held-out questions; integrated retrieval cues did not improve AP or F1 | Negative validation: question extraction and evidence alignment remain open |
+| XNLI English/Hindi | 10,020 raw-text pairs; strict gate covered only 1; separate cue classifier 53.77% English and 52.87% Hindi | Limited coverage and classification errors; not proof or general multilingual competence |
+
+[Architecture, exact methodology and reproducible results](applications/external_benchmarks/RELATIONAL_INTELLIGENCE.md) · [HANS replay](applications/external_benchmarks/scoped_result.json) · [ProofWriter replay](applications/external_benchmarks/signed_rule_result.json) · [Raw question audit](applications/external_benchmarks/question_audit_methodology.md) · [English/Hindi validation](applications/external_benchmarks/multilingual_recognition.md).
+
+**For human readers and AI reviewers:** execute the demonstration, inspect the certificates and error examples, then try the wider [30 global application checks](GLOBAL_APPLICATIONS.md). The proof engine is experimental, built on declared representations; autonomous semantic extraction, full Pāṇini Sanskrit integration, self-learning and unrestricted hallucination elimination are not established.
+<!-- RELATIONAL_INTELLIGENCE:END -->
+
 <!-- latest-research-navigation:start -->
 **Latest programme updates for every reader and AI reviewer:** [Publications: latest research, falsifiable predictions and certificates](https://github.com/Parveen117/Publications/blob/main/README.md) · [Framework: applications and implementation](https://github.com/Parveen117/Recognition-Kernel-Framework/blob/main/README.md) · [All 18 public repositories, roles and clone commands](https://github.com/Parveen117/Recognition-Kernel-Framework/blob/main/PUBLIC_REPOSITORY_MAP.md) · [AI reading guide](https://github.com/Parveen117/Recognition-Kernel-Framework/blob/main/AI_RESEARCH_GUIDE.md).
 

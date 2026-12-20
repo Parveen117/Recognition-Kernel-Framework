@@ -115,3 +115,39 @@ same evidence and parsing privileges. Report both selective risk and coverage.
 Connect documented finite Pāṇini Sanskrit profiles only where the grammatical
 derivation is actually executable. Do not claim self-learning from these
 deterministic rules, or general hallucination elimination from these tests.
+
+## 4. Raw-language validation (completed 20 December 2026)
+
+The frozen proof core was followed by raw-text diagnostics; these are separate
+from the typed benchmarks and are not counted toward proof verification.
+
+- [CREPE question audit](question_audit_methodology.md): 3,004 held-out
+  naturally occurring questions. Adding retrieved sentence-level relation
+  cues did not improve average precision (0.4261 to 0.4239) or F1
+  (0.4784 to 0.4685) against the matched question-only classifier.
+- [English/Hindi XNLI](multilingual_recognition.md): 10,020 raw test pairs.
+  The strict adapter covered only one pair. A separate dev-trained surface
+  cue classifier improved over its matched lexical baseline (English:
+  46.29% to 53.77%; Hindi: 42.83% to 52.87%), but high-confidence errors
+  remain. It is not a proof-producing model.
+
+These are explicit extraction and grounding failure findings. The typed
+proof engine cannot be promoted to a general hallucination detector until
+independent semantic extraction, evidence alignment and scope validation
+close. Do not interpret an abstention as a correct classification.
+
+## 5. First executable walkthrough
+
+From the repository root, no third-party packages or data downloads needed:
+
+```sh
+python3.12 applications/external_benchmarks/relational_intelligence_demo.py
+python3.12 applications/external_benchmarks/relational_intelligence_demo.py --json
+```
+
+The demo uses a synthetic grid scenario with a manually declared causal
+presupposition. It distinguishes co-occurrence, explicit support, refutation,
+conflicting reports, an unavailable record and a prompt assertion; it also
+replays a separate declared notification rule. The JSON includes a countermodel,
+explicit evidence records, signed proof steps and a content hash. This is an
+illustration, not a field trial or automatic interpretation of the question.
