@@ -170,3 +170,7 @@ illustration, not a field trial or automatic interpretation of the question.
   phase hypotheses. The same generic completion planner reproduces its
   minimum in [the bridge record](completion_quantum_bridge_result.json).
   Ideal distribution queries and physical hardware shots are distinct.
+
+## 7. Relational Computing reference architecture
+
+[Comparative validation and end-to-end controller](RELATIONAL_COMPUTING.md) add named probes, ordered source records, budgets, scoped decisions, optional statistical calibration and replay. Exact majority computation matches an optimized conventional baseline; real Wine heldout evaluation loses to a conventional ID3 tree. Quantum-derived finite-shot experiments show a limited in-family query-cost tradeoff but severe model-mismatch failures. These comparisons identify the next model-adequacy gate, not general computing superiority.

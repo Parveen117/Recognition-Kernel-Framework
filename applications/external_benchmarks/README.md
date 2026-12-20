@@ -112,3 +112,5 @@ it does not supersede the measured scope of the typed proof layer.
 
 - [Recognition Completion](RECOGNITION_COMPLETION.md) — exact finite target-separation and adaptive observation planning; [code](recognition_completion.py).
 - [Raw-language automatic extraction pilot](language_extractor_methodology.md) — SICK and XNLI raw test results, including abstentions.
+
+- [Relational Computing comparative architecture](RELATIONAL_COMPUTING.md) — exact controller and receipts, real-data classical tests, calibration and finite-shot native quantum comparison.

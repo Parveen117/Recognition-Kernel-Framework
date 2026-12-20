@@ -27,6 +27,16 @@ The synthetic demonstration asks whether a feeder trip caused an outage. A quest
 
 **Automatic extraction pilot:** [SICK natural-language inference](applications/external_benchmarks/language_extractor_methodology.md), 142/142 correct decisions on 4,906 raw test pairs (2.89% coverage). All 4,764 abstentions are counted separately; the same strict automatic language adapter made no decisions on 5,010 English XNLI test pairs. The extraction gate is still far from general language capability.
 
+### Relational Computing — comparative reference architecture
+
+[Run the end-to-end controller](applications/external_benchmarks/relational_computing.py) (Python 3.12, stdlib) and inspect its [architecture, comparator methodology and claim boundaries](applications/external_benchmarks/RELATIONAL_COMPUTING.md). It combines a typed task, evidence-source policy, finite candidate model, budgeted next-observation selection, explicit uncertainty and replayable receipts.
+
+- **Exact classical majority:** 32/32 correct; 132 bit queries versus 160 full-scan queries, exactly matching the optimized conventional short-circuit baseline.
+- **Real UCI Wine heldout:** 178 chemical-analysis records. The relational adaptive planner got 152/178 correct at 3.19 feature queries/row; conventional ID3 got 162/178 at 2.64. The conventional baseline wins this comparison. Model-relative certificates do not establish population correctness.
+- **Finite-shot quantum simulation:** 8,192 in-family cases; relational mean 40.192 ideal copies versus 41.181 for balanced acquisition with the same confidence gate. Fixed-budget MLE was correct in all 8,192 simulated cases at 128 copies. Severe out-of-family failures are retained. See the [native quantum benchmark](https://github.com/Parveen117/quantum-classical-provisional/blob/master/native_relational_qc/relational_quantum_comparison_methodology.md).
+
+This is an executable bounded architecture, not a general computing, physical quantum, or accuracy advantage. See the separate empirical calibration record and the exact failure boundaries before using it.
+
 <!-- RELATIONAL_INTELLIGENCE:END -->
 
 <!-- latest-research-navigation:start -->

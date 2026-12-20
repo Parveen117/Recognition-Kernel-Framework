@@ -1,0 +1,684 @@
+{
+  "classical_majority": {
+    "all_controller_correct": true,
+    "all_optimized_conventional_correct": true,
+    "full_scan_total_cost": 160,
+    "optimized_conventional_total_cost": 132,
+    "receipt_trace_sha256": "597dc6cc4d188344ea54dd25c5095327512749fdfabae1a20a65637500c4f8b7",
+    "relational_total_cost": 132,
+    "rows": [
+      {
+        "controller": "0",
+        "conventional": "0",
+        "full_scan_cost": 5,
+        "id": "00000",
+        "optimized_conventional_cost": 3,
+        "receipt_sha256": "b28983bba456b8709b670a73f0f98705695e36395c99dfbc66ec34449677d710",
+        "spent": 3,
+        "target": "0"
+      },
+      {
+        "controller": "0",
+        "conventional": "0",
+        "full_scan_cost": 5,
+        "id": "00001",
+        "optimized_conventional_cost": 3,
+        "receipt_sha256": "b28983bba456b8709b670a73f0f98705695e36395c99dfbc66ec34449677d710",
+        "spent": 3,
+        "target": "0"
+      },
+      {
+        "controller": "0",
+        "conventional": "0",
+        "full_scan_cost": 5,
+        "id": "00010",
+        "optimized_conventional_cost": 3,
+        "receipt_sha256": "b28983bba456b8709b670a73f0f98705695e36395c99dfbc66ec34449677d710",
+        "spent": 3,
+        "target": "0"
+      },
+      {
+        "controller": "0",
+        "conventional": "0",
+        "full_scan_cost": 5,
+        "id": "00011",
+        "optimized_conventional_cost": 3,
+        "receipt_sha256": "b28983bba456b8709b670a73f0f98705695e36395c99dfbc66ec34449677d710",
+        "spent": 3,
+        "target": "0"
+      },
+      {
+        "controller": "0",
+        "conventional": "0",
+        "full_scan_cost": 5,
+        "id": "00100",
+        "optimized_conventional_cost": 4,
+        "receipt_sha256": "fb12110574485643e875f39fd566228ebb176ba505fe4dd145b04ba2f34c8186",
+        "spent": 4,
+        "target": "0"
+      },
+      {
+        "controller": "0",
+        "conventional": "0",
+        "full_scan_cost": 5,
+        "id": "00101",
+        "optimized_conventional_cost": 4,
+        "receipt_sha256": "fb12110574485643e875f39fd566228ebb176ba505fe4dd145b04ba2f34c8186",
+        "spent": 4,
+        "target": "0"
+      },
+      {
+        "controller": "0",
+        "conventional": "0",
+        "full_scan_cost": 5,
+        "id": "00110",
+        "optimized_conventional_cost": 5,
+        "receipt_sha256": "eac4419dba303bffc6d90856db4e37639878b91718713831988a7555ee9bbc34",
+        "spent": 5,
+        "target": "0"
+      },
+      {
+        "controller": "1",
+        "conventional": "1",
+        "full_scan_cost": 5,
+        "id": "00111",
+        "optimized_conventional_cost": 5,
+        "receipt_sha256": "f146c2d17492092b1498d6c9c18ebc6c4763f5e5929e6820935e85392d5899e0",
+        "spent": 5,
+        "target": "1"
+      },
+      {
+        "controller": "0",
+        "conventional": "0",
+        "full_scan_cost": 5,
+        "id": "01000",
+        "optimized_conventional_cost": 4,
+        "receipt_sha256": "73f5f996a5af32e93686b3d5436c7bfba59759ccb3d53b1e6b8bc2d59946cd42",
+        "spent": 4,
+        "target": "0"
+      },
+      {
+        "controller": "0",
+        "conventional": "0",
+        "full_scan_cost": 5,
+        "id": "01001",
+        "optimized_conventional_cost": 4,
+        "receipt_sha256": "73f5f996a5af32e93686b3d5436c7bfba59759ccb3d53b1e6b8bc2d59946cd42",
+        "spent": 4,
+        "target": "0"
+      },
+      {
+        "controller": "0",
+        "conventional": "0",
+        "full_scan_cost": 5,
+        "id": "01010",
+        "optimized_conventional_cost": 5,
+        "receipt_sha256": "add5e8f28e24f8ca0e402f7e397e720edc809d308280b72cccc00d95c8ce2925",
+        "spent": 5,
+        "target": "0"
+      },
+      {
+        "controller": "1",
+        "conventional": "1",
+        "full_scan_cost": 5,
+        "id": "01011",
+        "optimized_conventional_cost": 5,
+        "receipt_sha256": "ae302d69c3b37cba3ba4ca154686c0867f1c0b25e07323db40f4dba75e85e39e",
+        "spent": 5,
+        "target": "1"
+      },
+      {
+        "controller": "0",
+        "conventional": "0",
+        "full_scan_cost": 5,
+        "id": "01100",
+        "optimized_conventional_cost": 5,
+        "receipt_sha256": "cbcf8770ce12a9c81f3bf381c93477bf6b173db63886a54b66f79d77f2ac65b4",
+        "spent": 5,
+        "target": "0"
+      },
+      {
+        "controller": "1",
+        "conventional": "1",
+        "full_scan_cost": 5,
+        "id": "01101",
+        "optimized_conventional_cost": 5,
+        "receipt_sha256": "ca34776925024763628d03ecab9a6c1a8d519032a9c246c18355a311a16a526f",
+        "spent": 5,
+        "target": "1"
+      },
+      {
+        "controller": "1",
+        "conventional": "1",
+        "full_scan_cost": 5,
+        "id": "01110",
+        "optimized_conventional_cost": 4,
+        "receipt_sha256": "ad81bc6fef33aea0309f80358a660b68c461ddfeb1d75c521f515ac4e27c986d",
+        "spent": 4,
+        "target": "1"
+      },
+      {
+        "controller": "1",
+        "conventional": "1",
+        "full_scan_cost": 5,
+        "id": "01111",
+        "optimized_conventional_cost": 4,
+        "receipt_sha256": "ad81bc6fef33aea0309f80358a660b68c461ddfeb1d75c521f515ac4e27c986d",
+        "spent": 4,
+        "target": "1"
+      },
+      {
+        "controller": "0",
+        "conventional": "0",
+        "full_scan_cost": 5,
+        "id": "10000",
+        "optimized_conventional_cost": 4,
+        "receipt_sha256": "7ed728eb0557ccd5e9b3fd4f24fa498c4c9f031bcaca7be0cb7520164d1c9475",
+        "spent": 4,
+        "target": "0"
+      },
+      {
+        "controller": "0",
+        "conventional": "0",
+        "full_scan_cost": 5,
+        "id": "10001",
+        "optimized_conventional_cost": 4,
+        "receipt_sha256": "7ed728eb0557ccd5e9b3fd4f24fa498c4c9f031bcaca7be0cb7520164d1c9475",
+        "spent": 4,
+        "target": "0"
+      },
+      {
+        "controller": "0",
+        "conventional": "0",
+        "full_scan_cost": 5,
+        "id": "10010",
+        "optimized_conventional_cost": 5,
+        "receipt_sha256": "3f5fa010dccd13b597f6e14a65ac2b5a41928adae29e7ae09ac7ba8e075041d9",
+        "spent": 5,
+        "target": "0"
+      },
+      {
+        "controller": "1",
+        "conventional": "1",
+        "full_scan_cost": 5,
+        "id": "10011",
+        "optimized_conventional_cost": 5,
+        "receipt_sha256": "179dd2f27ccf5ec2d63debf0ea5ccbcfd34e25940e1eb2bf4bf320dbe8f2e26c",
+        "spent": 5,
+        "target": "1"
+      },
+      {
+        "controller": "0",
+        "conventional": "0",
+        "full_scan_cost": 5,
+        "id": "10100",
+        "optimized_conventional_cost": 5,
+        "receipt_sha256": "ee7e2ac2aea45fea0f6520bc0ad5cd12871e283a7428dca6cd83309f1016cdf4",
+        "spent": 5,
+        "target": "0"
+      },
+      {
+        "controller": "1",
+        "conventional": "1",
+        "full_scan_cost": 5,
+        "id": "10101",
+        "optimized_conventional_cost": 5,
+        "receipt_sha256": "7ac3af20fef7359c3f73546efa08cbd3d2c288371945b5a87ec91b124ba376b0",
+        "spent": 5,
+        "target": "1"
+      },
+      {
+        "controller": "1",
+        "conventional": "1",
+        "full_scan_cost": 5,
+        "id": "10110",
+        "optimized_conventional_cost": 4,
+        "receipt_sha256": "a3f0655b92dac710835a3973d9ee67e7cc6713c3236b52ba95320c4c7066bbb9",
+        "spent": 4,
+        "target": "1"
+      },
+      {
+        "controller": "1",
+        "conventional": "1",
+        "full_scan_cost": 5,
+        "id": "10111",
+        "optimized_conventional_cost": 4,
+        "receipt_sha256": "a3f0655b92dac710835a3973d9ee67e7cc6713c3236b52ba95320c4c7066bbb9",
+        "spent": 4,
+        "target": "1"
+      },
+      {
+        "controller": "0",
+        "conventional": "0",
+        "full_scan_cost": 5,
+        "id": "11000",
+        "optimized_conventional_cost": 5,
+        "receipt_sha256": "0fc5c84d37fba261f5c02c886a6fd3dbaead84f9b44f719f29ded9be07ecad50",
+        "spent": 5,
+        "target": "0"
+      },
+      {
+        "controller": "1",
+        "conventional": "1",
+        "full_scan_cost": 5,
+        "id": "11001",
+        "optimized_conventional_cost": 5,
+        "receipt_sha256": "5581a172a6a6703fd5649cc73bf3562b688ddf06757c5da9c1d30c2fa9e3602a",
+        "spent": 5,
+        "target": "1"
+      },
+      {
+        "controller": "1",
+        "conventional": "1",
+        "full_scan_cost": 5,
+        "id": "11010",
+        "optimized_conventional_cost": 4,
+        "receipt_sha256": "0d58bfdcba86eb1c7d68f7f5e5d1de551a94b4aea3c8ce0fff5b70f81344bffa",
+        "spent": 4,
+        "target": "1"
+      },
+      {
+        "controller": "1",
+        "conventional": "1",
+        "full_scan_cost": 5,
+        "id": "11011",
+        "optimized_conventional_cost": 4,
+        "receipt_sha256": "0d58bfdcba86eb1c7d68f7f5e5d1de551a94b4aea3c8ce0fff5b70f81344bffa",
+        "spent": 4,
+        "target": "1"
+      },
+      {
+        "controller": "1",
+        "conventional": "1",
+        "full_scan_cost": 5,
+        "id": "11100",
+        "optimized_conventional_cost": 3,
+        "receipt_sha256": "f4d8e5bd957e67a0d1d506b21d2f39b25941d3005b2f0460785ff87336346c7f",
+        "spent": 3,
+        "target": "1"
+      },
+      {
+        "controller": "1",
+        "conventional": "1",
+        "full_scan_cost": 5,
+        "id": "11101",
+        "optimized_conventional_cost": 3,
+        "receipt_sha256": "f4d8e5bd957e67a0d1d506b21d2f39b25941d3005b2f0460785ff87336346c7f",
+        "spent": 3,
+        "target": "1"
+      },
+      {
+        "controller": "1",
+        "conventional": "1",
+        "full_scan_cost": 5,
+        "id": "11110",
+        "optimized_conventional_cost": 3,
+        "receipt_sha256": "f4d8e5bd957e67a0d1d506b21d2f39b25941d3005b2f0460785ff87336346c7f",
+        "spent": 3,
+        "target": "1"
+      },
+      {
+        "controller": "1",
+        "conventional": "1",
+        "full_scan_cost": 5,
+        "id": "11111",
+        "optimized_conventional_cost": 3,
+        "receipt_sha256": "f4d8e5bd957e67a0d1d506b21d2f39b25941d3005b2f0460785ff87336346c7f",
+        "spent": 3,
+        "target": "1"
+      }
+    ],
+    "worlds": 32
+  },
+  "evidence_class": "EXACT_SYNTHETIC_COMPUTATION",
+  "quantum_model_control_task": {
+    "authorities": {
+      "X_plus_probability": [
+        "declared_fixture"
+      ],
+      "Z_p0": [
+        "declared_fixture"
+      ],
+      "repeat_Z": [
+        "declared_fixture"
+      ]
+    },
+    "budget": 4,
+    "costs": {
+      "X_plus_probability": 1,
+      "Z_p0": 1,
+      "repeat_Z": 1
+    },
+    "evidence_class": "IDEAL_DECLARED_QUANTUM_DISTRIBUTIONS",
+    "id": "phase-distribution",
+    "schema": "relational-computing-task-v1",
+    "target": "future p(0) after H",
+    "worlds": [
+      {
+        "id": "plus",
+        "readings": {
+          "X_plus_probability": "1",
+          "Z_p0": "1/2",
+          "repeat_Z": "1/2"
+        },
+        "target": "1"
+      },
+      {
+        "id": "minus",
+        "readings": {
+          "X_plus_probability": "0",
+          "Z_p0": "1/2",
+          "repeat_Z": "1/2"
+        },
+        "target": "0"
+      }
+    ]
+  },
+  "quantum_model_receipts": {
+    "conflicting": {
+      "events": [
+        {
+          "event_sha256": "8adda3ceb53649e38419d474eef443af1c06814436d444b0335be0b6192359ac",
+          "possible_values": [
+            "1/2"
+          ],
+          "previous": "fbba752ce0d1a26c9a7b7db0e2bb97d0cf627b8c3af6b22768f1b7f47e751843",
+          "probe": "Z_p0",
+          "seq": 1,
+          "source": "declared_fixture"
+        },
+        {
+          "event_sha256": "c4d6d5973a261e0cdb3e99387eb4722b3807a502033152533a03dbd228a51c23",
+          "possible_values": [
+            "0",
+            "1"
+          ],
+          "previous": "8adda3ceb53649e38419d474eef443af1c06814436d444b0335be0b6192359ac",
+          "probe": "X_plus_probability",
+          "seq": 2,
+          "source": "declared_fixture"
+        },
+        {
+          "event_sha256": "c206ac22e1d342bca0f836df3212cb02d8feefd96afa470d8d6efc74c8d77a5f",
+          "possible_values": [
+            "1"
+          ],
+          "previous": "c4d6d5973a261e0cdb3e99387eb4722b3807a502033152533a03dbd228a51c23",
+          "probe": "X_plus_probability",
+          "seq": 3,
+          "source": "declared_fixture"
+        },
+        {
+          "event_sha256": "b9a37b9a2e925c487839f9fb29f686932518e68a14bd6ca63202b0f270295be4",
+          "possible_values": [
+            "0"
+          ],
+          "previous": "c206ac22e1d342bca0f836df3212cb02d8feefd96afa470d8d6efc74c8d77a5f",
+          "probe": "X_plus_probability",
+          "seq": 4,
+          "source": "declared_fixture"
+        }
+      ],
+      "receipt_sha256": "c016380e7dab0e45c7e9dc5ff00a8e028a9f980916f90ff550b742640f3076fc",
+      "result": {
+        "commitment_scope": "DECLARED_MODEL_ONLY",
+        "compatible_worlds": [],
+        "completion": null,
+        "constraints": {
+          "X_plus_probability": [],
+          "Z_p0": [
+            "1/2"
+          ]
+        },
+        "evidence_class": "IDEAL_DECLARED_QUANTUM_DISTRIBUTIONS",
+        "head": "b9a37b9a2e925c487839f9fb29f686932518e68a14bd6ca63202b0f270295be4",
+        "next_probe": null,
+        "possible_targets": [],
+        "remaining": 0,
+        "spent": 4,
+        "status": "model_inconsistent",
+        "target_value": null,
+        "task_sha256": "cda0d194de2c51b8ffa4ff29cadfb5b0d30b89df21daf45ade3f4c61391660af"
+      },
+      "schema": "relational-computing-receipt-v1",
+      "task_sha256": "cda0d194de2c51b8ffa4ff29cadfb5b0d30b89df21daf45ade3f4c61391660af"
+    },
+    "initial": {
+      "events": [
+        {
+          "event_sha256": "8adda3ceb53649e38419d474eef443af1c06814436d444b0335be0b6192359ac",
+          "possible_values": [
+            "1/2"
+          ],
+          "previous": "fbba752ce0d1a26c9a7b7db0e2bb97d0cf627b8c3af6b22768f1b7f47e751843",
+          "probe": "Z_p0",
+          "seq": 1,
+          "source": "declared_fixture"
+        }
+      ],
+      "receipt_sha256": "b18660b279c094fc3b10b229657cbd9c04f61d9b5563b0c69fab9319da030610",
+      "result": {
+        "commitment_scope": "DECLARED_MODEL_ONLY",
+        "compatible_worlds": [
+          "minus",
+          "plus"
+        ],
+        "completion": {
+          "ambiguity_witness": [
+            "minus",
+            "plus"
+          ],
+          "certificate_sha256": "b99fa70721e077455cad85ef52eb04ab929fe46d5da8a0d2a439782a2c27959e",
+          "compatible_worlds": [
+            "minus",
+            "plus"
+          ],
+          "input_sha256": "112e6c910f80cdc8ce85ec4daec15686118c442f62cc53f16a1ec8d0209b0c51",
+          "irreducible_witness": null,
+          "minimum_adaptive": {
+            "tree": {
+              "branches": {
+                "0": {
+                  "target": "0"
+                },
+                "1": {
+                  "target": "1"
+                }
+              },
+              "probe": "X_plus_probability"
+            },
+            "worst_case_cost": 1
+          },
+          "minimum_static": {
+            "cost": 1,
+            "probes": [
+              "X_plus_probability"
+            ]
+          },
+          "possible_targets": [
+            "0",
+            "1"
+          ],
+          "status": "unresolved"
+        },
+        "constraints": {
+          "Z_p0": [
+            "1/2"
+          ]
+        },
+        "evidence_class": "IDEAL_DECLARED_QUANTUM_DISTRIBUTIONS",
+        "head": "8adda3ceb53649e38419d474eef443af1c06814436d444b0335be0b6192359ac",
+        "next_probe": "X_plus_probability",
+        "possible_targets": [
+          "0",
+          "1"
+        ],
+        "remaining": 3,
+        "spent": 1,
+        "status": "need_observation",
+        "target_value": null,
+        "task_sha256": "cda0d194de2c51b8ffa4ff29cadfb5b0d30b89df21daf45ade3f4c61391660af"
+      },
+      "schema": "relational-computing-receipt-v1",
+      "task_sha256": "cda0d194de2c51b8ffa4ff29cadfb5b0d30b89df21daf45ade3f4c61391660af"
+    },
+    "resolved": {
+      "events": [
+        {
+          "event_sha256": "8adda3ceb53649e38419d474eef443af1c06814436d444b0335be0b6192359ac",
+          "possible_values": [
+            "1/2"
+          ],
+          "previous": "fbba752ce0d1a26c9a7b7db0e2bb97d0cf627b8c3af6b22768f1b7f47e751843",
+          "probe": "Z_p0",
+          "seq": 1,
+          "source": "declared_fixture"
+        },
+        {
+          "event_sha256": "c4d6d5973a261e0cdb3e99387eb4722b3807a502033152533a03dbd228a51c23",
+          "possible_values": [
+            "0",
+            "1"
+          ],
+          "previous": "8adda3ceb53649e38419d474eef443af1c06814436d444b0335be0b6192359ac",
+          "probe": "X_plus_probability",
+          "seq": 2,
+          "source": "declared_fixture"
+        },
+        {
+          "event_sha256": "c206ac22e1d342bca0f836df3212cb02d8feefd96afa470d8d6efc74c8d77a5f",
+          "possible_values": [
+            "1"
+          ],
+          "previous": "c4d6d5973a261e0cdb3e99387eb4722b3807a502033152533a03dbd228a51c23",
+          "probe": "X_plus_probability",
+          "seq": 3,
+          "source": "declared_fixture"
+        }
+      ],
+      "receipt_sha256": "ce64a674b5ccb1824e8e082f79bb8e0c020a593bb3f472acd3b2b35988a9d18e",
+      "result": {
+        "commitment_scope": "DECLARED_MODEL_ONLY",
+        "compatible_worlds": [
+          "plus"
+        ],
+        "completion": null,
+        "constraints": {
+          "X_plus_probability": [
+            "1"
+          ],
+          "Z_p0": [
+            "1/2"
+          ]
+        },
+        "evidence_class": "IDEAL_DECLARED_QUANTUM_DISTRIBUTIONS",
+        "head": "c206ac22e1d342bca0f836df3212cb02d8feefd96afa470d8d6efc74c8d77a5f",
+        "next_probe": null,
+        "possible_targets": [
+          "1"
+        ],
+        "remaining": 1,
+        "spent": 3,
+        "status": "resolved_scoped",
+        "target_value": "1",
+        "task_sha256": "cda0d194de2c51b8ffa4ff29cadfb5b0d30b89df21daf45ade3f4c61391660af"
+      },
+      "schema": "relational-computing-receipt-v1",
+      "task_sha256": "cda0d194de2c51b8ffa4ff29cadfb5b0d30b89df21daf45ade3f4c61391660af"
+    },
+    "uncertain": {
+      "events": [
+        {
+          "event_sha256": "8adda3ceb53649e38419d474eef443af1c06814436d444b0335be0b6192359ac",
+          "possible_values": [
+            "1/2"
+          ],
+          "previous": "fbba752ce0d1a26c9a7b7db0e2bb97d0cf627b8c3af6b22768f1b7f47e751843",
+          "probe": "Z_p0",
+          "seq": 1,
+          "source": "declared_fixture"
+        },
+        {
+          "event_sha256": "c4d6d5973a261e0cdb3e99387eb4722b3807a502033152533a03dbd228a51c23",
+          "possible_values": [
+            "0",
+            "1"
+          ],
+          "previous": "8adda3ceb53649e38419d474eef443af1c06814436d444b0335be0b6192359ac",
+          "probe": "X_plus_probability",
+          "seq": 2,
+          "source": "declared_fixture"
+        }
+      ],
+      "receipt_sha256": "2016a3ca5153df4464473de110b813fb12f18615b566fc34ca99e909c8a4be89",
+      "result": {
+        "commitment_scope": "DECLARED_MODEL_ONLY",
+        "compatible_worlds": [
+          "minus",
+          "plus"
+        ],
+        "completion": {
+          "ambiguity_witness": [
+            "minus",
+            "plus"
+          ],
+          "certificate_sha256": "b99fa70721e077455cad85ef52eb04ab929fe46d5da8a0d2a439782a2c27959e",
+          "compatible_worlds": [
+            "minus",
+            "plus"
+          ],
+          "input_sha256": "112e6c910f80cdc8ce85ec4daec15686118c442f62cc53f16a1ec8d0209b0c51",
+          "irreducible_witness": null,
+          "minimum_adaptive": {
+            "tree": {
+              "branches": {
+                "0": {
+                  "target": "0"
+                },
+                "1": {
+                  "target": "1"
+                }
+              },
+              "probe": "X_plus_probability"
+            },
+            "worst_case_cost": 1
+          },
+          "minimum_static": {
+            "cost": 1,
+            "probes": [
+              "X_plus_probability"
+            ]
+          },
+          "possible_targets": [
+            "0",
+            "1"
+          ],
+          "status": "unresolved"
+        },
+        "constraints": {
+          "X_plus_probability": [
+            "0",
+            "1"
+          ],
+          "Z_p0": [
+            "1/2"
+          ]
+        },
+        "evidence_class": "IDEAL_DECLARED_QUANTUM_DISTRIBUTIONS",
+        "head": "c4d6d5973a261e0cdb3e99387eb4722b3807a502033152533a03dbd228a51c23",
+        "next_probe": "X_plus_probability",
+        "possible_targets": [
+          "0",
+          "1"
+        ],
+        "remaining": 2,
+        "spent": 2,
+        "status": "need_observation",
+        "target_value": null,
+        "task_sha256": "cda0d194de2c51b8ffa4ff29cadfb5b0d30b89df21daf45ade3f4c61391660af"
+      },
+      "schema": "relational-computing-receipt-v1",
+      "task_sha256": "cda0d194de2c51b8ffa4ff29cadfb5b0d30b89df21daf45ade3f4c61391660af"
+    }
+  }
+}

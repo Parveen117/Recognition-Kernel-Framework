@@ -1,0 +1,1311 @@
+{
+  "alpha": "1/10",
+  "dataset_sha256": "6be6b1203f3d51df0b553a70e57b8a723cd405683958204f96d23d7cd6aea659",
+  "features": 13,
+  "results": {
+    "conventional_logistic": {
+      "calibration": {
+        "alpha": "1/10",
+        "n": 36,
+        "rank": 34,
+        "score_threshold": "208403/500000",
+        "sha256": "2f431e8063900c8fbd39433901b1ca211516754b65e18f565db761263c20a6da",
+        "sorted_scores": [
+          "871/1000000",
+          "937/1000000",
+          "237/250000",
+          "897/500000",
+          "2381/1000000",
+          "3967/1000000",
+          "4761/1000000",
+          "1191/200000",
+          "469/62500",
+          "12743/1000000",
+          "3139/200000",
+          "9267/500000",
+          "9371/500000",
+          "2427/125000",
+          "6629/250000",
+          "1973/62500",
+          "673/20000",
+          "42317/1000000",
+          "47147/1000000",
+          "431/8000",
+          "17157/250000",
+          "70861/1000000",
+          "39437/500000",
+          "88059/1000000",
+          "89723/1000000",
+          "9689/100000",
+          "25019/200000",
+          "40831/250000",
+          "9757/50000",
+          "47371/200000",
+          "7579/31250",
+          "133953/500000",
+          "410969/1000000",
+          "208403/500000",
+          "115437/250000",
+          "194407/250000"
+        ]
+      },
+      "empty": 2,
+      "heldout_n": 36,
+      "label_set_covered": 34,
+      "records": [
+        {
+          "candidate_labels": [
+            "1"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "1",
+          "id": 22,
+          "scores": {
+            "1": "4603/125000",
+            "2": "481619/500000",
+            "3": "499969/500000"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "1"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "1",
+          "id": 41,
+          "scores": {
+            "1": "218883/1000000",
+            "2": "799189/1000000",
+            "3": "981929/1000000"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "3"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "3",
+          "id": 169,
+          "scores": {
+            "1": "997073/1000000",
+            "2": "498471/500000",
+            "3": "1197/200000"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "1"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "1",
+          "id": 4,
+          "scores": {
+            "1": "361499/1000000",
+            "2": "655931/1000000",
+            "3": "982569/1000000"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "3"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "3",
+          "id": 147,
+          "scores": {
+            "1": "249613/250000",
+            "2": "998857/1000000",
+            "3": "673/250000"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "3"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "3",
+          "id": 150,
+          "scores": {
+            "1": "485489/500000",
+            "2": "19709/20000",
+            "3": "10893/250000"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "2"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "2",
+          "id": 104,
+          "scores": {
+            "1": "983889/1000000",
+            "2": "17983/1000000",
+            "3": "998129/1000000"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "2"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "2",
+          "id": 113,
+          "scores": {
+            "1": "998769/1000000",
+            "2": "303/200000",
+            "3": "999717/1000000"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "3"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "3",
+          "id": 171,
+          "scores": {
+            "1": "249217/250000",
+            "2": "3057/3125",
+            "3": "6223/250000"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "2"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "2",
+          "id": 114,
+          "scores": {
+            "1": "995891/1000000",
+            "2": "3737/500000",
+            "3": "199327/200000"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "3"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "3",
+          "id": 165,
+          "scores": {
+            "1": "498653/500000",
+            "2": "980841/1000000",
+            "3": "21853/1000000"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "2"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "2",
+          "id": 99,
+          "scores": {
+            "1": "495631/500000",
+            "2": "1751/200000",
+            "3": "999983/1000000"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "2"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "2",
+          "id": 112,
+          "scores": {
+            "1": "445521/500000",
+            "2": "153833/1000000",
+            "3": "7641/8000"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "2"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "2",
+          "id": 94,
+          "scores": {
+            "1": "497891/500000",
+            "2": "2373/500000",
+            "3": "62467/62500"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "1"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "1",
+          "id": 54,
+          "scores": {
+            "1": "1811/1000000",
+            "2": "998557/1000000",
+            "3": "62477/62500"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "2"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "2",
+          "id": 127,
+          "scores": {
+            "1": "249357/250000",
+            "2": "337/50000",
+            "3": "124479/125000"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "3",
+          "id": 143,
+          "scores": {
+            "1": "240991/250000",
+            "2": "606393/1000000",
+            "3": "429643/1000000"
+          },
+          "status": "statistical_empty"
+        },
+        {
+          "candidate_labels": [
+            "2"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "2",
+          "id": 128,
+          "scores": {
+            "1": "19991/20000",
+            "2": "651/1000000",
+            "3": "999799/1000000"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "2"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "2",
+          "id": 66,
+          "scores": {
+            "1": "225543/250000",
+            "2": "48921/500000",
+            "3": "499993/500000"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "2",
+          "id": 118,
+          "scores": {
+            "1": "995933/1000000",
+            "2": "233787/500000",
+            "3": "536493/1000000"
+          },
+          "status": "statistical_empty"
+        },
+        {
+          "candidate_labels": [
+            "2"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "2",
+          "id": 107,
+          "scores": {
+            "1": "994103/1000000",
+            "2": "1081/100000",
+            "3": "995087/1000000"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "3"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "3",
+          "id": 177,
+          "scores": {
+            "1": "994327/1000000",
+            "2": "992637/1000000",
+            "3": "3259/250000"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "3"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "3",
+          "id": 146,
+          "scores": {
+            "1": "993989/1000000",
+            "2": "87827/100000",
+            "3": "63871/500000"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "1"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "1",
+          "id": 1,
+          "scores": {
+            "1": "56297/1000000",
+            "2": "472929/500000",
+            "3": "249461/250000"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "1"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "1",
+          "id": 28,
+          "scores": {
+            "1": "117/20000",
+            "2": "39769/40000",
+            "3": "249981/250000"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "1"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "1",
+          "id": 23,
+          "scores": {
+            "1": "45881/1000000",
+            "2": "477807/500000",
+            "3": "199701/200000"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "1"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "1",
+          "id": 15,
+          "scores": {
+            "1": "237/250000",
+            "2": "499609/500000",
+            "3": "499917/500000"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "1"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "1",
+          "id": 6,
+          "scores": {
+            "1": "1357/250000",
+            "2": "19911/20000",
+            "3": "499511/500000"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "1"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "1",
+          "id": 32,
+          "scores": {
+            "1": "9103/1000000",
+            "2": "990969/1000000",
+            "3": "124991/125000"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "2"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "2",
+          "id": 84,
+          "scores": {
+            "1": "487173/500000",
+            "2": "27783/1000000",
+            "3": "997871/1000000"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "2"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "2",
+          "id": 102,
+          "scores": {
+            "1": "991957/1000000",
+            "2": "12523/250000",
+            "3": "19159/20000"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "3"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "3",
+          "id": 163,
+          "scores": {
+            "1": "198583/200000",
+            "2": "489601/500000",
+            "3": "27883/1000000"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "3"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "3",
+          "id": 172,
+          "scores": {
+            "1": "988903/1000000",
+            "2": "499651/500000",
+            "3": "2359/200000"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "1"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "1",
+          "id": 36,
+          "scores": {
+            "1": "22463/1000000",
+            "2": "489377/500000",
+            "3": "998783/1000000"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "2"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "2",
+          "id": 105,
+          "scores": {
+            "1": "496473/500000",
+            "2": "18763/500000",
+            "3": "121191/125000"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "1"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "1",
+          "id": 44,
+          "scores": {
+            "1": "3177/62500",
+            "2": "474671/500000",
+            "3": "499913/500000"
+          },
+          "status": "statistical_singleton"
+        }
+      ],
+      "singleton": 34,
+      "singleton_correct": 34,
+      "total_set_size": 34,
+      "trace_sha256": "db82fcd669a1a172d0bc29025bb84f87cbfe0e79b8091a068f0da6ff9dd9732e"
+    },
+    "relational_nearest_signature_margin": {
+      "calibration": {
+        "alpha": "1/10",
+        "n": 36,
+        "rank": 34,
+        "score_threshold": "0",
+        "sha256": "f86d5589399e9ffbd8bec5d995310e7578b1b0a4d35b4f54c332425b3942ce0b",
+        "sorted_scores": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "1"
+        ]
+      },
+      "empty": 0,
+      "heldout_n": 36,
+      "label_set_covered": 35,
+      "records": [
+        {
+          "candidate_labels": [
+            "1"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "1",
+          "id": 22,
+          "scores": {
+            "1": "0",
+            "2": "2",
+            "3": "6"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "1",
+            "2"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "1",
+          "id": 41,
+          "scores": {
+            "1": "0",
+            "2": "0",
+            "3": "2"
+          },
+          "status": "statistical_ambiguity"
+        },
+        {
+          "candidate_labels": [
+            "3"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "3",
+          "id": 169,
+          "scores": {
+            "1": "5",
+            "2": "4",
+            "3": "0"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "1"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "1",
+          "id": 4,
+          "scores": {
+            "1": "0",
+            "2": "2",
+            "3": "2"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "3"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "3",
+          "id": 147,
+          "scores": {
+            "1": "6",
+            "2": "3",
+            "3": "0"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "3"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "3",
+          "id": 150,
+          "scores": {
+            "1": "4",
+            "2": "4",
+            "3": "0"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "2"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "2",
+          "id": 104,
+          "scores": {
+            "1": "5",
+            "2": "0",
+            "3": "6"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "2"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "2",
+          "id": 113,
+          "scores": {
+            "1": "4",
+            "2": "0",
+            "3": "5"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "3"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "3",
+          "id": 171,
+          "scores": {
+            "1": "6",
+            "2": "2",
+            "3": "0"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "2"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "2",
+          "id": 114,
+          "scores": {
+            "1": "5",
+            "2": "0",
+            "3": "4"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "3"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "3",
+          "id": 165,
+          "scores": {
+            "1": "7",
+            "2": "3",
+            "3": "0"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "2"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "2",
+          "id": 99,
+          "scores": {
+            "1": "1",
+            "2": "0",
+            "3": "4"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "2"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "2",
+          "id": 112,
+          "scores": {
+            "1": "4",
+            "2": "0",
+            "3": "1"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "2"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "2",
+          "id": 94,
+          "scores": {
+            "1": "1",
+            "2": "0",
+            "3": "3"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "1"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "1",
+          "id": 54,
+          "scores": {
+            "1": "0",
+            "2": "4",
+            "3": "6"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "2"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "2",
+          "id": 127,
+          "scores": {
+            "1": "4",
+            "2": "0",
+            "3": "4"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "3"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "3",
+          "id": 143,
+          "scores": {
+            "1": "4",
+            "2": "2",
+            "3": "0"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "2"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "2",
+          "id": 128,
+          "scores": {
+            "1": "5",
+            "2": "0",
+            "3": "4"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "2"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "2",
+          "id": 66,
+          "scores": {
+            "1": "1",
+            "2": "0",
+            "3": "5"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "3"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "2",
+          "id": 118,
+          "scores": {
+            "1": "6",
+            "2": "1",
+            "3": "0"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "2"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "2",
+          "id": 107,
+          "scores": {
+            "1": "5",
+            "2": "0",
+            "3": "3"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "3"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "3",
+          "id": 177,
+          "scores": {
+            "1": "6",
+            "2": "3",
+            "3": "0"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "3"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "3",
+          "id": 146,
+          "scores": {
+            "1": "3",
+            "2": "3",
+            "3": "0"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "1"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "1",
+          "id": 1,
+          "scores": {
+            "1": "0",
+            "2": "3",
+            "3": "4"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "1"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "1",
+          "id": 28,
+          "scores": {
+            "1": "0",
+            "2": "1",
+            "3": "4"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "1"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "1",
+          "id": 23,
+          "scores": {
+            "1": "0",
+            "2": "3",
+            "3": "7"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "1"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "1",
+          "id": 15,
+          "scores": {
+            "1": "0",
+            "2": "5",
+            "3": "6"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "1"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "1",
+          "id": 6,
+          "scores": {
+            "1": "0",
+            "2": "4",
+            "3": "6"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "1"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "1",
+          "id": 32,
+          "scores": {
+            "1": "0",
+            "2": "5",
+            "3": "7"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "1",
+            "2"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "2",
+          "id": 84,
+          "scores": {
+            "1": "0",
+            "2": "0",
+            "3": "3"
+          },
+          "status": "statistical_ambiguity"
+        },
+        {
+          "candidate_labels": [
+            "2"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "2",
+          "id": 102,
+          "scores": {
+            "1": "4",
+            "2": "0",
+            "3": "4"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "3"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "3",
+          "id": 163,
+          "scores": {
+            "1": "4",
+            "2": "4",
+            "3": "0"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "3"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "3",
+          "id": 172,
+          "scores": {
+            "1": "6",
+            "2": "6",
+            "3": "0"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "1"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "1",
+          "id": 36,
+          "scores": {
+            "1": "0",
+            "2": "2",
+            "3": "4"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "2"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "2",
+          "id": 105,
+          "scores": {
+            "1": "6",
+            "2": "0",
+            "3": "2"
+          },
+          "status": "statistical_singleton"
+        },
+        {
+          "candidate_labels": [
+            "1"
+          ],
+          "commitment_scope": "EXCHANGEABILITY_CONDITIONAL_MARGINAL_COVERAGE_ONLY",
+          "gold": "1",
+          "id": 44,
+          "scores": {
+            "1": "0",
+            "2": "1",
+            "3": "6"
+          },
+          "status": "statistical_singleton"
+        }
+      ],
+      "singleton": 34,
+      "singleton_correct": 33,
+      "total_set_size": 38,
+      "trace_sha256": "83fd5f0bac32124aac2f1feb528a4e0aa7111fe0b20cbd220e71106bdb59b101"
+    }
+  },
+  "split": {
+    "calibration": [
+      53,
+      17,
+      142,
+      59,
+      136,
+      0,
+      130,
+      122,
+      40,
+      141,
+      21,
+      129,
+      49,
+      74,
+      88,
+      78,
+      33,
+      152,
+      8,
+      81,
+      109,
+      145,
+      38,
+      60,
+      121,
+      24,
+      93,
+      103,
+      158,
+      98,
+      140,
+      159,
+      43,
+      87,
+      5,
+      153
+    ],
+    "test": [
+      22,
+      41,
+      169,
+      4,
+      147,
+      150,
+      104,
+      113,
+      171,
+      114,
+      165,
+      99,
+      112,
+      94,
+      54,
+      127,
+      143,
+      128,
+      66,
+      118,
+      107,
+      177,
+      146,
+      1,
+      28,
+      23,
+      15,
+      6,
+      32,
+      84,
+      102,
+      163,
+      172,
+      36,
+      105,
+      44
+    ],
+    "train": [
+      110,
+      35,
+      111,
+      133,
+      48,
+      12,
+      96,
+      51,
+      46,
+      162,
+      168,
+      13,
+      131,
+      75,
+      123,
+      57,
+      106,
+      89,
+      30,
+      164,
+      70,
+      71,
+      137,
+      100,
+      175,
+      97,
+      50,
+      52,
+      80,
+      34,
+      19,
+      83,
+      20,
+      2,
+      64,
+      69,
+      154,
+      170,
+      132,
+      151,
+      62,
+      120,
+      166,
+      11,
+      16,
+      156,
+      47,
+      117,
+      139,
+      124,
+      25,
+      29,
+      148,
+      126,
+      79,
+      138,
+      90,
+      67,
+      10,
+      77,
+      119,
+      101,
+      157,
+      174,
+      39,
+      82,
+      160,
+      85,
+      31,
+      63,
+      7,
+      55,
+      61,
+      173,
+      14,
+      144,
+      42,
+      18,
+      27,
+      86,
+      73,
+      37,
+      116,
+      155,
+      115,
+      161,
+      65,
+      95,
+      92,
+      45,
+      91,
+      9,
+      58,
+      176,
+      125,
+      68,
+      135,
+      72,
+      56,
+      3,
+      108,
+      167,
+      76,
+      26,
+      149,
+      134
+    ]
+  }
+}
