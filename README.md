@@ -1,5 +1,7 @@
 # Recognition Kernel Framework
 
+**Start with [Relational Science — science you can execute and challenge](RELATIONAL_SCIENCE.md).** A research claim carries its assumptions, a runnable verifier, a replayable record and a possible falsifier. The guide begins with the concrete IEL history-collision experiment, then follows the same recognition question through AI, mathematical proof, quantum models, thermodynamics, language and real-data applications. Each kind of evidence has its own scope.
+
 <!-- RELATIONAL_INTELLIGENCE:START -->
 ## Flagship research: Relational Intelligence — recognition before commitment
 

@@ -1,5 +1,7 @@
 # Latest verified and falsifiable research results — 20 December 2026
 
+**Start with [Relational Science — science you can execute and challenge](RELATIONAL_SCIENCE.md).** A research claim carries its assumptions, a runnable verifier, a replayable record and a possible falsifier. The guide begins with the concrete IEL history-collision experiment, then follows the same recognition question through AI, mathematical proof, quantum models, thermodynamics, language and real-data applications. Each kind of evidence has its own scope.
+
 **The central question: what if the answer is correct inside the wrong model?** Relational Intelligence and Relational Computing retain competing explanations, distinguish missing observations from missing models, and ask which additional measurement can separate them. Today's thermodynamics work develops a complementary question: which independently calibrated physical readouts could distinguish rival observer/coupling models?
 
 This is the shared human- and AI-reader entry point, not a replacement for the source repositories. Evidence types below are deliberately distinct. Links to results are pinned to evidence-bearing commits, while [the public repository map](PUBLIC_REPOSITORY_MAP.md) and [AI research guide](AI_RESEARCH_GUIDE.md) provide current navigation. Record actual checkout revisions; do not treat older clones or archives as current.
