@@ -1,0 +1,629 @@
+{
+  "bert_sha256": "47b1810f2462929e16ad9404bde964b2cafc23b76144e03cc5df69dc49e8edc9",
+  "counts": {
+    "admitted": 14355,
+    "bert_correct_all": 16439,
+    "bert_correct_covered": 15824,
+    "correct": 28556,
+    "covered": 28799,
+    "covered_gold_entails": 14598,
+    "false_admissions": 0,
+    "gold_entails": 15000,
+    "missed_entailments": 243,
+    "total": 30000
+  },
+  "dataset_sha256": "c55b62feef9913070e88f38938dc2492018c945ac81f70139346472494124e79",
+  "error_examples": [
+    [
+      "ex25000",
+      "ce_embedded_under_since",
+      "Before the presidents ran , the tourist shouted .",
+      "The presidents ran .",
+      true,
+      false
+    ],
+    [
+      "ex25011",
+      "ce_embedded_under_since",
+      "Before the senator waited , the scientist performed .",
+      "The senator waited .",
+      true,
+      false
+    ],
+    [
+      "ex25034",
+      "ce_embedded_under_since",
+      "Before the judges advised the actor , the student mentioned the senators .",
+      "The judges advised the actor .",
+      true,
+      false
+    ],
+    [
+      "ex25049",
+      "ce_embedded_under_since",
+      "Before the senator avoided the authors , the judges arrived .",
+      "The senator avoided the authors .",
+      true,
+      false
+    ],
+    [
+      "ex25052",
+      "ce_embedded_under_since",
+      "Before the judges resigned , the scientists encouraged the manager .",
+      "The judges resigned .",
+      true,
+      false
+    ],
+    [
+      "ex25053",
+      "ce_embedded_under_since",
+      "Before the banker resigned , the lawyers waited .",
+      "The banker resigned .",
+      true,
+      false
+    ],
+    [
+      "ex25061",
+      "ce_embedded_under_since",
+      "Before the students avoided the manager , the artist called the author .",
+      "The students avoided the manager .",
+      true,
+      false
+    ],
+    [
+      "ex25064",
+      "ce_embedded_under_since",
+      "Before the scientist supported the tourists , the actor waited .",
+      "The scientist supported the tourists .",
+      true,
+      false
+    ],
+    [
+      "ex25065",
+      "ce_embedded_under_since",
+      "Before the professors supported the student , the bankers performed .",
+      "The professors supported the student .",
+      true,
+      false
+    ],
+    [
+      "ex25071",
+      "ce_embedded_under_since",
+      "Before the presidents supported the athletes , the managers danced .",
+      "The presidents supported the athletes .",
+      true,
+      false
+    ],
+    [
+      "ex25074",
+      "ce_embedded_under_since",
+      "Before the doctor mentioned the actors , the professor ran .",
+      "The doctor mentioned the actors .",
+      true,
+      false
+    ],
+    [
+      "ex25086",
+      "ce_embedded_under_since",
+      "Before the presidents encouraged the actor , the tourist contacted the students .",
+      "The presidents encouraged the actor .",
+      true,
+      false
+    ],
+    [
+      "ex25100",
+      "ce_embedded_under_since",
+      "Before the scientist arrived , the manager contacted the presidents .",
+      "The scientist arrived .",
+      true,
+      false
+    ],
+    [
+      "ex25102",
+      "ce_embedded_under_since",
+      "Before the lawyer admired the artists , the managers contacted the presidents .",
+      "The lawyer admired the artists .",
+      true,
+      false
+    ],
+    [
+      "ex25107",
+      "ce_embedded_under_since",
+      "Before the actors stopped the authors , the artists ran .",
+      "The actors stopped the authors .",
+      true,
+      false
+    ],
+    [
+      "ex25114",
+      "ce_embedded_under_since",
+      "Before the actors recommended the scientist , the presidents resigned .",
+      "The actors recommended the scientist .",
+      true,
+      false
+    ],
+    [
+      "ex25132",
+      "ce_embedded_under_since",
+      "Before the managers saw the senator , the bankers encouraged the scientist .",
+      "The managers saw the senator .",
+      true,
+      false
+    ],
+    [
+      "ex25136",
+      "ce_embedded_under_since",
+      "Before the lawyer shouted , the manager supported the student .",
+      "The lawyer shouted .",
+      true,
+      false
+    ],
+    [
+      "ex25158",
+      "ce_embedded_under_since",
+      "Before the managers stopped the doctors , the senators slept .",
+      "The managers stopped the doctors .",
+      true,
+      false
+    ],
+    [
+      "ex25161",
+      "ce_embedded_under_since",
+      "Before the student advised the athletes , the banker admired the artist .",
+      "The student advised the athletes .",
+      true,
+      false
+    ],
+    [
+      "ex25163",
+      "ce_embedded_under_since",
+      "Before the managers ran , the student stopped the athletes .",
+      "The managers ran .",
+      true,
+      false
+    ],
+    [
+      "ex25164",
+      "ce_embedded_under_since",
+      "Before the tourists thanked the bankers , the senator called the doctors .",
+      "The tourists thanked the bankers .",
+      true,
+      false
+    ],
+    [
+      "ex25169",
+      "ce_embedded_under_since",
+      "Before the secretaries slept , the actors encouraged the managers .",
+      "The secretaries slept .",
+      true,
+      false
+    ],
+    [
+      "ex25170",
+      "ce_embedded_under_since",
+      "Before the author arrived , the artist slept .",
+      "The author arrived .",
+      true,
+      false
+    ],
+    [
+      "ex25171",
+      "ce_embedded_under_since",
+      "Before the president contacted the doctors , the athletes believed the professors .",
+      "The president contacted the doctors .",
+      true,
+      false
+    ],
+    [
+      "ex25174",
+      "ce_embedded_under_since",
+      "Before the authors advised the senators , the judge arrived .",
+      "The authors advised the senators .",
+      true,
+      false
+    ],
+    [
+      "ex25178",
+      "ce_embedded_under_since",
+      "Before the president believed the secretary , the scientists contacted the actors .",
+      "The president believed the secretary .",
+      true,
+      false
+    ],
+    [
+      "ex25187",
+      "ce_embedded_under_since",
+      "Before the scientist admired the author , the athlete introduced the student .",
+      "The scientist admired the author .",
+      true,
+      false
+    ],
+    [
+      "ex25205",
+      "ce_embedded_under_since",
+      "Before the actors saw the president , the banker stopped the tourists .",
+      "The actors saw the president .",
+      true,
+      false
+    ],
+    [
+      "ex25207",
+      "ce_embedded_under_since",
+      "Before the actors avoided the managers , the student shouted .",
+      "The actors avoided the managers .",
+      true,
+      false
+    ]
+  ],
+  "skips": {
+    "not a terminal": 13,
+    "sentence shape ('PP', 'S')": 286,
+    "subordinate marker": 346,
+    "subordinator": 131,
+    "surface mismatch": 100,
+    "unclassified embedding verb": 325
+  },
+  "subcases": {
+    "ce_adverb": {
+      "admitted": 714,
+      "bert_correct_all": 1000,
+      "bert_correct_covered": 714,
+      "correct": 714,
+      "covered": 714,
+      "covered_gold_entails": 714,
+      "false_admissions": 0,
+      "gold_entails": 1000,
+      "missed_entailments": 0,
+      "total": 1000
+    },
+    "ce_after_since_clause": {
+      "admitted": 778,
+      "bert_correct_all": 1000,
+      "bert_correct_covered": 897,
+      "correct": 778,
+      "covered": 897,
+      "covered_gold_entails": 897,
+      "false_admissions": 0,
+      "gold_entails": 1000,
+      "missed_entailments": 119,
+      "total": 1000
+    },
+    "ce_conjunction": {
+      "admitted": 1000,
+      "bert_correct_all": 1000,
+      "bert_correct_covered": 1000,
+      "correct": 1000,
+      "covered": 1000,
+      "covered_gold_entails": 1000,
+      "false_admissions": 0,
+      "gold_entails": 1000,
+      "missed_entailments": 0,
+      "total": 1000
+    },
+    "ce_embedded_under_since": {
+      "admitted": 876,
+      "bert_correct_all": 931,
+      "bert_correct_covered": 931,
+      "correct": 876,
+      "covered": 1000,
+      "covered_gold_entails": 1000,
+      "false_admissions": 0,
+      "gold_entails": 1000,
+      "missed_entailments": 124,
+      "total": 1000
+    },
+    "ce_embedded_under_verb": {
+      "admitted": 1000,
+      "bert_correct_all": 991,
+      "bert_correct_covered": 991,
+      "correct": 1000,
+      "covered": 1000,
+      "covered_gold_entails": 1000,
+      "false_admissions": 0,
+      "gold_entails": 1000,
+      "missed_entailments": 0,
+      "total": 1000
+    },
+    "cn_adverb": {
+      "admitted": 0,
+      "bert_correct_all": 77,
+      "bert_correct_covered": 77,
+      "correct": 1000,
+      "covered": 1000,
+      "covered_gold_entails": 0,
+      "false_admissions": 0,
+      "gold_entails": 0,
+      "missed_entailments": 0,
+      "total": 1000
+    },
+    "cn_after_if_clause": {
+      "admitted": 0,
+      "bert_correct_all": 2,
+      "bert_correct_covered": 2,
+      "correct": 1000,
+      "covered": 1000,
+      "covered_gold_entails": 0,
+      "false_admissions": 0,
+      "gold_entails": 0,
+      "missed_entailments": 0,
+      "total": 1000
+    },
+    "cn_disjunction": {
+      "admitted": 0,
+      "bert_correct_all": 12,
+      "bert_correct_covered": 12,
+      "correct": 1000,
+      "covered": 1000,
+      "covered_gold_entails": 0,
+      "false_admissions": 0,
+      "gold_entails": 0,
+      "missed_entailments": 0,
+      "total": 1000
+    },
+    "cn_embedded_under_if": {
+      "admitted": 0,
+      "bert_correct_all": 499,
+      "bert_correct_covered": 332,
+      "correct": 757,
+      "covered": 757,
+      "covered_gold_entails": 0,
+      "false_admissions": 0,
+      "gold_entails": 0,
+      "missed_entailments": 0,
+      "total": 1000
+    },
+    "cn_embedded_under_verb": {
+      "admitted": 0,
+      "bert_correct_all": 216,
+      "bert_correct_covered": 216,
+      "correct": 1000,
+      "covered": 1000,
+      "covered_gold_entails": 0,
+      "false_admissions": 0,
+      "gold_entails": 0,
+      "missed_entailments": 0,
+      "total": 1000
+    },
+    "le_around_prepositional_phrase": {
+      "admitted": 1000,
+      "bert_correct_all": 995,
+      "bert_correct_covered": 995,
+      "correct": 1000,
+      "covered": 1000,
+      "covered_gold_entails": 1000,
+      "false_admissions": 0,
+      "gold_entails": 1000,
+      "missed_entailments": 0,
+      "total": 1000
+    },
+    "le_around_relative_clause": {
+      "admitted": 1000,
+      "bert_correct_all": 993,
+      "bert_correct_covered": 993,
+      "correct": 1000,
+      "covered": 1000,
+      "covered_gold_entails": 1000,
+      "false_admissions": 0,
+      "gold_entails": 1000,
+      "missed_entailments": 0,
+      "total": 1000
+    },
+    "le_conjunction": {
+      "admitted": 1000,
+      "bert_correct_all": 765,
+      "bert_correct_covered": 765,
+      "correct": 1000,
+      "covered": 1000,
+      "covered_gold_entails": 1000,
+      "false_admissions": 0,
+      "gold_entails": 1000,
+      "missed_entailments": 0,
+      "total": 1000
+    },
+    "le_passive": {
+      "admitted": 1000,
+      "bert_correct_all": 1000,
+      "bert_correct_covered": 1000,
+      "correct": 1000,
+      "covered": 1000,
+      "covered_gold_entails": 1000,
+      "false_admissions": 0,
+      "gold_entails": 1000,
+      "missed_entailments": 0,
+      "total": 1000
+    },
+    "le_relative_clause": {
+      "admitted": 1000,
+      "bert_correct_all": 979,
+      "bert_correct_covered": 979,
+      "correct": 1000,
+      "covered": 1000,
+      "covered_gold_entails": 1000,
+      "false_admissions": 0,
+      "gold_entails": 1000,
+      "missed_entailments": 0,
+      "total": 1000
+    },
+    "ln_conjunction": {
+      "admitted": 0,
+      "bert_correct_all": 392,
+      "bert_correct_covered": 392,
+      "correct": 1000,
+      "covered": 1000,
+      "covered_gold_entails": 0,
+      "false_admissions": 0,
+      "gold_entails": 0,
+      "missed_entailments": 0,
+      "total": 1000
+    },
+    "ln_passive": {
+      "admitted": 0,
+      "bert_correct_all": 0,
+      "bert_correct_covered": 0,
+      "correct": 1000,
+      "covered": 1000,
+      "covered_gold_entails": 0,
+      "false_admissions": 0,
+      "gold_entails": 0,
+      "missed_entailments": 0,
+      "total": 1000
+    },
+    "ln_preposition": {
+      "admitted": 0,
+      "bert_correct_all": 246,
+      "bert_correct_covered": 246,
+      "correct": 1000,
+      "covered": 1000,
+      "covered_gold_entails": 0,
+      "false_admissions": 0,
+      "gold_entails": 0,
+      "missed_entailments": 0,
+      "total": 1000
+    },
+    "ln_relative_clause": {
+      "admitted": 0,
+      "bert_correct_all": 181,
+      "bert_correct_covered": 152,
+      "correct": 900,
+      "covered": 900,
+      "covered_gold_entails": 0,
+      "false_admissions": 0,
+      "gold_entails": 0,
+      "missed_entailments": 0,
+      "total": 1000
+    },
+    "ln_subject/object_swap": {
+      "admitted": 0,
+      "bert_correct_all": 1,
+      "bert_correct_covered": 1,
+      "correct": 1000,
+      "covered": 1000,
+      "covered_gold_entails": 0,
+      "false_admissions": 0,
+      "gold_entails": 0,
+      "missed_entailments": 0,
+      "total": 1000
+    },
+    "se_PP_on_obj": {
+      "admitted": 1000,
+      "bert_correct_all": 999,
+      "bert_correct_covered": 999,
+      "correct": 1000,
+      "covered": 1000,
+      "covered_gold_entails": 1000,
+      "false_admissions": 0,
+      "gold_entails": 1000,
+      "missed_entailments": 0,
+      "total": 1000
+    },
+    "se_adjective": {
+      "admitted": 1000,
+      "bert_correct_all": 1000,
+      "bert_correct_covered": 1000,
+      "correct": 1000,
+      "covered": 1000,
+      "covered_gold_entails": 1000,
+      "false_admissions": 0,
+      "gold_entails": 1000,
+      "missed_entailments": 0,
+      "total": 1000
+    },
+    "se_conjunction": {
+      "admitted": 1000,
+      "bert_correct_all": 980,
+      "bert_correct_covered": 980,
+      "correct": 1000,
+      "covered": 1000,
+      "covered_gold_entails": 1000,
+      "false_admissions": 0,
+      "gold_entails": 1000,
+      "missed_entailments": 0,
+      "total": 1000
+    },
+    "se_relative_clause_on_obj": {
+      "admitted": 1000,
+      "bert_correct_all": 987,
+      "bert_correct_covered": 987,
+      "correct": 1000,
+      "covered": 1000,
+      "covered_gold_entails": 1000,
+      "false_admissions": 0,
+      "gold_entails": 1000,
+      "missed_entailments": 0,
+      "total": 1000
+    },
+    "se_understood_object": {
+      "admitted": 987,
+      "bert_correct_all": 1000,
+      "bert_correct_covered": 987,
+      "correct": 987,
+      "covered": 987,
+      "covered_gold_entails": 987,
+      "false_admissions": 0,
+      "gold_entails": 1000,
+      "missed_entailments": 0,
+      "total": 1000
+    },
+    "sn_NP/S": {
+      "admitted": 0,
+      "bert_correct_all": 19,
+      "bert_correct_covered": 12,
+      "correct": 675,
+      "covered": 675,
+      "covered_gold_entails": 0,
+      "false_admissions": 0,
+      "gold_entails": 0,
+      "missed_entailments": 0,
+      "total": 1000
+    },
+    "sn_NP/Z": {
+      "admitted": 0,
+      "bert_correct_all": 102,
+      "bert_correct_covered": 92,
+      "correct": 869,
+      "covered": 869,
+      "covered_gold_entails": 0,
+      "false_admissions": 0,
+      "gold_entails": 0,
+      "missed_entailments": 0,
+      "total": 1000
+    },
+    "sn_PP_on_subject": {
+      "admitted": 0,
+      "bert_correct_all": 58,
+      "bert_correct_covered": 58,
+      "correct": 1000,
+      "covered": 1000,
+      "covered_gold_entails": 0,
+      "false_admissions": 0,
+      "gold_entails": 0,
+      "missed_entailments": 0,
+      "total": 1000
+    },
+    "sn_past_participle": {
+      "admitted": 0,
+      "bert_correct_all": 2,
+      "bert_correct_covered": 2,
+      "correct": 1000,
+      "covered": 1000,
+      "covered_gold_entails": 0,
+      "false_admissions": 0,
+      "gold_entails": 0,
+      "missed_entailments": 0,
+      "total": 1000
+    },
+    "sn_relative_clause_on_subject": {
+      "admitted": 0,
+      "bert_correct_all": 12,
+      "bert_correct_covered": 12,
+      "correct": 1000,
+      "covered": 1000,
+      "covered_gold_entails": 0,
+      "false_admissions": 0,
+      "gold_entails": 0,
+      "missed_entailments": 0,
+      "total": 1000
+    }
+  },
+  "trace_sha256": "f1a4ad155ab2f660d24215601d038f094e7b76197bea35c72b7e25041aaafc6a"
+}
