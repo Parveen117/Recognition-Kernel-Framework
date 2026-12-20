@@ -101,3 +101,11 @@ review, prospective validation, or production deployment is claimed.
 - [Role-sensitive four-corner evidence gate and HANS challenge](FOUR_CORNER_RECOGNITION.md) (10% coverage; scoped experiment).
 
 - [Scope-aware relational intelligence and signed ProofWriter replay](RELATIONAL_INTELLIGENCE.md) (experimental, structured inputs).
+
+- [Natural-question false-presupposition diagnostic (CREPE)](question_audit_methodology.md): raw question evidence alignment remains unresolved.
+- [English/Hindi raw-text validation (XNLI)](multilingual_recognition.md): strict coverage remains extremely limited; separate heuristic classifier gains are not proofs.
+- [Run the synthetic Relational Intelligence walkthrough](relational_intelligence_demo.py): `python3.12 relational_intelligence_demo.py` (stdlib only).
+
+The deterministic core controls, question audit and multilingual controls are
+separate from benchmark replay. The raw-text evaluation exposes failures;
+it does not supersede the measured scope of the typed proof layer.

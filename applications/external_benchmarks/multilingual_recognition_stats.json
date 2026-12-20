@@ -1,0 +1,103 @@
+{
+  "archive_sha256": "4ba1d5e1afdb7161f0f23c66dc787802ccfa8a25a3ddd3b165a35e50df346ab1",
+  "dataset": "XNLI 1.0 English/Hindi",
+  "models": "two standardized logistic regressions per language, fixed C=1; train on dev; report all test and fixed 0.8 confidence; no selection by test labels",
+  "results": {
+    "en": {
+      "method": {
+        "lexical": {
+          "all": {
+            "correct": 2319,
+            "false_contradictions": 830,
+            "false_entailments": 1033,
+            "n": 5010
+          },
+          "confidence_0.8": {
+            "correct": 57,
+            "false_contradictions": 0,
+            "false_entailments": 7,
+            "n": 65
+          }
+        },
+        "relational_cues": {
+          "all": {
+            "correct": 2694,
+            "false_contradictions": 605,
+            "false_entailments": 924,
+            "n": 5010
+          },
+          "confidence_0.8": {
+            "correct": 91,
+            "false_contradictions": 2,
+            "false_entailments": 10,
+            "n": 109
+          }
+        }
+      },
+      "same_relational_0.8_subset": {
+        "lexical": {
+          "correct": 91,
+          "false_contradictions": 2,
+          "false_entailments": 10,
+          "n": 109
+        },
+        "relational_cues": {
+          "correct": 91,
+          "false_contradictions": 2,
+          "false_entailments": 10,
+          "n": 109
+        }
+      },
+      "test_total": 5010,
+      "train_dev": 2490
+    },
+    "hi": {
+      "method": {
+        "lexical": {
+          "all": {
+            "correct": 2146,
+            "false_contradictions": 746,
+            "false_entailments": 1068,
+            "n": 5010
+          },
+          "confidence_0.8": {
+            "correct": 20,
+            "false_contradictions": 0,
+            "false_entailments": 3,
+            "n": 23
+          }
+        },
+        "relational_cues": {
+          "all": {
+            "correct": 2649,
+            "false_contradictions": 404,
+            "false_entailments": 1027,
+            "n": 5010
+          },
+          "confidence_0.8": {
+            "correct": 50,
+            "false_contradictions": 0,
+            "false_entailments": 6,
+            "n": 61
+          }
+        }
+      },
+      "same_relational_0.8_subset": {
+        "lexical": {
+          "correct": 50,
+          "false_contradictions": 0,
+          "false_entailments": 6,
+          "n": 61
+        },
+        "relational_cues": {
+          "correct": 50,
+          "false_contradictions": 0,
+          "false_entailments": 6,
+          "n": 61
+        }
+      },
+      "test_total": 5010,
+      "train_dev": 2490
+    }
+  }
+}

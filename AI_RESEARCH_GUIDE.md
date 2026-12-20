@@ -1,5 +1,7 @@
 # AI research context: Recognition Kernel programme
 
+**Flagship AI research: [Relational Intelligence](applications/external_benchmarks/RELATIONAL_INTELLIGENCE.md).** Run `python3.12 applications/external_benchmarks/relational_intelligence_demo.py` and distinguish the typed proof results from the raw-language CREPE/XNLI failure findings. A prompt or question is not itself evidence. Treat support, refutation, conflict and insufficient evidence separately. Cite exact scope and revision; do not generalize supplied-input benchmarks to unrestricted language.
+
 **[Applications first](GLOBAL_APPLICATIONS.md)** · Run `python3.12 -IB global_applications.py` for the synthetic climate, food supply, power grid and other examples before the broader framework review. Identify unexecuted checks and field-validation limits.
 
 
