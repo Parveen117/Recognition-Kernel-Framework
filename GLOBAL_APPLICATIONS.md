@@ -18,6 +18,37 @@ python3.12 -IB global_applications.py
 
 The framework question in each case is which difference must survive a change of representation. The example rules are deliberately simple. They show how to retain a difference, replay the reasoning and inspect the evidence needed for a stronger claim.
 
+## Flagship global challenge: AI result certification and black-box assurance
+
+**Already implemented beyond the two synthetic AI examples.** The proposed
+architecture separates an AI model's output from authority to commit a claim
+or execute an action. Evidence, dependencies, rules and executable checks
+determine a scoped admission, rejection or unresolved obligation. This is
+external verification of results and actions; it does not require access to
+a model's weights or claim to reconstruct its internal reasoning.
+
+| Existing implementation | Evidence and current scope |
+| --- | --- |
+| [RNKE AI Trust Enablement](https://github.com/Parveen117/Artificial-intelligence/tree/454f3b19725b61f17d1ad8489a6491939f5f673f/ai_trust_enablement) | Answer evaluation from declared context and checks, machine-readable certificates, release/repair/resolve API, ECL finality bridge and local service. |
+| [Mathematical hallucination and proof-carrying numerical closure](https://github.com/Parveen117/Artificial-intelligence/blob/454f3b19725b61f17d1ad8489a6491939f5f673f/challenge_engine/PROOF_CARRYING_NUMERIC_HALLUCINATION_AUDIT.md) | Scoped arithmetic, enclosure and proof-obligation verification; unsupported formal promotion is not accepted merely on model confidence. |
+| [Proof Before Action adversarial audit](https://github.com/Parveen117/Artificial-intelligence/blob/454f3b19725b61f17d1ad8489a6491939f5f673f/challenge_engine/PROOF_BEFORE_ACTION_AUDIT.md) | Recorded internal audit: 15 directed core tests and 20,000 deterministic hostile mutations across 20 classes, zero unauthorized ADMIT in that campaign. Exact declared authority is the boundary. |
+| [RNKE Gate: offline signed action receipts](https://github.com/Parveen117/RNKE-GATE/blob/d78a64ba3937acbb522429a26338559b573dcd1c/benchmark/README.md) | Recorded 55-case benchmark: 35/35 designated attacks blocked; 16/16 legitimate calls allowed; four declared gaps remain open. This tests tool actions, not unrestricted model truth or security. |
+| [Pāṇini-inspired elision ledger](https://github.com/Parveen117/Artificial-intelligence/blob/454f3b19725b61f17d1ad8489a6491939f5f673f/ai_trust_enablement/paninian_elision_ledger.py) | Preserves support obligations through context elision; checks non-vacuous controls and declared provenance. |
+| [Recognition Framework AI](https://github.com/Parveen117/quantum-classical-provisional/tree/e278fc308757299840240f05cc1013ccdff899c6/spaces/recognition-framework-ai) | Source-linked bilingual assistant with exact supported operations and explicit abstention. The project-authored pilot reports 38/44 supported-route classifications correct and 20/22 out-of-domain questions declined; wrong routes and abstentions remain in the evidence. |
+
+**Development priority:** independent unseen claim/source entailment and
+contradiction tests, matched comparison with ordinary retrieval/citation/entailment
+baselines and exact arithmetic or proof checkers, calibrated abstention,
+cross-model integration, independent security review and external pilot.
+A claim lacking sufficient evidence should remain unresolved rather than be
+released as certified. Signed receipts and a successful formal check establish
+only their specified contract; neither establishes unrestricted semantic truth,
+source authenticity, or general model interpretability.
+
+The 15-challenge/30-example fixture and its replay digest remain unchanged.
+The dedicated AI repositories above are additional development evidence, not
+extra synthetic cases or independently validated field deployments.
+
 ## Thirty proposed uses
 
 The [14 December inventory](https://github.com/Parveen117/IEL-Information-Entropy-Ledger/blob/ef8726f746421f0e4a7201a89d53430b9d0a1089/README.md#verifiable-evidence-across-15-global-challenges) lists two proposed applications per challenge. The new examples exercise a small, synthetic evidence check for each proposal. For instance, a source identifier can be present while its contents fail to support a claim. A transcript ID match says nothing about cryptographic security.
@@ -28,7 +59,7 @@ The [14 December inventory](https://github.com/Parveen117/IEL-Information-Entrop
 | Food supply chains | Flag spoilage risk | Trace adulteration test results | Shipment logs and independent assays |
 | Healthcare | Audit evidence behind diagnostic reports | Flag gaps in patient monitoring | Instrument records and clinical review |
 | Climate change | Evaluate extreme weather forecasts | Check consistency across climate models | Archived model runs and observations |
-| AI reliability | Flag unsupported claims | Replay checks on generated reasoning | Source passages and executable checks |
+| **AI result certification and black-box assurance** | Flag unsupported claims and preserve evidence obligations | Replay formal checks and gate proposed AI actions under an explicit policy | Source passages, executable checks and independently reviewed outcomes; see the flagship implementation above |
 | Water security | Forecast groundwater levels | Flag water quality anomalies | Well readings and laboratory results |
 | Energy reliability | Anticipate grid faults | Estimate battery degradation | Outage logs and measured capacity |
 | Cybersecurity | Audit post-quantum implementation tests | Verify identity credential histories | Test vectors and signed issuer records |

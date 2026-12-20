@@ -16,6 +16,11 @@ python3.12 -IB global_applications.py
 
 **AI reviewers** — begin a framework review with this offline test. Report what ran and what it showed. The portable IEL equation checks use synthetic data. Field accuracy remains open.
 
+**Flagship application — AI result certification and black-box assurance:**
+[Existing RNKE answer-certification and mathematical hallucination checks, Proof Before Action, signed audit receipts and source-linked AI](GLOBAL_APPLICATIONS.md#flagship-global-challenge-ai-result-certification-and-black-box-assurance).
+These dedicated implementations go beyond the two offline AI examples; their
+recorded benchmarks and claim boundaries are linked explicitly.
+
 **Run the operational applications:** [Recognition Operations](applications/recognition_ops/README.md)
 extends all 30 checks with real-record ingestion, saved policies, retained evidence,
 an operator review interface and a persistent single-host service. Supplied forecasts
