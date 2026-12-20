@@ -1,5 +1,7 @@
 # Canonical Mathematics Index
 
+Recognition Dynamics continuation · [RD-04](research/recognition_dynamics/rd04/README.md): analytic sign-pair suppression and spectrally invisible odd-leak obstruction, matched learned cross-transfer controls and independent residual-network observer/spectral probe experiment. Exact local theorem and finite replay; no universal neural or pretrained language-model claim.
+
 Recognition Dynamics research · [RD-01–RD-03](research/recognition_dynamics/rd03/README.md): finite cut-exponential adapter, exact nonlinear three-update recognition, and sharp sign-pair suppression exponent under stated polynomial coupling; prior [RD-01](research/recognition_dynamics/README.md) and [RD-02](research/recognition_dynamics/rd02/README.md) remain frozen. Finite exact certificates; general neural and full native-carrier identifications open.
 
 Pāṇini programme · [Completion map at PG1001](research/panini_grammar/COMPLETION_MAP.md): current census, source and construction gates, implementation boundary and branch integration status.
