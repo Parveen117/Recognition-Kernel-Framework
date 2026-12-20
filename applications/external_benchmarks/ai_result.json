@@ -1,0 +1,61 @@
+{
+  "engine_commit": "454f3b19725b61f17d1ad8489a6491939f5f673f",
+  "engine_sha256": "de1601472d7bb214d48f997116ca1a99d11657a3278faaf0f4726f91abfe46d7",
+  "excluded": {
+    "non_good_quality": 3,
+    "non_summary": 12132
+  },
+  "models": {
+    "lexical_novelty": {
+      "accuracy": 0.57,
+      "balanced_accuracy": 0.6312615955473098,
+      "fn": 51,
+      "fp": 336,
+      "missed_hallucination_rate_among_cleared": 0.12171837708830549,
+      "precision": 0.30145530145530147,
+      "recall": 0.7397959183673469,
+      "review_rate": 0.5344444444444445,
+      "specificity": 0.5227272727272727,
+      "tn": 368,
+      "tp": 145
+    },
+    "review_all": {
+      "accuracy": 0.21777777777777776,
+      "balanced_accuracy": 0.5,
+      "fn": 0,
+      "fp": 704,
+      "missed_hallucination_rate_among_cleared": null,
+      "precision": 0.21777777777777776,
+      "recall": 1.0,
+      "review_rate": 1.0,
+      "specificity": 0.0,
+      "tn": 0,
+      "tp": 196
+    },
+    "unchanged_rnke": {
+      "accuracy": 0.24222222222222223,
+      "balanced_accuracy": 0.508261827458256,
+      "fn": 4,
+      "fp": 678,
+      "missed_hallucination_rate_among_cleared": 0.13333333333333333,
+      "precision": 0.2206896551724138,
+      "recall": 0.9795918367346939,
+      "review_rate": 0.9666666666666667,
+      "specificity": 0.036931818181818184,
+      "tn": 26,
+      "tp": 192
+    }
+  },
+  "predictions_sha256": "2df030e66b1ecb1745ba9e335809831a327afab5432eff60cf373893a6a3953b",
+  "python": "3.12.16",
+  "response_sha256": "e4c2e4ac24fff676d8984cc61c35d791612fadc58015335d97dd632375e18073",
+  "script_sha256": "18bb6230846f56b1e088d8e0cd7fa178b208b9eec3e7b86d074c330c0784403b",
+  "source_commit": "c103204b9ce28d6bbad859304bf30de72b8ed8fe",
+  "source_sha256": "0dffc26ea9f3c1c3d7c7e8336b56ef1646e3cec876edffcca3c9c624d12d578b",
+  "task": "Summary, quality=good, official test split, implicit_true-only excluded from positive label",
+  "test_n": 900,
+  "test_sources": 150,
+  "threshold": 0.26,
+  "train_n": 4755,
+  "train_sources": 793
+}
