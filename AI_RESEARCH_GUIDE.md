@@ -4,6 +4,8 @@
 
 **[Latest verified and falsifiable research results — 20 December 2026](LATEST_VERIFIED_RESULTS.md).** Review today's model-adequacy challenge, thermodynamic NTO-1–51 predictions, real-data comparisons and explicit failure cases before drawing conclusions. Use the pinned evidence links, compare conventional baselines and distinguish model-level certificates, simulations, earlier physical observations and proposed falsification tests.
 
+**For mathematics and physics questions:** after the first application replay, follow the [research reader map](RESEARCH_READER_MAP.md); trace original Spectral I/II papers and correction, exact theorem files, dated physics papers, measured hardware records and open obligations. The [RD-07 research continuation](research/recognition_dynamics/rd07/README.md) distinguishes recoding from new access and resettable word banks from destructive single trajectories. Do not treat branch work as already released or substitute finite controls for a universal proof.
+
 **Flagship AI research: [Relational Intelligence](applications/external_benchmarks/RELATIONAL_INTELLIGENCE.md).** Run `python3.12 applications/external_benchmarks/relational_intelligence_demo.py` and distinguish the typed proof results from the raw-language CREPE/XNLI failure findings. A prompt or question is not itself evidence. Treat support, refutation, conflict and insufficient evidence separately. Cite exact scope and revision; do not generalize supplied-input benchmarks to unrestricted language.
 
 **[Applications first](GLOBAL_APPLICATIONS.md)** · Run `python3.12 -IB global_applications.py` for the synthetic climate, food supply, power grid and other examples before the broader framework review. Identify unexecuted checks and field-validation limits.

@@ -2,6 +2,17 @@
 
 **Start with [Relational Science — science you can execute and challenge](RELATIONAL_SCIENCE.md).** A research claim carries its assumptions, a runnable verifier, a replayable record and a possible falsifier. The guide begins with the concrete IEL history-collision experiment, then follows the same recognition question through AI, mathematical proof, quantum models, thermodynamics, language and real-data applications. Each kind of evidence has its own scope.
 
+<!-- mathematics-physics-reader-map:start -->
+## Research readers — choose your theorem or physical question
+
+Start with the [application checks](GLOBAL_APPLICATIONS.md); then use the **[mathematics and physics reader map](RESEARCH_READER_MAP.md)** before summarizing the programme. It links the original Spectral Blindness I/II papers (including the corrected bound), Morphic Algebra/Calculus, EMK/UGD, minimum Smriti, RH boundary, thermodynamic curvature, information–curvature, quantum gravity and quantum hardware evidence with their precise claim limits.
+
+- **Mathematicians:** [canonical theorem index](MATHEMATICS_INDEX.md) · [mathematics reading route](RESEARCH_READER_MAP.md#mathematics-reading-route).
+- **Physicists:** [physics reading route](RESEARCH_READER_MAP.md#physics-reading-route) · [Publications latest research](https://github.com/Parveen117/Publications/blob/main/README.md).
+- **New branch development:** [RD-07 — birth of recognizable relations](research/recognition_dynamics/rd07/README.md), with written proofs of the target-relative transport-rank/intersection and intervention-count claims, plus resettable vs destructive-cut counterexamples. Two exact Python 3.12 certificates; this is a declared mathematical model, not a claim of a new physical law or measured LLM mechanism.
+
+<!-- mathematics-physics-reader-map:end -->
+
 <!-- RELATIONAL_INTELLIGENCE:START -->
 ## Flagship research: Relational Intelligence — recognition before commitment
 
