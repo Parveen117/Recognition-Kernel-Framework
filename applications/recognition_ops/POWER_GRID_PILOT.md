@@ -6,6 +6,8 @@ every planned asset/window, including the ones for which no record has arrived.
 This is a deployable evaluation workflow for supplied warnings and observations.
 The upstream warning model and the independent outage source remain external systems.
 
+For a separate retrospective load-demand correction experiment against archived operator forecasts, see [real-data benchmark and certificate](POWER_GRID_REAL_BENCHMARK.md). That experiment does not establish outage prediction.
+
 ## Prepare a pilot
 
 1. Complete the [original application replay](../../GLOBAL_APPLICATIONS.md#first-experiment).

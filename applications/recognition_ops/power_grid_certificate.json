@@ -1,0 +1,71 @@
+{
+  "code_sha256": "f59efad0737430c6c9eb10eddd3e8a493f91dd4794d97abd314ad2a1be4a1052",
+  "controls": [
+    "embargo-and-future-label-mutation",
+    "prefix-invariance",
+    "median-outlier-control",
+    "changed-source-rejected"
+  ],
+  "counts": {
+    "evaluated": 4349,
+    "insufficient_matched_history": 40,
+    "missing_actual": 27,
+    "missing_operator_given_actual": 0,
+    "planned": 4416
+  },
+  "end_exclusive_utc": "2019-01-01T00:00:00Z",
+  "lag_hours": 48,
+  "lookback_hours": 1344,
+  "min_context": 8,
+  "mode": "retrospective-real-records",
+  "protocol": "ciso-2018-fixed-v1",
+  "record_chain_sha256": "3fc321a0110f9d9891fc0977953a39b22c6a663b1c2a6345158241e3b5c4acfd",
+  "scores": {
+    "operator": {
+      "absolute_error_mw_sum": 2356476,
+      "mae_mw": "2356476/4349",
+      "mse_mw2": "2323935542/4349",
+      "n": 4349,
+      "signed_error_mw_sum": -29650,
+      "squared_error_mw2_sum": 2323935542
+    },
+    "recognition_context_median": {
+      "absolute_error_mw_sum": 2312238,
+      "mae_mw": "2312238/4349",
+      "mse_mw2": "2205201286/4349",
+      "n": 4349,
+      "signed_error_mw_sum": 174108,
+      "squared_error_mw2_sum": 2205201286
+    },
+    "rolling_context_mean": {
+      "absolute_error_mw_sum": 2299817,
+      "mae_mw": "2299817/4349",
+      "mse_mw2": "2172020189/4349",
+      "n": 4349,
+      "signed_error_mw_sum": 54175,
+      "squared_error_mw2_sum": 2172020189
+    },
+    "training_context_mean": {
+      "absolute_error_mw_sum": 2360515,
+      "mae_mw": "2360515/4349",
+      "mse_mw2": "2451955067/4349",
+      "n": 4349,
+      "signed_error_mw_sum": 992765,
+      "squared_error_mw2_sum": 2451955067
+    },
+    "weekly_naive": {
+      "absolute_error_mw_sum": 5926753,
+      "mae_mw": "5926753/4349",
+      "mse_mw2": "18747624265/4349",
+      "n": 4349,
+      "signed_error_mw_sum": 938225,
+      "squared_error_mw2_sum": 18747624265
+    }
+  },
+  "source_blob": "9cae9594d298147ea901c4c25d3d2df5c44cbe6c",
+  "source_commit": "b80145df5f92aba56c52ed45281831b93543fb3b",
+  "source_path": "data/release_2019_Oct/balancing_authorities/CISO.csv",
+  "subset_sha256": "d905f375785c1c82f72d6c5978114dedfba8c17249a2b858830bf799602172b9",
+  "test_start_utc": "2018-07-01T00:00:00Z",
+  "train_start_utc": "2018-01-01T00:00:00Z"
+}
