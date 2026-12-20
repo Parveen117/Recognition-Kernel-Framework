@@ -1,0 +1,233 @@
+{
+  "quantum_Z_only": {
+    "certificate": {
+      "ambiguity_witness": [
+        "minus",
+        "plus"
+      ],
+      "certificate_sha256": "419a7f8efbf6dc4be0edf0c6b6632b885c3840cbf93d9d3045bb28b223633618",
+      "compatible_worlds": [
+        "minus",
+        "plus"
+      ],
+      "input_sha256": "2966614b6e9a70a71963b9eec4e4a77e3c895dfd66829b9a2e5c5ba695a04897",
+      "irreducible_witness": [
+        "minus",
+        "plus"
+      ],
+      "minimum_adaptive": null,
+      "minimum_static": null,
+      "possible_targets": [
+        "0",
+        "1"
+      ],
+      "status": "unresolved"
+    },
+    "costs": {
+      "Z_p0": 1,
+      "repeat_Z": 1
+    },
+    "observed": {
+      "Z_p0": "1/2"
+    },
+    "verified": true,
+    "worlds": [
+      {
+        "id": "plus",
+        "readings": {
+          "Z_p0": "1/2",
+          "repeat_Z": "1/2"
+        },
+        "target": "1"
+      },
+      {
+        "id": "minus",
+        "readings": {
+          "Z_p0": "1/2",
+          "repeat_Z": "1/2"
+        },
+        "target": "0"
+      }
+    ]
+  },
+  "quantum_distribution": {
+    "certificate": {
+      "ambiguity_witness": [
+        "minus",
+        "plus"
+      ],
+      "certificate_sha256": "b99fa70721e077455cad85ef52eb04ab929fe46d5da8a0d2a439782a2c27959e",
+      "compatible_worlds": [
+        "minus",
+        "plus"
+      ],
+      "input_sha256": "112e6c910f80cdc8ce85ec4daec15686118c442f62cc53f16a1ec8d0209b0c51",
+      "irreducible_witness": null,
+      "minimum_adaptive": {
+        "tree": {
+          "branches": {
+            "0": {
+              "target": "0"
+            },
+            "1": {
+              "target": "1"
+            }
+          },
+          "probe": "X_plus_probability"
+        },
+        "worst_case_cost": 1
+      },
+      "minimum_static": {
+        "cost": 1,
+        "probes": [
+          "X_plus_probability"
+        ]
+      },
+      "possible_targets": [
+        "0",
+        "1"
+      ],
+      "status": "unresolved"
+    },
+    "costs": {
+      "X_plus_probability": 1,
+      "Z_p0": 1,
+      "repeat_Z": 1
+    },
+    "observed": {
+      "Z_p0": "1/2"
+    },
+    "verified": true,
+    "worlds": [
+      {
+        "id": "plus",
+        "readings": {
+          "X_plus_probability": "1",
+          "Z_p0": "1/2",
+          "repeat_Z": "1/2"
+        },
+        "target": "1"
+      },
+      {
+        "id": "minus",
+        "readings": {
+          "X_plus_probability": "0",
+          "Z_p0": "1/2",
+          "repeat_Z": "1/2"
+        },
+        "target": "0"
+      }
+    ]
+  },
+  "question_review": {
+    "certificate": {
+      "ambiguity_witness": [
+        "A-refuted",
+        "A-supported"
+      ],
+      "certificate_sha256": "c82dfe4db0a97ef350a76c3e1be6c3e5ac3411ea78fcffe284c1fc98074c9a86",
+      "compatible_worlds": [
+        "A-refuted",
+        "A-supported",
+        "B-refuted",
+        "B-supported"
+      ],
+      "input_sha256": "e1abe536a6479f7bd673a142730d6cd01b89b7a9708448ed64236a51a89b81a8",
+      "irreducible_witness": null,
+      "minimum_adaptive": {
+        "tree": {
+          "branches": {
+            "A": {
+              "branches": {
+                "refuted": {
+                  "target": "refuted"
+                },
+                "supported": {
+                  "target": "supported"
+                }
+              },
+              "probe": "review_A"
+            },
+            "B": {
+              "branches": {
+                "refuted": {
+                  "target": "refuted"
+                },
+                "supported": {
+                  "target": "supported"
+                }
+              },
+              "probe": "review_B"
+            }
+          },
+          "probe": "route"
+        },
+        "worst_case_cost": 3
+      },
+      "minimum_static": {
+        "cost": 4,
+        "probes": [
+          "review_A",
+          "review_B"
+        ]
+      },
+      "possible_targets": [
+        "refuted",
+        "supported"
+      ],
+      "status": "unresolved"
+    },
+    "costs": {
+      "cooccurrence": 1,
+      "review_A": 2,
+      "review_B": 2,
+      "route": 1
+    },
+    "observed": {
+      "cooccurrence": "yes"
+    },
+    "verified": true,
+    "worlds": [
+      {
+        "id": "A-supported",
+        "readings": {
+          "cooccurrence": "yes",
+          "review_A": "supported",
+          "review_B": "not-applicable",
+          "route": "A"
+        },
+        "target": "supported"
+      },
+      {
+        "id": "A-refuted",
+        "readings": {
+          "cooccurrence": "yes",
+          "review_A": "refuted",
+          "review_B": "not-applicable",
+          "route": "A"
+        },
+        "target": "refuted"
+      },
+      {
+        "id": "B-supported",
+        "readings": {
+          "cooccurrence": "yes",
+          "review_A": "not-applicable",
+          "review_B": "supported",
+          "route": "B"
+        },
+        "target": "supported"
+      },
+      {
+        "id": "B-refuted",
+        "readings": {
+          "cooccurrence": "yes",
+          "review_A": "not-applicable",
+          "review_B": "refuted",
+          "route": "B"
+        },
+        "target": "refuted"
+      }
+    ]
+  }
+}

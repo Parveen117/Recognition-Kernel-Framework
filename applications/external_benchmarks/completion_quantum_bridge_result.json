@@ -1,0 +1,192 @@
+{
+  "archive_certificate_sha256": "902d3fc60477e7bb4089f73a5d7f4e64511d735428e1da2ce6268652d6dac7ef",
+  "archive_sha256": "aba1e0a4e2091d1fffc6c74b8314375c56b87af24cac25805550d9fb34b7f806",
+  "results": [
+    {
+      "adaptive_policy_total_requests": 14,
+      "adaptive_worst": 2,
+      "completion_certificate": {
+        "ambiguity_witness": [
+          "0",
+          "1"
+        ],
+        "certificate_sha256": "81e9a44314ebd73ea282266d9800513348d74ecfbac7d3df3acc70f0fee93fe1",
+        "compatible_worlds": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "input_sha256": "c5c878afdaadf5255c78e1559a94eebaba99bb7419accc3010ac502c1e3a976c",
+        "irreducible_witness": null,
+        "minimum_adaptive": {
+          "tree": {
+            "branches": {
+              "[\"-1\",\"0\"]": {
+                "target": "4"
+              },
+              "[\"0\",\"-1/2\"]": {
+                "branches": {
+                  "[\"0\",\"-1/2\"]": {
+                    "target": "5"
+                  },
+                  "[\"0\",\"1/2\"]": {
+                    "target": "3"
+                  }
+                },
+                "probe": "Y0X"
+              },
+              "[\"0\",\"0\"]": {
+                "branches": {
+                  "[\"-1\",\"0\"]": {
+                    "target": "6"
+                  },
+                  "[\"1\",\"0\"]": {
+                    "target": "2"
+                  }
+                },
+                "probe": "Y0X"
+              },
+              "[\"0\",\"1/2\"]": {
+                "branches": {
+                  "[\"0\",\"-1/2\"]": {
+                    "target": "7"
+                  },
+                  "[\"0\",\"1/2\"]": {
+                    "target": "1"
+                  }
+                },
+                "probe": "Y0X"
+              },
+              "[\"1\",\"0\"]": {
+                "target": "0"
+              }
+            },
+            "probe": "X_all"
+          },
+          "worst_case_cost": 2
+        },
+        "minimum_static": {
+          "cost": 2,
+          "probes": [
+            "X_all",
+            "Y0X"
+          ]
+        },
+        "possible_targets": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "status": "unresolved"
+      },
+      "hypotheses": 8,
+      "native_policy_total_requests": 14,
+      "static": 2,
+      "width": 2
+    },
+    {
+      "adaptive_policy_total_requests": 14,
+      "adaptive_worst": 2,
+      "completion_certificate": {
+        "ambiguity_witness": [
+          "0",
+          "1"
+        ],
+        "certificate_sha256": "81e9a44314ebd73ea282266d9800513348d74ecfbac7d3df3acc70f0fee93fe1",
+        "compatible_worlds": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "input_sha256": "c5c878afdaadf5255c78e1559a94eebaba99bb7419accc3010ac502c1e3a976c",
+        "irreducible_witness": null,
+        "minimum_adaptive": {
+          "tree": {
+            "branches": {
+              "[\"-1\",\"0\"]": {
+                "target": "4"
+              },
+              "[\"0\",\"-1/2\"]": {
+                "branches": {
+                  "[\"0\",\"-1/2\"]": {
+                    "target": "5"
+                  },
+                  "[\"0\",\"1/2\"]": {
+                    "target": "3"
+                  }
+                },
+                "probe": "Y0X"
+              },
+              "[\"0\",\"0\"]": {
+                "branches": {
+                  "[\"-1\",\"0\"]": {
+                    "target": "6"
+                  },
+                  "[\"1\",\"0\"]": {
+                    "target": "2"
+                  }
+                },
+                "probe": "Y0X"
+              },
+              "[\"0\",\"1/2\"]": {
+                "branches": {
+                  "[\"0\",\"-1/2\"]": {
+                    "target": "7"
+                  },
+                  "[\"0\",\"1/2\"]": {
+                    "target": "1"
+                  }
+                },
+                "probe": "Y0X"
+              },
+              "[\"1\",\"0\"]": {
+                "target": "0"
+              }
+            },
+            "probe": "X_all"
+          },
+          "worst_case_cost": 2
+        },
+        "minimum_static": {
+          "cost": 2,
+          "probes": [
+            "X_all",
+            "Y0X"
+          ]
+        },
+        "possible_targets": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "status": "unresolved"
+      },
+      "hypotheses": 8,
+      "native_policy_total_requests": 14,
+      "static": 2,
+      "width": 2056
+    }
+  ],
+  "scope": "archived ideal expectations only; source backend replay separate",
+  "source_revision": "e278fc308757299840240f05cc1013ccdff899c6"
+}

@@ -32,7 +32,7 @@ jobs:
         run: python -c 'import sys; assert sys.version_info[:2] == (3, 12)'
       - name: Run dependency-free typed scope, signed rule and demo controls
         run: |
-          python -B -m unittest -v test_four_corner_recognition test_scoped_relational_reasoning test_relational_intelligence_demo
+          python -B -m unittest -v test_four_corner_recognition test_scoped_relational_reasoning test_relational_intelligence_demo test_recognition_completion test_completion_quantum_bridge
           python -B relational_intelligence_demo.py
 
   raw-language-controls:

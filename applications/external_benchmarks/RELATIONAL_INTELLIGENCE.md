@@ -151,3 +151,22 @@ conflicting reports, an unavailable record and a prompt assertion; it also
 replays a separate declared notification rule. The JSON includes a countermodel,
 explicit evidence records, signed proof steps and a content hash. This is an
 illustration, not a field trial or automatic interpretation of the question.
+
+## 6. Automatic language extraction and target completion (20 December 2026)
+
+- [Automatic dependency recognition](language_extractor_methodology.md) reuses
+  the conventional spaCy English parse model and compiles a restricted scope
+  into the existing four-state reasoning gate. The separate SICK held-out
+  test reaches 142/142 correct decisions, 142/4,906 covered; the diagnostic
+  English XNLI test has 0/5,010 coverage. The adapter neither proves identity
+  across documents nor processes unrestricted questions or Sanskrit.
+- [Recognition Completion](RECOGNITION_COMPLETION.md) certifies whether
+  compatible alternatives agree on a target and constructs minimum-cost
+  static or adaptive probes for a finite declared readout catalogue.
+  It is a bounded operational adapter of the framework's prior memory
+  question, not a new universal mathematical theorem.
+- [Relational Quantum Calculator](https://github.com/Parveen117/quantum-classical-provisional/blob/master/native_relational_qc/RELATIONAL_QUANTUM_CALCULATOR.md)
+  replays exact native Clifford+T expectations for the eight declared GHZ
+  phase hypotheses. The same generic completion planner reproduces its
+  minimum in [the bridge record](completion_quantum_bridge_result.json).
+  Ideal distribution queries and physical hardware shots are distinct.

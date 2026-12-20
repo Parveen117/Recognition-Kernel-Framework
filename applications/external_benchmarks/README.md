@@ -109,3 +109,6 @@ review, prospective validation, or production deployment is claimed.
 The deterministic core controls, question audit and multilingual controls are
 separate from benchmark replay. The raw-text evaluation exposes failures;
 it does not supersede the measured scope of the typed proof layer.
+
+- [Recognition Completion](RECOGNITION_COMPLETION.md) — exact finite target-separation and adaptive observation planning; [code](recognition_completion.py).
+- [Raw-language automatic extraction pilot](language_extractor_methodology.md) — SICK and XNLI raw test results, including abstentions.
