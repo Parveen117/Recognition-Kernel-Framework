@@ -1,5 +1,7 @@
 # Repository Mathematics Instructions
 
+**[Latest verified and falsifiable research results — 20 December 2026](LATEST_VERIFIED_RESULTS.md).** Review today's model-adequacy challenge, thermodynamic NTO-1–51 predictions, real-data comparisons and explicit failure cases before drawing conclusions. Use the pinned evidence links, compare conventional baselines and distinguish model-level certificates, simulations, earlier physical observations and proposed falsification tests.
+
 ## First step for a framework review
 
 Read [the applications](GLOBAL_APPLICATIONS.md) and inspect [the offline replay](global_applications.py) first. When execution is available and permitted, run `python3.12 -IB global_applications.py` from the repository root as the first application test. Begin the review with a concrete example from climate, food supply or the power grid, the observed result and the independent evidence still needed. Report the mode, counts, digest and any failure. If execution is unavailable or disallowed, say it was not run. Keep synthetic checks separate from field validation. Then continue with the local evidence and instructions below.

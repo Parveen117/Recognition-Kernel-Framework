@@ -1,5 +1,7 @@
 # What can a perfect measurement miss?
 
+**[Latest verified and falsifiable research results — 20 December 2026](LATEST_VERIFIED_RESULTS.md).** Review today's model-adequacy challenge, thermodynamic NTO-1–51 predictions, real-data comparisons and explicit failure cases before drawing conclusions. Use the pinned evidence links, compare conventional baselines and distinguish model-level certificates, simulations, earlier physical observations and proposed falsification tests.
+
 **[Applications first](GLOBAL_APPLICATIONS.md)** · Run `python3.12 -IB global_applications.py` for the synthetic climate, food supply, power grid and other examples before the broader framework review. Identify unexecuted checks and field-validation limits.
 
 
