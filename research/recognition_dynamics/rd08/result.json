@@ -1,0 +1,55 @@
+{
+  "calibration": {
+    "calibrated_ratio_bound_checks": 324,
+    "same_transcript_prefix_checks": 324,
+    "zero_lower_gain_refusals": 108
+  },
+  "runtime": "Python 3.12 standard library integer/Fraction",
+  "scalar_optima_and_noise": {
+    "analytic_optimum_witnesses": 108,
+    "sharp_noise_corner_checks": 5184
+  },
+  "scalar_word_sweeps": {
+    "mixed": {
+      "closed": 869,
+      "closed_nonzero": 272,
+      "min_closed_nonzero_depth": 4,
+      "min_target_pure_nonzero_depth": 3,
+      "open_target_pure_nonzero": 2600,
+      "weighted_checks": 56511,
+      "words": 37449
+    },
+    "unit": {
+      "closed": 5341,
+      "closed_nonzero": 2920,
+      "min_closed_nonzero_depth": 4,
+      "min_target_pure_nonzero_depth": 3,
+      "open_target_pure_nonzero": 10764,
+      "weighted_checks": 158193,
+      "words": 87381
+    }
+  },
+  "scope": "Exact declared finite-word controls; analytic proofs in THEOREM.md",
+  "source_sha256": {
+    "THEOREM.md": "0cfbc09c43e9e1a9a1b8fcb8e4c523bbf8bbf936aea98736018132b5118abfb5",
+    "verify.py": "e670a7a12e93e8feb8a0d48cda10172b046a34b7a731c2227cdef860e2234f3f"
+  },
+  "status": "PASS",
+  "vector": {
+    "closed_unit_vector_words": 177,
+    "nonzero_closed_unit_vector_words": 32,
+    "rank_hist": {
+      "0": 1,
+      "1": 32,
+      "2": 48
+    },
+    "tensor_targets": 81,
+    "trace_witness": {
+      "actual_effort_squared": 64,
+      "coarse_bound_squared": 32,
+      "effort": 8,
+      "minimum_pulses": 6
+    },
+    "unit_vector_words": 37449
+  }
+}

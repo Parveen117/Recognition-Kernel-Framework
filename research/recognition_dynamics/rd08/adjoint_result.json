@@ -1,0 +1,161 @@
+{
+  "counts": {
+    "metrics": {
+      "euclidean": {
+        "all_normal": 256,
+        "first_use_rank_equalities": 2048,
+        "inverse_preservation_checks": 768,
+        "metric_dual_filtrations": 1024,
+        "models": 1024,
+        "nonzero_old_blind": 420,
+        "positive_birth": 116
+      },
+      "negative_off_diagonal": {
+        "all_normal": 64,
+        "first_use_rank_equalities": 2048,
+        "inverse_preservation_checks": 768,
+        "metric_dual_filtrations": 1024,
+        "models": 1024,
+        "nonzero_old_blind": 420,
+        "positive_birth": 147
+      },
+      "positive_off_diagonal": {
+        "all_normal": 64,
+        "first_use_rank_equalities": 2048,
+        "inverse_preservation_checks": 768,
+        "metric_dual_filtrations": 1024,
+        "models": 1024,
+        "nonzero_old_blind": 420,
+        "positive_birth": 142
+      }
+    },
+    "same_old_model_metric_changes_completion_count": 51,
+    "same_old_models_under_each_metric": 1024,
+    "total_models": 3072
+  },
+  "python": "3.12 standard library (Fraction)",
+  "scope": "Finite exact rational charts. Positive pairing/source and newly allowed adjoint transport independently declared. No physical or AI mechanism claim.",
+  "source_sha256": "5e402248e83f8c32085b1e606d34d95bb489b2c4f43f22bafd0c9067bc994ebb",
+  "status": "PASS",
+  "witnesses": {
+    "invertible_one_way_transport": {
+      "euclidean_adjoint_blind_dimensions": [
+        1,
+        0
+      ],
+      "inverse_preserves_old_blindness": true,
+      "matched_metric_adjoint_blind_dimensions": [
+        1
+      ],
+      "old_blind_dimension": 1
+    },
+    "pairing_covariance_controls": [
+      [
+        1,
+        0
+      ],
+      [
+        1
+      ]
+    ],
+    "same_old_packet_unknown_operator_adjoint_marker": [
+      -1,
+      0,
+      1
+    ],
+    "sharp_adjoint_count_filtrations": [
+      {
+        "blind_dimensions": [
+          1,
+          0
+        ],
+        "dimension": 2,
+        "necessary_adjoint_count": 1
+      },
+      {
+        "blind_dimensions": [
+          2,
+          1,
+          0
+        ],
+        "dimension": 3,
+        "necessary_adjoint_count": 2
+      },
+      {
+        "blind_dimensions": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "dimension": 4,
+        "necessary_adjoint_count": 3
+      },
+      {
+        "blind_dimensions": [
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "dimension": 5,
+        "necessary_adjoint_count": 4
+      },
+      {
+        "blind_dimensions": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "dimension": 6,
+        "necessary_adjoint_count": 5
+      },
+      {
+        "blind_dimensions": [
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "dimension": 7,
+        "necessary_adjoint_count": 6
+      },
+      {
+        "blind_dimensions": [
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "dimension": 8,
+        "necessary_adjoint_count": 7
+      },
+      {
+        "blind_dimensions": [
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "dimension": 9,
+        "necessary_adjoint_count": 8
+      }
+    ]
+  }
+}

@@ -1,5 +1,7 @@
 # Canonical Mathematics Index
 
+Recognition Dynamics continuation · [RD-08](research/recognition_dynamics/rd08/README.md): exact synthesized central cut, closed/open amplitude effort and sharp paired-read error, minimum vector pulse count from preimage tensor rank, graph/EMK word-access obstruction, source-calibration gauge and adjoint-derived return with pairing gates. Scoped proofs and three exact Python replays; no general physical/LLM mechanism.
+
 [Mathematics and physics reader map](RESEARCH_READER_MAP.md) · source-pinned entry points for core algebra/calculus, Spectral I/II, nonlinear recovery, RH, thermodynamics, geometry, quantum gravity and quantum evidence.
 
 Recognition Dynamics continuation · [RD-07](research/recognition_dynamics/rd07/README.md): invariant blind-quotient transport rank, exact target gain/intersection and synergistic zero-individual-gain example, new-intervention filtration, EMK sector/alias control and irreversible experiment obstruction. Written scoped proofs and two exact Python replays; no general law or LLM/hardware claim.

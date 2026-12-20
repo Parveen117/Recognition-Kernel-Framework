@@ -1,7 +1,7 @@
 # Research reader map — mathematics, physics and generative recognition
 
 20 December 2026 · curated entry points, not an evidence upgrade.
-This page lives alongside the RD-07 research draft. Follow the exact
+This page lives alongside the RD-08 research draft. Follow the exact
 paper, hypotheses, certificate and recorded failures, not just a title.
 Cross-repository Publications links below pin the observed accessible
 `main` revision `dc1fa62c971a9d213d10c4f3d7c5233116a0f544`; this
@@ -31,7 +31,7 @@ and applications; this is a curated map, not an exhaustive replacement.
 | EMK and UGD | [EMK/UGD algebra](https://github.com/Parveen117/Publications/blob/dc1fa62c971a9d213d10c4f3d7c5233116a0f544/papers/emk-ugd-algebra/README.md), [T41](theorum/41_cut_graded_universal_generator_theorem.md), [T48](theorum/48_emk_algebra_cut_graded_curvature_theorem.md), [T55 Euler dock](theorum/55_generalized_euler_emk_dock_theorem.md) | K²=I, R²=−I, RK=−KR; exact block identities and distinct grading bridges. UGD associative-carrier limits are explicit. |
 | Spectral Blindness I & II | [Spectral I: When Spectra Forget Order](https://github.com/Parveen117/Publications/blob/dc1fa62c971a9d213d10c4f3d7c5233116a0f544/SPECTRAL%201.pdf), [Spectral II](https://github.com/Parveen117/Publications/blob/dc1fa62c971a9d213d10c4f3d7c5233116a0f544/SPECTRAL_2.pdf), [source audit and correction](https://github.com/Parveen117/Publications/blob/dc1fa62c971a9d213d10c4f3d7c5233116a0f544/papers/nonlinear-spectral-blindness/SOURCE_AUDIT.md) | Marker-based reconstruction, target fibres, minimum lift and stability; read the corrected SPECTRAL_2 §16 compression bound max(0,mu_n)+tail; do not omit its counterexample. |
 | Nonlinear spectral recovery | [NSB1](https://github.com/Parveen117/Publications/blob/dc1fa62c971a9d213d10c4f3d7c5233116a0f544/papers/nonlinear-spectral-blindness/README.md), [GE4 memory](https://github.com/Parveen117/Publications/blob/dc1fa62c971a9d213d10c4f3d7c5233116a0f544/papers/generalized-euler-evolution/GE4_MINIMAL_OBSERVER_MEMORY.md) | Nonlinear finite jet spectra omit coefficients; markers recover them. Three calibrated derivatives recover the stated one-memory example; neither universal observability nor continuum gap follows. |
-| Adaptive and generative observation | [RD-01–07 path below](#recognition-dynamics-rd-01-to-rd-07) | Finite target-relative stability, cost, birth rank, intervention count and irreversible-cut obstruction. |
+| Adaptive and generative observation | [RD-01–07 path below](#recognition-dynamics-rd-01-to-rd-08) | Finite target-relative stability, cost, birth rank, intervention count and irreversible-cut obstruction. |
 | Riemann Hypothesis | [Native seam paper](https://github.com/Parveen117/Publications/blob/dc1fa62c971a9d213d10c4f3d7c5233116a0f544/papers/representation-complete-native-seam-integer/README.md), [BRT-T74 bounded positivity](https://github.com/Parveen117/Publications/blob/dc1fa62c971a9d213d10c4f3d7c5233116a0f544/RH_BOUNDARY_REGULAR_TRIAL.md), [closure obstruction](https://github.com/Parveen117/Publications/blob/dc1fa62c971a9d213d10c4f3d7c5233116a0f544/RH_CLOSURE_AUDIT.md) | Source reports working computer-assisted positivity over admitted real even family for 0<L<=1 with coefficient 4e−33. Endpoint/global arithmetic positivity and RH remain open; comparison-source obstruction must not be omitted. |
 | Pāṇini and formal language | [Completion map PG1001](research/panini_grammar/COMPLETION_MAP.md) | Complete pinned sūtrapāṭha inventory (3,983 IDs) is distinct from full grammatical semantics and independent validation. |
 
@@ -47,7 +47,7 @@ and applications; this is a curated map, not an exhaustive replacement.
 | Quantum measurement | [RNKE-Q quantum certified verdicts](https://github.com/Parveen117/Publications/blob/dc1fa62c971a9d213d10c4f3d7c5233116a0f544/papers/quantum-certified-verdicts/README.md), [native calculator](https://github.com/Parveen117/quantum-classical-provisional), [public validation](https://github.com/Parveen117/Quantum-Classical-public) | Source-reported 156-qubit hardware GHZ verdict and deliberate corruptions, alongside simulations; separate device/hardware claims from software and quantum advantage. |
 | Constants and thermo-led foundation | [Thermo compass results index](https://github.com/Parveen117/Publications/blob/dc1fa62c971a9d213d10c4f3d7c5233116a0f544/papers/thermo-compass-foundations/RESULTS_INDEX.md) | Selected native response/geometry/propagation gates and prospective readouts; numerical alpha and measured dimensional constants not derived merely by normalized relations. |
 
-## Recognition Dynamics RD-01 to RD-07
+## Recognition Dynamics RD-01 to RD-08
 
 | Packet | Follow the result — including adverse tests |
 | --- | --- |
@@ -58,6 +58,7 @@ and applications; this is a curated map, not an exhaustive replacement.
 | [RD-05](research/recognition_dynamics/rd05/README.md) | Sharp target stability radius, unrestricted vs compatible perturbation, permanent isospectral obstruction. |
 | [RD-06](research/recognition_dynamics/rd06/README.md) | Cost-aware adaptive cuts and sound coverage frontier; learned finite sensor adaptive cost 4 vs fixed 6, greedy 4; false calibration yields wrong answers without contradiction. |
 | [RD-07](research/recognition_dynamics/rd07/README.md) | Rank of transfer out of universal blindness; exact target gain, synergy, sharp intervention filtration; cut-exponential aliasing and destructive one-run counterexample. Two read-only Python replays. |
+| [RD-08](research/recognition_dynamics/rd08/README.md) | Exact generated central cut; closed/open effort and paired noise; minimum pulses 2r+2 for target preimage rank; graph-depth construction, EMK algebra-vs-word gap, pairing-adjoint and unknown-source gates. Three read-only exact Python certificate replays. |
 
 The new work is a branch research continuation, not older released
 main/Zenodo content. No direct GPT or Claude internal evidence.
