@@ -99,3 +99,5 @@ No broad repo CI, source timestamp authentication, independent external
 review, prospective validation, or production deployment is claimed.
 
 - [Role-sensitive four-corner evidence gate and HANS challenge](FOUR_CORNER_RECOGNITION.md) (10% coverage; scoped experiment).
+
+- [Scope-aware relational intelligence and signed ProofWriter replay](RELATIONAL_INTELLIGENCE.md) (experimental, structured inputs).
