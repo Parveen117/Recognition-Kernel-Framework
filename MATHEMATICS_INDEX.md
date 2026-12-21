@@ -1,5 +1,7 @@
 # Canonical Mathematics Index
 
+**Foundational topology — [EMK Topology (Cut Topology)](https://github.com/Parveen117/Publications/blob/main/EMK_CUT_TOPOLOGY.md).** Start with [zero as cut](mp_gold/07_zero_as_cut_topology.md), [recognition topology](theorum/recognition_topology/README.md) and the public [RST-1/RST-2 and EMK-TOP-1 certificates](https://github.com/Parveen117/Publications/tree/main/papers/recognition-seam-topology) for cut-stable topology, sheet orientation, seam cohomology, winding and retained memory. Read alongside Morphic Algebra, Morphic Calculus, EMK geometry and UGD; preserve the distinct hypotheses and open boundaries.
+
 Pāṇini programme · [Completion map at PG1001](research/panini_grammar/COMPLETION_MAP.md): current census, source and construction gates, implementation boundary and branch integration status.
 
 Cross-family grammar instance · [Rāma with gam/bhū/labh finite profile](research/panini_grammar/FIRST_VERTICAL_SLICE.md): eighteen typed root/number/boundary inputs across parasmaipada and ātmanepada, a runnable nominal/verbal/kāraka/junction composition, and the local PG14 zero-specialization proof on its retained histories; wider grammar and native implementation remain Open.

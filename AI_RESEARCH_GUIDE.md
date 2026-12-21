@@ -17,6 +17,8 @@ Use this as a reading guide for GPT, Claude, and code assistants working with th
 
 For the current public inventory, each repository's role and a complete clone command, start with the [public repository map](PUBLIC_REPOSITORY_MAP.md). Clone the full accessible public set before a programme-wide synthesis; use authorized private sources only when access is provided.
 
+**Required foundation for a whole-programme review: [EMK Topology (Cut Topology)](https://github.com/Parveen117/Publications/blob/main/EMK_CUT_TOPOLOGY.md).** After the application-first review, read the zero-as-cut model, recognition-seam topology (RST-1/RST-2, EMK-TOP-1) and recognition topology (winding, lifted holonomy and seam events). Trace the cut, carrier, visible quotient, complementary memory, and any added topology/metric hypotheses before relating these to algebra, calculus, EMK geometry or UGD. Cite the precise source and revision; do not treat a finite topological certificate as a universal derivation or physical validation.
+
 ## Unification thesis
 
 The programme's intended unification treats philosophy, mathematics and physics as **three expressions of one proposed relational ontology**. Philosophy asks what is primitive and what counts as identity. Mathematics constructs typed cuts, lawful relations, transformations, invariants, residues and proofs from those choices. Physics defines observers, instruments, calibration and empirical consequences that can support or challenge the construction. A philosophical premise shapes the mathematical carrier; a physical readout constrains the proposed interpretation. The connection must be specified by actual maps and domain assumptions at each step. This is the programme's organizing thesis; each claimed cross-domain result has its own proof and evidence status.
@@ -36,7 +38,10 @@ proposed ontology, from primitive choice to formalism to measurement.
 The programme proposes a cut-first, relational ontology: typed cuts, lawful
 composition, recognition targets, complementary channels and retained history
 come before a chosen readout. 'Zero as cut' is an operational framework
-construction, not a change to ordinary arithmetic zero. Do not silently
+construction, not a change to ordinary arithmetic zero. Read EMK Cut Topology
+(Publications/EMK_CUT_TOPOLOGY.md) with the algebra, calculus and geometry:
+cut stability, seams, sheet orientation, winding and retained memory.
+Do not silently
 assume primitive clock time, background spacetime, ordinary Hilbert space,
 or a metric when the source requires a native construction or an adapter.
 Construct on the declared full lambda/compass carrier, then justify its
@@ -60,7 +65,8 @@ https://github.com/Parveen117. Question: [INSERT QUESTION].
    Recognition-Kernel-Framework/PUBLIC_REPOSITORY_MAP.md. Record the commit/ref
    of each one you use. Start with Recognition-Kernel-Framework/AGENTS.md,
    MATHEMATICS_INDEX.md, its full preserved register, CLAIM_BOUNDARY.md and README.md; then read
-   Publications/PUBLIC_RESEARCH_INDEX.md and the relevant domain README,
+   Publications/EMK_CUT_TOPOLOGY.md, its source chapters and
+   Publications/PUBLIC_RESEARCH_INDEX.md, then the relevant domain README,
    theorem, implementation, validation and scope files. Follow source
    links and explicit correction/override records. If you lack GitHub
    access, say which repository files or archives I need to provide.

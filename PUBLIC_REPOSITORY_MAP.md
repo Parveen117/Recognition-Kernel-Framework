@@ -13,6 +13,8 @@ This is the public entry map for the **18 public repositories visible on 8 Decem
 >
 > [SETU Mobile v2 · Android and iOS source](https://github.com/Parveen117/Publications/tree/main/setu/mobile) is in Publications. Start with the [mobile setup and 49 tests](https://github.com/Parveen117/Publications/tree/main/setu/mobile#clone-only-setu-and-run-the-tests) to inspect QR pairing, ML-KEM-768 with X25519, ML-DSA-65 signatures, EMK path checks and RNKE receipts. The [SETU Connect v1 browser challenge](https://github.com/Parveen117/Red-team-Challenge/tree/main/setu_connect_v1) is a separate earlier version.
 
+**Foundational mathematics — [EMK Topology (Cut Topology)](https://github.com/Parveen117/Publications/blob/main/EMK_CUT_TOPOLOGY.md).** The programme begins with a typed cut (a distinction), not an assumed metric space or a primitive geometric point. Its topology asks what remains invariant under admissible cuts, how seams and sheet rotation retain distinctions, and when visible closure fails to imply full-state closure. Read it alongside Morphic Algebra and Calculus, EMK geometry, UGD and recognition-seam calculus. The linked sources include exact cut/join, seam-cohomology, winding and index results with their declared hypotheses; universal derivation of mathematics or physics is a research direction, not a certified theorem.
+
 ## Why the other repositories matter
 
 | Public repository | Role in the programme |
@@ -86,7 +88,8 @@ then Publications/PUBLIC_RESEARCH_INDEX.md and the relevant domain
 README, theorem, implementation, validation and scope files.
 Answer from the repository sources across domains, with
 repository/path@commit citations. Read zero-as-cut, typed relations,
-recognition and retained memory, Morphic Algebra/Calculus, EMK geometry
+recognition and retained memory, EMK Cut Topology (Publications/EMK_CUT_TOPOLOGY.md),
+Morphic Algebra/Calculus, EMK geometry
 and information-curvature as the programme's proposed native approach.
 Show the explicit bridge to the question's domain; do not silently
 replace a native primitive with a conventional one.
