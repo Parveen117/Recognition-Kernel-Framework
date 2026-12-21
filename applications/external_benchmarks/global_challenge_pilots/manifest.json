@@ -1,0 +1,130 @@
+{
+  "version": "2026-12-21.1",
+  "source_policy": "Pinned archived bytes; retrospective chronological evaluation. No original publication-time or field-acceptance claim.",
+  "scale": 1000,
+  "correction_alpha_percent": [
+    0,
+    5,
+    20,
+    50
+  ],
+  "baseline_order": [
+    "persistence",
+    "mean3",
+    "mean7",
+    "drift",
+    "ewma20",
+    "ewma50"
+  ],
+  "datasets": [
+    {
+      "id": "pm25",
+      "application": "environment.air_quality_error",
+      "scope": "contract-aligned retrospective numeric forecast",
+      "dataset": "UCI Beijing PM2.5 Data",
+      "source": "https://archive.ics.uci.edu/dataset/381/beijing%2Bpm2%2B5%2Bdata",
+      "mirror": "https://github.com/PacktPublishing/Practical-Time-Series-Analysis/blob/9105e30913239f81ebd79e6812370797bf63cf9b/Data%20Files/PRSA_data_2010.1.1-2014.12.31.csv",
+      "sha256": "4127f868775e31b3956522adc0ec75af8937dde6a3896e8beed3a376c6d27f1c",
+      "filename": "pm25.csv",
+      "series": [
+        "pm2.5"
+      ],
+      "unit": "ug/m3 (hourly)",
+      "horizon": 24,
+      "cadence": "hour",
+      "development_start": "2013-01-01",
+      "holdout_start": "2014-01-01",
+      "end_exclusive": "2015-01-01",
+      "metric": "MAE",
+      "lower_bound": 0
+    },
+    {
+      "id": "water",
+      "application": "water.groundwater_forecast_error",
+      "scope": "retrospective numeric groundwater forecast; source depth units retained, site datum and unit conversion require review before operational import",
+      "dataset": "Acea Smart Water Analytics, Aquifer Petrignano",
+      "source": "https://www.kaggle.com/competitions/acea-water-prediction/data",
+      "mirror": "https://github.com/apurba600/TimeSeries-Ground-Water-Level-Forecast/blob/9c0f06af0671ec16e6cb396bf45255fbd511da22/Aquifer_Petrignano.csv",
+      "sha256": "affce7ca340781b6a7649bd1dda44d3fb13bfe961bb6b6a52a28d96f97d08a1f",
+      "filename": "water.csv",
+      "series": [
+        "Depth_to_Groundwater_P24",
+        "Depth_to_Groundwater_P25"
+      ],
+      "unit": "archive depth unit (signed)",
+      "horizon": 1,
+      "cadence": "day",
+      "development_start": "2015-01-01",
+      "holdout_start": "2018-01-01",
+      "end_exclusive": "2020-07-01",
+      "metric": "MAE"
+    },
+    {
+      "id": "vix",
+      "application": "finance.stress_forecast_error",
+      "scope": "market volatility indicator proxy, not systemic financial risk or a trading signal",
+      "dataset": "Cboe VIX daily historical close",
+      "source": "https://www.cboe.com/tradable_products/vix/vix_historical_data/",
+      "mirror": "https://github.com/datasets/finance-vix/blob/8354ed8aa0a881cbaf20fa443541733c8302c7e8/data/vix-daily.csv",
+      "sha256": "7380d642a012b426172cef48d5a323410991cfb0ab078a8cc17280f77acc7e6c",
+      "filename": "vix.csv",
+      "series": [
+        "CLOSE"
+      ],
+      "unit": "VIX index points",
+      "horizon": 1,
+      "cadence": "trading row",
+      "development_start": "2014-01-01",
+      "holdout_start": "2019-01-01",
+      "end_exclusive": "2026-01-01",
+      "metric": "MAE",
+      "lower_bound": 0
+    },
+    {
+      "id": "weather",
+      "application": "climate.storm_outcome",
+      "scope": "adjacent heavy-rain proxy (precipitation >= 10 mm), not archived storm warning verification",
+      "dataset": "Vega Seattle weather archive",
+      "source": "https://github.com/vega/vega-datasets",
+      "mirror": "https://github.com/vega/vega-datasets/blob/360675726da45d8f416ba57ffff2c0cec05c5e4b/data/seattle-weather.csv",
+      "sha256": "0845078a290b48e3149ab8639966824110a251db4e06fc144c06ebb534af23be",
+      "filename": "weather.csv",
+      "series": [
+        "precipitation"
+      ],
+      "unit": "event probability",
+      "horizon": 1,
+      "cadence": "day",
+      "development_start": "2014-01-01",
+      "holdout_start": "2015-01-01",
+      "end_exclusive": "2016-01-01",
+      "metric": "Brier",
+      "event_threshold_mm": 10,
+      "lower_bound": 0,
+      "upper_bound": 1
+    },
+    {
+      "id": "wheat",
+      "application": "food_security.crop_forecast_error",
+      "scope": "annual wheat production totals (not yield per hectare); revised USDA archive, excludes provisional and projection years; not an operational pre-harvest forecast",
+      "dataset": "USDA PSD wheat production via World Agricultural Production mirror",
+      "source": "https://apps.fas.usda.gov/psdonline/",
+      "mirror": "https://github.com/HannahRitchie/world-agricultural-production/blob/eb34f784529aec8fa2d20a2d10082d9b32f37925/data/commodity/wheat.json",
+      "sha256": "323568eec72027bbafc4d5fc18af749903ba72a4c493823b6d912420fb447f62",
+      "filename": "wheat.json",
+      "series": [
+        "IN",
+        "US",
+        "AS"
+      ],
+      "unit": "thousand metric tonnes",
+      "horizon": 1,
+      "cadence": "year",
+      "development_start": "1995-01-01",
+      "holdout_start": "2010-01-01",
+      "end_exclusive": "2025-01-01",
+      "metric": "MAE",
+      "lower_bound": 0
+    }
+  ]
+}

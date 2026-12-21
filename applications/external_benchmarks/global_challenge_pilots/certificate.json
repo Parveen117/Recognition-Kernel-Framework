@@ -1,0 +1,425 @@
+{
+  "certificate_sha256": "b32e303a480baac18605caecb31d385e97e997ca154f3a433eb17cbbeb2d5051",
+  "datasets": [
+    {
+      "application": "environment.air_quality_error",
+      "first": "2010-01-01T00",
+      "id": "pm25",
+      "last": "2014-12-31T23",
+      "metric": "MAE",
+      "scope": "contract-aligned retrospective numeric forecast",
+      "series": {
+        "pm2.5": {
+          "development": {
+            "loss_denominator": 8598000,
+            "loss_numerator": {
+              "cut_0": 654408000,
+              "cut_20": 842813788,
+              "cut_5": 775474311,
+              "cut_50": 873207433,
+              "drift": 882977000,
+              "ewma20": 651940890,
+              "ewma50": 652227591,
+              "mean3": 657520460,
+              "mean7": 663900394,
+              "persistence": 654408000
+            },
+            "missing_origin": 80,
+            "missing_outcome": 82,
+            "paired": 8598,
+            "planned": 8760,
+            "record_sha256": "95a724d63c977aeb2a116de62abd0851edb3f682c5b294a6287e9d227f4ac378"
+          },
+          "holdout": {
+            "loss_denominator": 8566000,
+            "loss_numerator": {
+              "cut_0": 576192000,
+              "cut_20": 739065545,
+              "cut_5": 689544287,
+              "cut_50": 757161938,
+              "drift": 758956000,
+              "ewma20": 585013182,
+              "ewma50": 576622898,
+              "mean3": 581092159,
+              "mean7": 593872311,
+              "persistence": 576192000
+            },
+            "missing_origin": 95,
+            "missing_outcome": 99,
+            "paired": 8566,
+            "planned": 8760,
+            "record_sha256": "357115d38290df93704588eed79b31a73e9034214589313144e0b9b595f87555"
+          },
+          "selected_baseline": "ewma20",
+          "selected_candidate": "cut_0"
+        }
+      },
+      "source_sha256": "4127f868775e31b3956522adc0ec75af8937dde6a3896e8beed3a376c6d27f1c",
+      "timeline_rows": 43824,
+      "unit": "ug/m3 (hourly)"
+    },
+    {
+      "application": "water.groundwater_forecast_error",
+      "first": "2006-03-14",
+      "id": "water",
+      "last": "2020-06-30",
+      "metric": "MAE",
+      "scope": "retrospective numeric groundwater forecast; source depth units retained, site datum and unit conversion require review before operational import",
+      "series": {
+        "Depth_to_Groundwater_P24": {
+          "development": {
+            "loss_denominator": 1096000,
+            "loss_numerator": {
+              "cut_0": 97570,
+              "cut_20": 104307,
+              "cut_5": 98169,
+              "cut_50": 115695,
+              "drift": 141060,
+              "ewma20": 137631,
+              "ewma50": 105251,
+              "mean3": 114884,
+              "mean7": 139108,
+              "persistence": 97570
+            },
+            "missing_origin": 0,
+            "missing_outcome": 0,
+            "paired": 1096,
+            "planned": 1096,
+            "record_sha256": "62874293aaa7a4ea1c8cf0d84bcec904cd57323373f57156d02e9838b398ce51"
+          },
+          "holdout": {
+            "loss_denominator": 899000,
+            "loss_numerator": {
+              "cut_0": 92360,
+              "cut_20": 100121,
+              "cut_5": 93990,
+              "cut_50": 114337,
+              "drift": 143690,
+              "ewma20": 125972,
+              "ewma50": 97318,
+              "mean3": 105003,
+              "mean7": 124178,
+              "persistence": 92360
+            },
+            "missing_origin": 2,
+            "missing_outcome": 11,
+            "paired": 899,
+            "planned": 912,
+            "record_sha256": "557c1a229fbdb10bb98b3f99589f528ee7bd3b523e1851f1d88df21aefad6f4a"
+          },
+          "selected_baseline": "persistence",
+          "selected_candidate": "cut_0"
+        },
+        "Depth_to_Groundwater_P25": {
+          "development": {
+            "loss_denominator": 1096000,
+            "loss_numerator": {
+              "cut_0": 53010,
+              "cut_20": 54987,
+              "cut_5": 52349,
+              "cut_50": 60034,
+              "drift": 69270,
+              "ewma20": 96177,
+              "ewma50": 65026,
+              "mean3": 71377,
+              "mean7": 94477,
+              "persistence": 53010
+            },
+            "missing_origin": 0,
+            "missing_outcome": 0,
+            "paired": 1096,
+            "planned": 1096,
+            "record_sha256": "0fd617ab9e043aa83b198aadfedeb45c6e89decf2d94ff105193ba4854f15fb4"
+          },
+          "holdout": {
+            "loss_denominator": 899000,
+            "loss_numerator": {
+              "cut_0": 46910,
+              "cut_20": 48351,
+              "cut_5": 46101,
+              "cut_50": 53731,
+              "drift": 63740,
+              "ewma20": 85210,
+              "ewma50": 55983,
+              "mean3": 61070,
+              "mean7": 80224,
+              "persistence": 46910
+            },
+            "missing_origin": 2,
+            "missing_outcome": 11,
+            "paired": 899,
+            "planned": 912,
+            "record_sha256": "7d953cfdb982f929ae98a3e13cc508a1f7c7cd5586c0943b9b20af0aaa4ee2b4"
+          },
+          "selected_baseline": "persistence",
+          "selected_candidate": "cut_5"
+        }
+      },
+      "source_sha256": "affce7ca340781b6a7649bd1dda44d3fb13bfe961bb6b6a52a28d96f97d08a1f",
+      "timeline_rows": 5223,
+      "unit": "archive depth unit (signed)"
+    },
+    {
+      "application": "finance.stress_forecast_error",
+      "first": "1990-01-02",
+      "id": "vix",
+      "last": "2025-12-31",
+      "metric": "MAE",
+      "scope": "market volatility indicator proxy, not systemic financial risk or a trading signal",
+      "series": {
+        "CLOSE": {
+          "development": {
+            "loss_denominator": 1258000,
+            "loss_numerator": {
+              "cut_0": 1177600,
+              "cut_20": 1272475,
+              "cut_5": 1206612,
+              "cut_50": 1410046,
+              "drift": 1720780,
+              "ewma20": 1688734,
+              "ewma50": 1304638,
+              "mean3": 1420688,
+              "mean7": 1827375,
+              "persistence": 1177600
+            },
+            "missing_origin": 0,
+            "missing_outcome": 0,
+            "paired": 1258,
+            "planned": 1258,
+            "record_sha256": "5073d17964afae2e2d309607b9fcbd064e76d7539b10aac26477051ebca84942"
+          },
+          "holdout": {
+            "loss_denominator": 1787000,
+            "loss_numerator": {
+              "cut_0": 2146090,
+              "cut_20": 2316330,
+              "cut_5": 2191848,
+              "cut_50": 2568785,
+              "drift": 3202940,
+              "ewma20": 3143799,
+              "ewma50": 2321421,
+              "mean3": 2525917,
+              "mean7": 3297843,
+              "persistence": 2146090
+            },
+            "missing_origin": 0,
+            "missing_outcome": 0,
+            "paired": 1787,
+            "planned": 1787,
+            "record_sha256": "350f250b0bbbded4053164a67cbc425bc8d41bef769fc17717d7dbb42c54dc1b"
+          },
+          "selected_baseline": "persistence",
+          "selected_candidate": "cut_0"
+        }
+      },
+      "source_sha256": "7380d642a012b426172cef48d5a323410991cfb0ab078a8cc17280f77acc7e6c",
+      "timeline_rows": 9091,
+      "unit": "VIX index points"
+    },
+    {
+      "application": "climate.storm_outcome",
+      "first": "2012-01-01",
+      "id": "weather",
+      "last": "2015-12-31",
+      "metric": "Brier",
+      "scope": "adjacent heavy-rain proxy (precipitation >= 10 mm), not archived storm warning verification",
+      "series": {
+        "precipitation": {
+          "development": {
+            "loss_denominator": 365000000,
+            "loss_numerator": {
+              "cut_0": 68000000,
+              "cut_20": 68000000,
+              "cut_5": 68000000,
+              "cut_50": 68000000,
+              "drift": 68000000,
+              "ewma20": 41460959,
+              "ewma50": 46863784,
+              "mean3": 48006678,
+              "mean7": 43596177,
+              "persistence": 68000000
+            },
+            "missing_origin": 0,
+            "missing_outcome": 0,
+            "paired": 365,
+            "planned": 365,
+            "record_sha256": "7b0c9c601ee008c38156fd068a5fd80e77ff25541126c03f37ee82cc7ec010ee"
+          },
+          "holdout": {
+            "loss_denominator": 365000000,
+            "loss_numerator": {
+              "cut_0": 40000000,
+              "cut_20": 40000000,
+              "cut_5": 40000000,
+              "cut_50": 40000000,
+              "drift": 40000000,
+              "ewma20": 29320546,
+              "ewma50": 30961387,
+              "mean3": 33557785,
+              "mean7": 32290009,
+              "persistence": 40000000
+            },
+            "missing_origin": 0,
+            "missing_outcome": 0,
+            "paired": 365,
+            "planned": 365,
+            "record_sha256": "da889dd1ccd530dfca3786c56c7a9ac8317701fdf53409d057cb5311a7d62d4b"
+          },
+          "selected_baseline": "ewma20",
+          "selected_candidate": "cut_0"
+        }
+      },
+      "source_sha256": "0845078a290b48e3149ab8639966824110a251db4e06fc144c06ebb534af23be",
+      "timeline_rows": 1461,
+      "unit": "event probability"
+    },
+    {
+      "application": "food_security.crop_forecast_error",
+      "first": "1960-01-01",
+      "id": "wheat",
+      "last": "2024-01-01",
+      "metric": "MAE",
+      "scope": "annual wheat production totals (not yield per hectare); revised USDA archive, excludes provisional and projection years; not an operational pre-harvest forecast",
+      "series": {
+        "AS": {
+          "development": {
+            "loss_denominator": 15000,
+            "loss_numerator": {
+              "cut_0": 91121000,
+              "cut_20": 100845289,
+              "cut_5": 92588190,
+              "cut_50": 121505394,
+              "drift": 158194000,
+              "ewma20": 82173936,
+              "ewma50": 75236752,
+              "mean3": 81156666,
+              "mean7": 82188428,
+              "persistence": 91121000
+            },
+            "missing_origin": 0,
+            "missing_outcome": 0,
+            "paired": 15,
+            "planned": 15,
+            "record_sha256": "7b0503a86ccbf1a915aa2e96fe7c02d33a6f16153c8a2e426023aacb083aaee3"
+          },
+          "holdout": {
+            "loss_denominator": 15000,
+            "loss_numerator": {
+              "cut_0": 96278000,
+              "cut_20": 96702942,
+              "cut_5": 96484628,
+              "cut_50": 105518090,
+              "drift": 145900000,
+              "ewma20": 95654832,
+              "ewma50": 98173914,
+              "mean3": 105737999,
+              "mean7": 101489429,
+              "persistence": 96278000
+            },
+            "missing_origin": 0,
+            "missing_outcome": 0,
+            "paired": 15,
+            "planned": 15,
+            "record_sha256": "09a446d46da51f815db9de716cd0bb5c5354b85791a0d2384ac39d85e332fa63"
+          },
+          "selected_baseline": "ewma50",
+          "selected_candidate": "cut_0"
+        },
+        "IN": {
+          "development": {
+            "loss_denominator": 15000,
+            "loss_numerator": {
+              "cut_0": 68009000,
+              "cut_20": 67361231,
+              "cut_5": 63648710,
+              "cut_50": 78538780,
+              "drift": 110223000,
+              "ewma20": 108799252,
+              "ewma50": 62922456,
+              "mean3": 62630669,
+              "mean7": 92695002,
+              "persistence": 68009000
+            },
+            "missing_origin": 0,
+            "missing_outcome": 0,
+            "paired": 15,
+            "planned": 15,
+            "record_sha256": "b247bb30206d69afd8aa145eac1fee91736c57c8d328fd9d9db9b72744bb0a0a"
+          },
+          "holdout": {
+            "loss_denominator": 15000,
+            "loss_numerator": {
+              "cut_0": 65183000,
+              "cut_20": 60327107,
+              "cut_5": 57022786,
+              "cut_50": 71041433,
+              "drift": 94323000,
+              "ewma20": 154283438,
+              "ewma50": 90723835,
+              "mean3": 95723998,
+              "mean7": 138277999,
+              "persistence": 65183000
+            },
+            "missing_origin": 0,
+            "missing_outcome": 0,
+            "paired": 15,
+            "planned": 15,
+            "record_sha256": "a19add68668fe783060b98645ee68561b263855eed238d59e29bd2867a067bb4"
+          },
+          "selected_baseline": "mean3",
+          "selected_candidate": "cut_5"
+        },
+        "US": {
+          "development": {
+            "loss_denominator": 15000,
+            "loss_numerator": {
+              "cut_0": 101388000,
+              "cut_20": 107975013,
+              "cut_5": 103865428,
+              "cut_50": 119915118,
+              "drift": 142095000,
+              "ewma20": 79237386,
+              "ewma50": 88707102,
+              "mean3": 100958665,
+              "mean7": 80564000,
+              "persistence": 101388000
+            },
+            "missing_origin": 0,
+            "missing_outcome": 0,
+            "paired": 15,
+            "planned": 15,
+            "record_sha256": "0e6bccbfad6d33f1841a7c6684b4fe879cd26f550ee3dc80c2e0945f192e8598"
+          },
+          "holdout": {
+            "loss_denominator": 15000,
+            "loss_numerator": {
+              "cut_0": 64240000,
+              "cut_20": 73158554,
+              "cut_5": 66966743,
+              "cut_50": 81380640,
+              "drift": 101880000,
+              "ewma20": 64875142,
+              "ewma50": 59094758,
+              "mean3": 63157666,
+              "mean7": 68091000,
+              "persistence": 64240000
+            },
+            "missing_origin": 0,
+            "missing_outcome": 0,
+            "paired": 15,
+            "planned": 15,
+            "record_sha256": "0129d16c06adf5f359ec65aa757e6071fd02ea347f18b915363bd6c6a11b3a83"
+          },
+          "selected_baseline": "ewma20",
+          "selected_candidate": "cut_0"
+        }
+      },
+      "source_sha256": "323568eec72027bbafc4d5fc18af749903ba72a4c493823b6d912420fb447f62",
+      "timeline_rows": 65,
+      "unit": "thousand metric tonnes"
+    }
+  ],
+  "manifest_sha256": "2bd58836200d663d5127d7142a4a425b5f1c0aa37eb8734bfc02c3da1b4c269a",
+  "runner_sha256": "204c718b5d34ea971cdbc2475dbbfb4ec99687b6dee9972a985fd13d31c17707",
+  "schema": "global-challenge-retrospective-v1"
+}

@@ -2,6 +2,8 @@
 
 **Start with [Relational Science — science you can execute and challenge](RELATIONAL_SCIENCE.md).** A research claim carries its assumptions, a runnable verifier, a replayable record and a possible falsifier. The guide begins with the concrete IEL history-collision experiment, then follows the same recognition question through AI, mathematical proof, quantum models, thermodynamics, language and real-data applications. Each kind of evidence has its own scope.
 
+**Global challenge applications — [real-data pilots and deployment gates](applications/external_benchmarks/global_challenge_pilots/README.md) (21 December 2026):** all 30 operational contracts are mapped to comparator and field-acceptance requirements; five hash-pinned public archives now have exact Python replays across eight series (12,561/12,781 comparable holdout targets). India annual wheat production MAE is 12.52% lower than persistence (15 held-out years) and one groundwater well improves by 1.72%; most correction models select zero, and the conventional rainfall-probability baseline wins. These are bounded retrospective results, not field certification or general model superiority.
+
 <!-- RELATIONAL_INTELLIGENCE:START -->
 ## Flagship research: Relational Intelligence — recognition before commitment
 
@@ -84,6 +86,8 @@ recorded benchmarks and claim boundaries are linked explicitly.
 extends all 30 checks with real-record ingestion, saved policies, retained evidence,
 an operator review interface and a persistent single-host service. Supplied forecasts
 and observations retain their provenance; field performance is evaluated separately.
+
+**New data-to-pilot workflow:** [reproduce five real-data archive comparisons](applications/external_benchmarks/global_challenge_pilots/README.md), inspect the [Python certificate](applications/external_benchmarks/global_challenge_pilots/certificate.json) and check the [30-contract evidence and acquisition matrix](applications/external_benchmarks/global_challenge_pilots/application_matrix.tsv). The dependency-free runner supports exact replay, archive-only shadow forecasts and a complete-cohort export; operational acceptance still requires independent source records and site review.
 
 **Use a batch workflow for any application:** [Download its CSV template, preview the
 decisions and inspect its report](applications/recognition_ops/APPLICATION_WORKFLOWS.md).
