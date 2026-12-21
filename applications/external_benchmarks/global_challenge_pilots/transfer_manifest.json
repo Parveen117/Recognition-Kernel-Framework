@@ -1,0 +1,52 @@
+{
+  "version": "2026-12-21.transfer.1",
+  "previous_runner_sha256": "71a96570fe08b244b923000eb554eb6eb56d463e9001dcbb4a1deab1205e2fd9",
+  "previous_protocol_sha256": "a8c2abff27bc395d39b129a914a5c2ad3c95f53125a848af8048a0977e28ef95",
+  "previous_certificate_sha256": "524d5d342bba64d513a0514a922b1550c53cd9477517f1b5e1f8eb1903f1111e",
+  "source": {
+    "id": "power",
+    "development_start": "2010-01-01",
+    "end_exclusive": "2011-12-30",
+    "note": "Source issue and outcome records end before the first target UTC day. Earlier published German holdout is not used."
+  },
+  "context_modes": ["trend", "weekday", "weekday_trend", "phase", "joint"],
+  "alpha_percent": [2, 10, 30],
+  "ensemble_sizes": [1, 3],
+  "context_prior_count": 16,
+  "transfer_prior_count": 32,
+  "gate_window": 30,
+  "gate_min_matured": 8,
+  "prefix_days": [30, 90],
+  "targets": [
+    {
+      "id": "victoria",
+      "dataset": "AEMO operational electricity demand, tsibbledata vic_elec",
+      "source": "https://tsibbledata.tidyverts.org/reference/vic_elec.html",
+      "mirror": "https://github.com/vincentarelbundock/Rdatasets/blob/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/tsibbledata/vic_elec.csv",
+      "filename": "victoria.csv",
+      "sha256": "21727117d26cf16384cbc9bfd895bb437cc797155646a39d1cc3feeff14da452",
+      "timestamp_column": "Time",
+      "reading_column": "Demand",
+      "interval_minutes": 30,
+      "start": "2012-01-01",
+      "end_exclusive": "2015-01-01",
+      "unit": "daily mean of archived half-hour demand (MWh per source documentation)",
+      "scope": "UTC daily mean; not a grid outage prediction"
+    },
+    {
+      "id": "spain",
+      "dataset": "Spain 2019 hourly power_demand research-project archive",
+      "source": "https://github.com/ignaciopr/Energy-Analysis-of-Spain-in-2019",
+      "mirror": "https://github.com/ignaciopr/Energy-Analysis-of-Spain-in-2019/blob/733b9d497f54e5db45df9a0da57fbfbbfcee6613/energy.csv",
+      "filename": "spain.csv",
+      "sha256": "69b14b4131414640dfe8bc6e1a69e10659fb216fc7658ab76adca72f37b49953",
+      "timestamp_column": "datetime",
+      "reading_column": "power_demand",
+      "interval_minutes": 60,
+      "start": "2019-01-01",
+      "end_exclusive": "2020-01-01",
+      "unit": "daily mean in archive power_demand units",
+      "scope": "Archive-labelled Spain demand; independent original monitoring provenance and units not confirmed"
+    }
+  ]
+}

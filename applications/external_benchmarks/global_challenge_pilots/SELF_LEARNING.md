@@ -17,6 +17,8 @@ adds independent historical archives for German daily electricity demand and
 Melbourne daily minimum temperature. Those are new to this campaign; earlier
 archive holdouts are explicitly revisited comparisons.
 
+**Continuation:** [Transferable recognition relations](TRANSFER_LEARNING.md) evaluates dimensionless German-trained reliability states on Victoria and Spain demand archives, including cold-start and adaptive transfer comparisons. This stage preserves the original learning certificate.
+
 ## A first strong signal: learning the rhythm of the power grid
 
 Real Open Power System Data German electricity consumption, 2006–2017
