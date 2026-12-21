@@ -2,6 +2,8 @@
 
 **21 December 2026 | 30 operational contracts, 15 domains, 5 pinned real-data archives, 8 evaluated series.** The existing [Recognition Operations](../../recognition_ops/README.md) single-host application suite already covers all 30 contracts. This increment adds an offline, standard-library comparative forecasting adapter, exact replay certificates, full-cohort export and an [application-by-application evidence matrix](application_matrix.tsv). It is not a new production deployment or validation of all 30 applications.
 
+**Next research stage:** [Recognition Self-Learning Programme](SELF_LEARNING.md) learns conditional forecast reliability from retained outcomes, trains and restores checkpoints, and evaluates on two additional real-data archives. The strongest new result is Germany daily electricity demand; the full learning curve, comparisons and trained certificate are available there. This original five-archive benchmark is preserved unchanged.
+
 ## Held-out results
 
 Candidate = development-selected residual correction, with the zero-correction (persistence) option; conventional comparator = development-selected best of six ordinary forecasts. The whole holdout is scored without reselection. Lower is better; units differ. The adjacent proxy tasks are deliberately labelled.

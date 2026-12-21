@@ -1,0 +1,48 @@
+{
+  "version": "2026-12-21.self-learning.1",
+  "previous_manifest_sha256": "2bd58836200d663d5127d7142a4a425b5f1c0aa37eb8734bfc02c3da1b4c269a",
+  "previous_certificate_sha256": "a089143899096024e3473259ba7738bd82c87f24d56930d5e141792d68f85988",
+  "previous_runner_sha256": "204c718b5d34ea971cdbc2475dbbfb4ec99687b6dee9972a985fd13d31c17707",
+  "loss_ewma_alpha_percent": [2, 10, 30],
+  "ensemble_sizes": [1, 3],
+  "context_modes": ["trend", "phase", "joint"],
+  "context_prior_count": 16,
+  "checkpoint_percent": [25, 50, 100],
+  "new_archives": [
+    {
+      "id": "power",
+      "dataset": "Open Power System Data Germany daily electricity consumption via jenfly preprocessing",
+      "scope": "Daily electricity consumption; grid demand proxy, not an outage prediction",
+      "source": "https://open-power-system-data.org/",
+      "mirror": "https://github.com/jenfly/opsd/blob/e62374961f90a1accced6d2bbca5afe7f9e05045/opsd_germany_daily.csv",
+      "sha256": "729b025d984497827cb6b89048d7c2c6a551e7aa727bc47ea0b74a2d1e84675d",
+      "filename": "power.csv",
+      "series": ["Consumption"],
+      "unit": "GWh per day",
+      "cadence": "day",
+      "horizon": 1,
+      "development_start": "2013-01-01",
+      "holdout_start": "2015-01-01",
+      "end_exclusive": "2018-01-01",
+      "metric": "MAE",
+      "lower_bound": 0
+    },
+    {
+      "id": "melbourne",
+      "dataset": "Daily minimum temperature Melbourne 1981-1990; Time Series Data Library citing Australian Bureau of Meteorology",
+      "scope": "Measured next-day minimum temperature; local weather forecast proxy, not long-term climate model or storm warning",
+      "source": "https://github.com/jbrownlee/Datasets/blob/d20fcb6402ae34e653d4513b00f39257bb37ed7f/daily-min-temperatures.names",
+      "mirror": "https://github.com/jbrownlee/Datasets/blob/d20fcb6402ae34e653d4513b00f39257bb37ed7f/daily-min-temperatures.csv",
+      "sha256": "8b9de63ed6789492bf497625e7f9beb96a63d367b4b0a21754006f749fa5e5da",
+      "filename": "melbourne.csv",
+      "series": ["Temp"],
+      "unit": "degrees C",
+      "cadence": "day",
+      "horizon": 1,
+      "development_start": "1987-01-01",
+      "holdout_start": "1989-01-01",
+      "end_exclusive": "1991-01-01",
+      "metric": "MAE"
+    }
+  ]
+}
