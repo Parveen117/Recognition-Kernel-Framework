@@ -8,6 +8,8 @@
 
 **New complementary-memory applications (22 December 2026):** [real-data weather, power and exact quantum recognition](DISCOVERED_FOUNDATIONS_APPLICATIONS.md). Seattle's revisited 365-day heavy-rain proxy has Brier 0.073817 versus previous EWMA 0.080330; Germany's 1,096-day demand forecast gives MAE 40.421392 GWh/day versus weekly seasonal naive 49.234460, but the earlier frozen learner (34.62313) remains stronger. Matched conventional estimators tie exactly. On a declared ideal Bloch carrier, H-only recognition of future Z requires one added channel, H/S requires two. Eight focused controls and exact source-pinned replay; reused archive holdouts, no hardware or field validation.
 
+**Additional developed global challenge — [ATHENA v11: space-mission safety and observation integrity](../../../ATHENA_SPACE_MISSION_SAFETY.md).** Civilian spacecraft research, including the ISRO-oriented track: implemented recognition-based observation-integrity and retained-history simulation, extended through v11. Its recorded 16 December Python 3.12 CI run passed **101 ATHENA tests**; the engineering archive includes 12 certificate-labelled results and a separate v11 study. The source and detailed results remain access-controlled; synthetic software evidence is not flight validation or ISRO endorsement. This is a separate developed application alongside the 15-domain / 30-check public programme.
+
 ## Held-out results
 
 Candidate = development-selected residual correction, with the zero-correction (persistence) option; conventional comparator = development-selected best of six ordinary forecasts. The whole holdout is scored without reselection. Lower is better; units differ. The adjacent proxy tasks are deliberately labelled.
