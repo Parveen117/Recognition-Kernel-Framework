@@ -1,0 +1,557 @@
+{
+  "protocol_sha256": "dd29e6669a9e17f337a58a143e77095650c36e54e0208ee8944b8c76ab302df4",
+  "results": [
+    {
+      "changed_predictions": 338,
+      "dataset": "seattle",
+      "denominator": 365000000,
+      "development_choice": "expanded",
+      "expanded_selection": {
+        "configuration": [
+          "trend",
+          2,
+          3
+        ],
+        "configuration_losses": [
+          39271184,
+          38430249,
+          43058112,
+          41630231,
+          50352791,
+          45362207,
+          40133426,
+          38847235,
+          40665993,
+          39739419,
+          47617339,
+          44837174,
+          42014344,
+          41618963,
+          45139953,
+          42967198,
+          49175153,
+          46500253
+        ],
+        "loss": 38430249,
+        "paired": 364,
+        "static_index": 9,
+        "static_losses": [
+          68000000,
+          48006678,
+          43596177,
+          68000000,
+          41454559,
+          46863768,
+          80000000,
+          66000000,
+          37460640,
+          37413318,
+          38279285
+        ]
+      },
+      "experts": [
+        "persistence",
+        "mean3",
+        "mean7",
+        "drift",
+        "ewma20",
+        "ewma50",
+        "season_short",
+        "season_long",
+        "rain_order1",
+        "rain_order2",
+        "rain_order3"
+      ],
+      "final_state_sha256": "5c803cce60a28b2b021cbb9dbb07a10fba7a1bfb7c9ee2665923c04ccffd9e19",
+      "holdout": {
+        "missing_origin": 0,
+        "missing_target": 0,
+        "paired": 365,
+        "planned": 365
+      },
+      "metric": "Brier",
+      "numerators": {
+        "best_static": 26922322,
+        "development_choice": 27906016,
+        "expanded": 27906016,
+        "expanded_old_config": 26852340,
+        "matched": 27906016,
+        "original": 29648499,
+        "original_new_config": 30993469,
+        "persistence": 40000000,
+        "rain_order1": 27194114,
+        "rain_order2": 26922322,
+        "rain_order3": 26805480
+      },
+      "original_selection": {
+        "configuration": [
+          "phase",
+          2,
+          3
+        ],
+        "configuration_losses": [
+          42295802,
+          42549505,
+          49905913,
+          46178858,
+          56663454,
+          49799262,
+          42304809,
+          41831688,
+          43769214,
+          43584762,
+          52125674,
+          47374077,
+          44115333,
+          43896913,
+          50696278,
+          47442827,
+          51507911,
+          48851973
+        ],
+        "loss": 41831688,
+        "paired": 364,
+        "static_index": 4,
+        "static_losses": [
+          68000000,
+          48006678,
+          43596177,
+          68000000,
+          41454559,
+          46863768,
+          80000000,
+          66000000
+        ]
+      },
+      "rain_ablations": {
+        "binary_history": {
+          "configuration": [
+            "phase",
+            2,
+            3
+          ],
+          "development_loss": 40146550,
+          "numerator": 28159973,
+          "paired": 365
+        },
+        "one_category_day": {
+          "configuration": [
+            "trend",
+            2,
+            3
+          ],
+          "development_loss": 38894567,
+          "numerator": 28375168,
+          "paired": 365
+        }
+      },
+      "records_sha256": "05ffc2f3571bc5475985610d14576a09b629eaecc30da9193e086a6218d1d725",
+      "unit": "probability",
+      "updates": 1459
+    },
+    {
+      "changed_predictions": 362,
+      "dataset": "new_york",
+      "denominator": 365000000,
+      "development_choice": "expanded",
+      "expanded_selection": {
+        "configuration": [
+          "trend",
+          2,
+          3
+        ],
+        "configuration_losses": [
+          32689397,
+          32442679,
+          36536487,
+          34209066,
+          40299698,
+          36597143,
+          33241511,
+          33059572,
+          39975301,
+          36326530,
+          46905380,
+          40117502,
+          33282360,
+          33869320,
+          40509215,
+          36161673,
+          44612709,
+          38849313
+        ],
+        "loss": 32442679,
+        "paired": 364,
+        "static_index": 10,
+        "static_losses": [
+          66000000,
+          45209789,
+          38173028,
+          66000000,
+          36773496,
+          44420653,
+          68000000,
+          56000000,
+          32480644,
+          32466090,
+          32314246
+        ]
+      },
+      "experts": [
+        "persistence",
+        "mean3",
+        "mean7",
+        "drift",
+        "ewma20",
+        "ewma50",
+        "season_short",
+        "season_long",
+        "rain_order1",
+        "rain_order2",
+        "rain_order3"
+      ],
+      "final_state_sha256": "4f980dd93730db32e0d5e311da1888e900d3a9233224148f2efacee659a298c3",
+      "holdout": {
+        "missing_origin": 0,
+        "missing_target": 0,
+        "paired": 365,
+        "planned": 365
+      },
+      "metric": "Brier",
+      "numerators": {
+        "best_static": 28322687,
+        "development_choice": 28177958,
+        "expanded": 28177958,
+        "expanded_old_config": 28198931,
+        "matched": 28177958,
+        "original": 32089243,
+        "original_new_config": 32402700,
+        "persistence": 60000000,
+        "rain_order1": 28208101,
+        "rain_order2": 28202257,
+        "rain_order3": 28322687
+      },
+      "original_selection": {
+        "configuration": [
+          "trend",
+          2,
+          1
+        ],
+        "configuration_losses": [
+          35964044,
+          36453230,
+          42855558,
+          38973426,
+          44120383,
+          40092986,
+          40481932,
+          39155164,
+          45521150,
+          42011574,
+          53935631,
+          45891442,
+          39456437,
+          39487257,
+          46158942,
+          41475959,
+          49723671,
+          42881584
+        ],
+        "loss": 35964044,
+        "paired": 364,
+        "static_index": 4,
+        "static_losses": [
+          66000000,
+          45209789,
+          38173028,
+          66000000,
+          36773496,
+          44420653,
+          68000000,
+          56000000
+        ]
+      },
+      "rain_ablations": {
+        "binary_history": {
+          "configuration": [
+            "trend",
+            2,
+            3
+          ],
+          "development_loss": 32668506,
+          "numerator": 28518912,
+          "paired": 365
+        },
+        "one_category_day": {
+          "configuration": [
+            "trend",
+            2,
+            1
+          ],
+          "development_loss": 32480644,
+          "numerator": 28208101,
+          "paired": 365
+        }
+      },
+      "records_sha256": "712faf0fa13e211af4c8f3078b31e29df9a78f1d453b0562e0e8e3ed6b1b2c6d",
+      "unit": "probability",
+      "updates": 1459
+    },
+    {
+      "changed_predictions": 1096,
+      "dataset": "germany",
+      "denominator": 1096000,
+      "development_choice": "expanded",
+      "expanded_selection": {
+        "configuration": [
+          "phase",
+          10,
+          3
+        ],
+        "configuration_losses": [
+          28812619,
+          27062139,
+          29460056,
+          26816613,
+          31744031,
+          29891786,
+          24225171,
+          23046503,
+          22835087,
+          22542795,
+          25654829,
+          24342600,
+          25128692,
+          24477819,
+          24542710,
+          23078925,
+          25531297,
+          24084308
+        ],
+        "loss": 22542795,
+        "paired": 729,
+        "static_index": 9,
+        "static_losses": [
+          74230561,
+          106675387,
+          87218737,
+          115073108,
+          94022664,
+          91913278,
+          37649139,
+          95173424,
+          31914818,
+          28014514,
+          35286475
+        ]
+      },
+      "experts": [
+        "persistence",
+        "mean3",
+        "mean7",
+        "drift",
+        "ewma20",
+        "ewma50",
+        "season_short",
+        "season_long",
+        "weekly_change",
+        "half_change",
+        "median_change"
+      ],
+      "final_state_sha256": "3e43d56149fc983a65429f633f7fd4e0f1b68fa094699a54c181833a92f77d9e",
+      "holdout": {
+        "missing_origin": 0,
+        "missing_target": 0,
+        "paired": 1096,
+        "planned": 1096
+      },
+      "metric": "MAE",
+      "numerators": {
+        "best_static": 40272449,
+        "development_choice": 32257190,
+        "expanded": 32257190,
+        "expanded_old_config": 33091947,
+        "half_change": 40272449,
+        "matched": 32257190,
+        "median_change": 48627147,
+        "original": 38168803,
+        "original_new_config": 46460442,
+        "persistence": 112037043,
+        "weekly_change": 44301846
+      },
+      "original_selection": {
+        "configuration": [
+          "phase",
+          2,
+          1
+        ],
+        "configuration_losses": [
+          32594599,
+          42595780,
+          35481550,
+          46768936,
+          37745856,
+          52974286,
+          26306490,
+          31133076,
+          26692659,
+          30387781,
+          28343879,
+          31350840,
+          28916237,
+          32466535,
+          27431782,
+          30572494,
+          28147105,
+          31441569
+        ],
+        "loss": 26306490,
+        "paired": 729,
+        "static_index": 6,
+        "static_losses": [
+          74230561,
+          106675387,
+          87218737,
+          115073108,
+          94022664,
+          91913278,
+          37649139,
+          95173424
+        ]
+      },
+      "rain_ablations": {},
+      "records_sha256": "bfef188fcde09b2e18fe08bbad02dbe9249272c3f367cdea1c6998b4bc80af3a",
+      "unit": "GWh/day",
+      "updates": 4381
+    },
+    {
+      "changed_predictions": 311,
+      "dataset": "pjm",
+      "denominator": 361000,
+      "development_choice": "expanded",
+      "expanded_selection": {
+        "configuration": [
+          "phase",
+          10,
+          3
+        ],
+        "configuration_losses": [
+          565908186,
+          545715222,
+          606810278,
+          572842434,
+          670378205,
+          604517598,
+          604812297,
+          549765255,
+          539079519,
+          516920831,
+          588791881,
+          561634037,
+          591214975,
+          557566310,
+          549877047,
+          524851093,
+          617469901,
+          573071614
+        ],
+        "loss": 516920831,
+        "paired": 361,
+        "static_index": 9,
+        "static_losses": [
+          663445656,
+          908896478,
+          798492543,
+          907258399,
+          786684548,
+          772279384,
+          848691139,
+          1222335842,
+          631426990,
+          622420579,
+          845492045
+        ]
+      },
+      "experts": [
+        "persistence",
+        "mean3",
+        "mean7",
+        "drift",
+        "ewma20",
+        "ewma50",
+        "season_short",
+        "season_long",
+        "weekly_change",
+        "half_change",
+        "median_change"
+      ],
+      "final_state_sha256": "20c19864ca237f266d53ac3b8d06e668d57330d176b4f769701d06b81465dd60",
+      "holdout": {
+        "missing_origin": 2,
+        "missing_target": 2,
+        "paired": 361,
+        "planned": 365
+      },
+      "metric": "MAE",
+      "numerators": {
+        "best_static": 589609477,
+        "development_choice": 484897395,
+        "expanded": 484897395,
+        "expanded_old_config": 484897395,
+        "half_change": 589609477,
+        "matched": 484897395,
+        "median_change": 760199948,
+        "original": 512745831,
+        "original_new_config": 512745831,
+        "persistence": 673045623,
+        "weekly_change": 565183029
+      },
+      "original_selection": {
+        "configuration": [
+          "phase",
+          10,
+          3
+        ],
+        "configuration_losses": [
+          647507245,
+          607841860,
+          640417825,
+          644190163,
+          738835432,
+          679825093,
+          617921525,
+          581818615,
+          571662440,
+          542945707,
+          619253592,
+          567896854,
+          589142779,
+          576337459,
+          562775633,
+          544337431,
+          611332180,
+          571168570
+        ],
+        "loss": 542945707,
+        "paired": 361,
+        "static_index": 0,
+        "static_losses": [
+          663445656,
+          908896478,
+          798492543,
+          907258399,
+          786684548,
+          772279384,
+          848691139,
+          1222335842
+        ]
+      },
+      "rain_ablations": {},
+      "records_sha256": "055eabc6788c6046f409b0742a25b2fa947df6a0cf1c44f2421a6d8db280982f",
+      "unit": "MW daily mean",
+      "updates": 1352
+    }
+  ],
+  "runner_sha256": "fd080992b94e59efac72451eb00ea0f695f4b61e26e89b6a0420ae64451da7b0",
+  "schema": "recognition-memory-forecast-v1"
+}

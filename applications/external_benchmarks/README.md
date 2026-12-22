@@ -7,6 +7,8 @@ additive offline adapter, not a change to the 30 application contracts.
 The existing grid.warning_outcome contract concerns outage windows, NOT load
 forecasting; these new load experiments cannot validate outage warnings.
 
+**22 December follow-up** · [Theorems and application citations](FRAMEWORK_APPLICATION_CITATIONS.md) · [Summary verification and role reversal](TYPED_SUMMARY_GATE.md) · [Self-learning forecast comparison](global_challenge_pilots/MEMORY_LEARNING.md) · [Bell-pair diagnosis](https://github.com/Parveen117/quantum-classical-provisional/blob/8485327899347712479bf559df2d856e449d37d7/native_relational_qc/BELL_MEMORY.md).
+
 ## Reproduce
 Use Python 3.12.16, numpy 2.3.5, scikit-learn 1.8.0.
 Run from this directory with independently downloaded source data, not data

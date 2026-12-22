@@ -36,6 +36,10 @@ Here \(\mathsf J_\gamma=P_yU_\gamma Q_x\) and \(\mathsf C_\gamma=Q_yU_\gamma P_x
 
 The additional term is the seam residue from an intermediate complementary channel. For a form \(G_x\), the public calculus also defines the transition difference \(\Delta_\gamma G=A_\gamma^*G_yA_\gamma-G_x\), and the recognition residue \(\operatorname{Res}_\gamma^G=\Delta_\gamma G-\Lambda_\gamma^G\), where the ledger \(\Lambda_\gamma^G\) must be declared independently of the evaluated packet. See Definitions 4.1 and 7.1, Theorems 5.1 and 7.2, and Section 8 in the linked source. These identities have stated algebraic hypotheses; they are not a claim about all physical dynamics.
 
+## Applications with theory citations
+
+Follow [each application to its exact theorem and evidence](applications/external_benchmarks/FRAMEWORK_APPLICATION_CITATIONS.md). MR-01 governs mandatory summary checks, MR-02 gives the linear memory requirement for weekly corrections, and RSC §5 with MR-04 explains how a Bell-pair correlation can disappear and return under later gates. [BibTeX for the archived sources](applications/external_benchmarks/framework_sources.bib).
+
 ## Further reading and independent checks
 
 - [Morphic Recognition theorem programme](theorum/morphic_recognition/README.md): distinguish general proofs from finite executable obligation checks and negative controls.

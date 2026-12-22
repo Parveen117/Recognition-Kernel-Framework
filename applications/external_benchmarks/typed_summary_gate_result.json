@@ -1,0 +1,106 @@
+{
+  "adapter_sha256": "18bb6230846f56b1e088d8e0cd7fa178b208b9eec3e7b86d074c330c0784403b",
+  "base": "894e64c811b0a5344b266d70bf19308008131f0e",
+  "benchmark": "c103204b9ce28d6bbad859304bf30de72b8ed8fe",
+  "cohort_sha256": "d8f842e61618176af2022f8453db42b2fb5bdf59c8a9e32881928be52433e941",
+  "comparison": {
+    "conventional_conjunction": {
+      "cleared": 9,
+      "cleared_annotated": 1,
+      "cleared_unmarked": 8,
+      "reviewed_annotated": 195,
+      "reviewed_unmarked": 696
+    },
+    "matched_count_low_residue": {
+      "cleared": 9,
+      "cleared_annotated": 1,
+      "cleared_unmarked": 8,
+      "reviewed_annotated": 195,
+      "reviewed_unmarked": 696
+    },
+    "typed_veto": {
+      "cleared": 9,
+      "cleared_annotated": 1,
+      "cleared_unmarked": 8,
+      "reviewed_annotated": 195,
+      "reviewed_unmarked": 696
+    },
+    "unchanged_rnke": {
+      "cleared": 30,
+      "cleared_annotated": 4,
+      "cleared_unmarked": 26,
+      "reviewed_annotated": 192,
+      "reviewed_unmarked": 678
+    }
+  },
+  "decisions_sha256": "8deb4fd1d4a9e74f26d96e3fa3c6ea36226026f4ff781952f8c05b2eec8b3d34",
+  "engine": "454f3b19725b61f17d1ad8489a6491939f5f673f",
+  "engine_sha256": "de1601472d7bb214d48f997116ca1a99d11657a3278faaf0f4726f91abfe46d7",
+  "responses": 900,
+  "runner_sha256": "ef40da1093d53e8b11b46ec0310232b9c8d3a27a4ed64341bc761944f428ef2d",
+  "schema": "mr01-summary-v1",
+  "scope": "Retrospective Summary test. Clearance is only a review decision.",
+  "sources": 150,
+  "synthetic_controls": {
+    "exact": {
+      "clear": true,
+      "residues": {
+        "anchor": 0,
+        "empty_input": 0,
+        "local_number": 0,
+        "local_polarity": 0,
+        "upstream_review": 0
+      },
+      "upstream_clear": true,
+      "witnesses": [
+        0,
+        1
+      ]
+    },
+    "negation_swap": {
+      "clear": false,
+      "residues": {
+        "anchor": 0,
+        "empty_input": 0,
+        "local_number": 0,
+        "local_polarity": 2,
+        "upstream_review": 0
+      },
+      "upstream_clear": true,
+      "witnesses": [
+        null,
+        null
+      ]
+    },
+    "number_swap": {
+      "clear": false,
+      "residues": {
+        "anchor": 0,
+        "empty_input": 0,
+        "local_number": 2,
+        "local_polarity": 0,
+        "upstream_review": 0
+      },
+      "upstream_clear": true,
+      "witnesses": [
+        null,
+        null
+      ]
+    },
+    "unresolved_role_reversal": {
+      "clear": true,
+      "residues": {
+        "anchor": 0,
+        "empty_input": 0,
+        "local_number": 0,
+        "local_polarity": 0,
+        "upstream_review": 0
+      },
+      "upstream_clear": true,
+      "witnesses": [
+        0
+      ]
+    }
+  },
+  "theory": "theorum/morphic_recognition/01_typed_residue_non_cancellation.md \u00a73.1, \u00a73.2"
+}

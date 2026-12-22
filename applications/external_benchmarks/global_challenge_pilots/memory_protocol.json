@@ -1,0 +1,36 @@
+{
+  "schema": "recognition-memory-forecast-v1",
+  "foundation_commit": "894e64c811b0a5344b266d70bf19308008131f0e",
+  "sources": {
+    "benchmark.py": "204c718b5d34ea971cdbc2475dbbfb4ec99687b6dee9972a985fd13d31c17707",
+    "self_learning.py": "71a96570fe08b244b923000eb554eb6eb56d463e9001dcbb4a1deab1205e2fd9",
+    "learning_manifest.json": "a8c2abff27bc395d39b129a914a5c2ad3c95f53125a848af8048a0977e28ef95",
+    "discovery_memory.py": "4026cc984028fecd0f36fe736efb4f1cf647a8493f5c7c85b2b1cbf3aa84e453"
+  },
+  "sites": [
+    {
+      "id": "seattle", "file": "weather.csv", "unit": "probability", "metric": "Brier",
+      "source": "https://github.com/vega/vega-datasets/blob/360675726da45d8f416ba57ffff2c0cec05c5e4b/data/seattle-weather.csv",
+      "sha256": "0845078a290b48e3149ab8639966824110a251db4e06fc144c06ebb534af23be",
+      "start": "2012-01-01", "development_start": "2014-01-01", "holdout_start": "2015-01-01", "end_exclusive": "2016-01-01"
+    },
+    {
+      "id": "new_york", "file": "cities.csv", "unit": "probability", "metric": "Brier",
+      "source": "https://github.com/vega/vega-datasets/blob/360675726da45d8f416ba57ffff2c0cec05c5e4b/data/weather.csv",
+      "sha256": "27219f1ca8dbd94c9b6f4b9f4f52ab2f1eb33dfdcf719cd9fc6481ed50b74549",
+      "start": "2012-01-01", "development_start": "2014-01-01", "holdout_start": "2015-01-01", "end_exclusive": "2016-01-01"
+    },
+    {
+      "id": "germany", "file": "power.csv", "unit": "GWh/day", "metric": "MAE",
+      "source": "https://github.com/jenfly/opsd/blob/e62374961f90a1accced6d2bbca5afe7f9e05045/opsd_germany_daily.csv",
+      "sha256": "729b025d984497827cb6b89048d7c2c6a551e7aa727bc47ea0b74a2d1e84675d",
+      "start": "2006-01-01", "development_start": "2013-01-01", "holdout_start": "2015-01-01", "end_exclusive": "2018-01-01"
+    },
+    {
+      "id": "pjm", "file": "pjm.csv", "unit": "MW daily mean", "metric": "MAE",
+      "source": "https://github.com/gwhagerty/Energy-consumption-prediction-analysis/blob/54207d3ae36e3e7f98095d7fae9bf73e0f99efb6/PJM_Load_hourly.csv",
+      "sha256": "7dc080b7dfa4812c92f609a99cf1900cfbd49656412e744bf977d83500cebda0",
+      "start": "1998-04-01", "development_start": "2000-01-01", "holdout_start": "2001-01-01", "end_exclusive": "2002-01-01"
+    }
+  ]
+}
