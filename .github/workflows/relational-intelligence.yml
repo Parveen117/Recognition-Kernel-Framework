@@ -52,3 +52,7 @@ jobs:
         run: python -m pip install numpy==2.3.5 scipy==1.17.0 scikit-learn==1.8.0
       - name: Check raw-language feature controls (no external dataset)
         run: python -B -m unittest -v question_audit_test multilingual_recognition_test relational_classical_wine_tests model_adequacy_real_tests
+      - name: Verify WG-03 real-data discovery certificate and controls
+        run: |
+          python -B -m unittest -v test_discovery_learning
+          python -B discovery_learning.py --verify discovery_learning_certificate.json
