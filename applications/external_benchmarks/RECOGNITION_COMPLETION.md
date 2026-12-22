@@ -11,6 +11,8 @@ of novelty for quotient spaces, observability, experiment design or decision
 trees. MR-04 establishes a linear rank theorem; the present adapter instead
 uses a declared finite collection of possible worlds and explicit readout costs.
 
+**New: [WG-01 — witness-guided next observation](WITNESS_GUIDED_PLANNING.md)** proves a sufficient condition for selecting a first observation without loss of exact minimax optimality, with a separate matched search certificate (22 December 2026).
+
 ## 1. Carrier and distinction criterion
 
 Let X be a finite set of declared candidate states (possible worlds, not an

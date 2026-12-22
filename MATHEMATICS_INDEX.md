@@ -4,6 +4,8 @@
 
 **Foundational calculus — [Recognition Residue Calculus (RRC)](RECOGNITION_RESIDUE_CALCULUS.md).** The public terminology distinguishes RRC (parent recognition, residue, compensation and memory logic), Recognition-Seam Calculus (cut and transition calculus), and RNKE (operational evaluator). Start with the exact clock-free transition/composition laws and typed-residue and memory theorems; keep their assumptions and proof boundaries explicit.
 
+**Mathematics-guided discovery — [WG-01: universally compulsory cut lemma](applications/external_benchmarks/WITNESS_GUIDED_PLANNING.md).** Finite deterministic Recognition Completion adapter: exact next-observation selection when every compatible world has a singleton opposing witness for the same probe. Proof, matched minimax search, certificate and independent budget checks; not a full native-carrier construction.
+
 Pāṇini programme · [Completion map at PG1001](research/panini_grammar/COMPLETION_MAP.md): current census, source and construction gates, implementation boundary and branch integration status.
 
 Cross-family grammar instance · [Rāma with gam/bhū/labh finite profile](research/panini_grammar/FIRST_VERTICAL_SLICE.md): eighteen typed root/number/boundary inputs across parasmaipada and ātmanepada, a runnable nominal/verbal/kāraka/junction composition, and the local PG14 zero-specialization proof on its retained histories; wider grammar and native implementation remain Open.

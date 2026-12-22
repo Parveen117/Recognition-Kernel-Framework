@@ -1,0 +1,3915 @@
+{
+  "fixed": [
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 960,
+        "probe_partitions": 260,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 108,
+        "states": 81,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "b0",
+      "guided": {
+        "forced_states": 15,
+        "partition_readings": 64,
+        "probe_partitions": 15,
+        "separator_reading_comparisons": 256,
+        "splitting_alternatives": 15,
+        "states": 31,
+        "witness_pair_checks": 120
+      },
+      "guided_first": "b0",
+      "input_sha256": "633d484efec52649436801ae280417d92bf7d49a1f897a4ae9cb20698a1c7105",
+      "name": "parity-4",
+      "optimal_cost": 7,
+      "root_forced": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "status": "planned",
+      "world_count": 16
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 24192,
+        "probe_partitions": 3990,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 1458,
+        "states": 729,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "b0",
+      "guided": {
+        "forced_states": 63,
+        "partition_readings": 384,
+        "probe_partitions": 63,
+        "separator_reading_comparisons": 6144,
+        "splitting_alternatives": 63,
+        "states": 127,
+        "witness_pair_checks": 2016
+      },
+      "guided_first": "b0",
+      "input_sha256": "a9043446ce71cef7e0c1a5a505a1d7c1da95a91b487c0c8dc42c0af635e38a5c",
+      "name": "parity-6",
+      "optimal_cost": 12,
+      "root_forced": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "status": "planned",
+      "world_count": 64
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 113792,
+        "probe_partitions": 14413,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 5103,
+        "states": 2187,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "b0",
+      "guided": {
+        "forced_states": 127,
+        "partition_readings": 896,
+        "probe_partitions": 127,
+        "separator_reading_comparisons": 28672,
+        "splitting_alternatives": 127,
+        "states": 255,
+        "witness_pair_checks": 8128
+      },
+      "guided_first": "b0",
+      "input_sha256": "21a91cbf7fc8c13ea7e2a0da87da18da5c6744f97e6d41f61acc3bf89cb00f0d",
+      "name": "parity-7",
+      "optimal_cost": 13,
+      "root_forced": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ],
+      "status": "planned",
+      "world_count": 128
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 42,
+        "probe_partitions": 15,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 9,
+        "states": 10,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "a",
+      "guided": {
+        "forced_states": 2,
+        "partition_readings": 34,
+        "probe_partitions": 11,
+        "separator_reading_comparisons": 12,
+        "splitting_alternatives": 9,
+        "states": 10,
+        "witness_pair_checks": 10
+      },
+      "guided_first": "a",
+      "input_sha256": "94293207f14983032f558f9593c845ce1981b96eb18c77a6021d7bee82b10cfd",
+      "name": "conditional-route",
+      "optimal_cost": 3,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 4
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 4,
+        "probe_partitions": 2,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 2,
+        "states": 3,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "b",
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 4,
+        "probe_partitions": 2,
+        "separator_reading_comparisons": 2,
+        "splitting_alternatives": 2,
+        "states": 3,
+        "witness_pair_checks": 1
+      },
+      "guided_first": "b",
+      "input_sha256": "0d02f2b4356af7cf9f6a08fa6eab144c4f9f83ffdc7e3298ec0bba804084e34d",
+      "name": "redundant-separators",
+      "optimal_cost": 1,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 2
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 4,
+        "probe_partitions": 2,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 1,
+        "states": 3,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "X",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 2,
+        "probe_partitions": 1,
+        "separator_reading_comparisons": 2,
+        "splitting_alternatives": 1,
+        "states": 3,
+        "witness_pair_checks": 1
+      },
+      "guided_first": "X",
+      "input_sha256": "66dbd569a418fc69ea28fbde01163f66391cd673df541eef7b002ddaca71d6bd",
+      "name": "complementary-readout",
+      "optimal_cost": 2,
+      "root_forced": [
+        "X"
+      ],
+      "status": "planned",
+      "world_count": 2
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "01f23857f252f9882a5b3b832ae0dccac0916c6f8f0d874a772aabb1faf5bbd6",
+      "name": "irreducible",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 2
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "1cd1cc1f005a9e6f5d12351397b0ed50921ea25c9723797f5cf802e5d0509023",
+      "name": "inconsistent",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "inconsistent",
+      "world_count": 2
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "ca10c0f144ce8c6f0826cc1f247b8bd668187e6e2b2c73721bdc6c9751702eae",
+      "name": "already-resolved",
+      "optimal_cost": 0,
+      "root_forced": [],
+      "status": "resolved",
+      "world_count": 2
+    }
+  ],
+  "generated": [
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "26e3adf014a64c08676fd1e76b173a3ecfe35b0a71e32c83ef4b4de7a2e24100",
+      "name": "seeded-000",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 6
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 10,
+        "probe_partitions": 4,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 3,
+        "states": 6,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 8,
+        "probe_partitions": 3,
+        "separator_reading_comparisons": 4,
+        "splitting_alternatives": 3,
+        "states": 6,
+        "witness_pair_checks": 3
+      },
+      "guided_first": "p0",
+      "input_sha256": "ed8020728c84ffdfca95fe1de40b4ea0acaad33c65e1229b49b19ea1bcf5890a",
+      "name": "seeded-001",
+      "optimal_cost": 1,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 3
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "b42f5657cc3820e7bde1e276d35148c081f31d911732c7899bf2e7d3eb50d679",
+      "name": "seeded-002",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 4
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "8ab1e8991d5c5d5b1d32b56c89ff0e7f8c2c3fd04b7cafc7c1b5c163f0b334d0",
+      "name": "seeded-003",
+      "optimal_cost": 0,
+      "root_forced": [],
+      "status": "resolved",
+      "world_count": 4
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "ed630060bbb1102fa0cacf120285f76b81f45d7691f6d22a955e03f7a52278f5",
+      "name": "seeded-004",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 8
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 195,
+        "probe_partitions": 55,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 37,
+        "states": 29,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p2",
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 195,
+        "probe_partitions": 55,
+        "separator_reading_comparisons": 30,
+        "splitting_alternatives": 37,
+        "states": 29,
+        "witness_pair_checks": 28
+      },
+      "guided_first": "p2",
+      "input_sha256": "9551f8168ac0806e2927a969176e92ab960b3519dc4ef77e713f1b5ed04f9ec5",
+      "name": "seeded-005",
+      "optimal_cost": 4,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 7
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "e0e7d47abed5b23bdbde42fb05048a44813fdbe51565ca86af8929bd344b1bfc",
+      "name": "seeded-006",
+      "optimal_cost": 0,
+      "root_forced": [],
+      "status": "resolved",
+      "world_count": 5
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 114,
+        "probe_partitions": 30,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 17,
+        "states": 23,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p2",
+      "guided": {
+        "forced_states": 5,
+        "partition_readings": 86,
+        "probe_partitions": 20,
+        "separator_reading_comparisons": 48,
+        "splitting_alternatives": 16,
+        "states": 23,
+        "witness_pair_checks": 39
+      },
+      "guided_first": "p2",
+      "input_sha256": "3c7ad8ba194ee75969fa8e860f2ae29b4e3148fc4aaad2b385c436cd6ecf0280",
+      "name": "seeded-007",
+      "optimal_cost": 10,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 8
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 95,
+        "probe_partitions": 30,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 19,
+        "states": 15,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 87,
+        "probe_partitions": 26,
+        "separator_reading_comparisons": 30,
+        "splitting_alternatives": 19,
+        "states": 15,
+        "witness_pair_checks": 15
+      },
+      "guided_first": "p0",
+      "input_sha256": "bb84ee1776e503fb670f0051c30d4b71d51ae01fcef8f3b1f9ec750ffb471a0c",
+      "name": "seeded-008",
+      "optimal_cost": 5,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 5
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 6,
+        "probe_partitions": 3,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 1,
+        "states": 3,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p1",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 2,
+        "probe_partitions": 1,
+        "separator_reading_comparisons": 3,
+        "splitting_alternatives": 1,
+        "states": 3,
+        "witness_pair_checks": 1
+      },
+      "guided_first": "p1",
+      "input_sha256": "658631f5f9d1bc6e6f4f92b542aa9b95d08ae0bf38315c0d22f1b21fa7c57783",
+      "name": "seeded-009",
+      "optimal_cost": 4,
+      "root_forced": [
+        "p1"
+      ],
+      "status": "planned",
+      "world_count": 3
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 78,
+        "probe_partitions": 24,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 13,
+        "states": 14,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 5,
+        "partition_readings": 54,
+        "probe_partitions": 14,
+        "separator_reading_comparisons": 24,
+        "splitting_alternatives": 12,
+        "states": 14,
+        "witness_pair_checks": 22
+      },
+      "guided_first": "p0",
+      "input_sha256": "6273ad9af590e670db25343d778c81eb3aeb99ff18a7f989f0172a8350b034a9",
+      "name": "seeded-010",
+      "optimal_cost": 6,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 6
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "18d5355100fc8e3c89a81bcd25333d29be78df96086a3068be88109d5d36197c",
+      "name": "seeded-011",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 5
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 25,
+        "probe_partitions": 10,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 4,
+        "states": 6,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 17,
+        "probe_partitions": 6,
+        "separator_reading_comparisons": 10,
+        "splitting_alternatives": 4,
+        "states": 6,
+        "witness_pair_checks": 3
+      },
+      "guided_first": "p0",
+      "input_sha256": "44c8f9b33c71d0292797b59b80fb382318ce7346889ef33cbb227efd9c404d91",
+      "name": "seeded-012",
+      "optimal_cost": 4,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 6
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 80,
+        "probe_partitions": 25,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 15,
+        "states": 15,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 72,
+        "probe_partitions": 21,
+        "separator_reading_comparisons": 20,
+        "splitting_alternatives": 15,
+        "states": 15,
+        "witness_pair_checks": 11
+      },
+      "guided_first": "p0",
+      "input_sha256": "fbda478d04ee3d9d80c3c2f49f5695afb6c5528fa5e4c800f512e11b812aba15",
+      "name": "seeded-013",
+      "optimal_cost": 5,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 5
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "b2fb3aa2e229572c6d6d0cbcfd44610a154d5349707f933b39290fa97a2f3ad2",
+      "name": "seeded-014",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 6
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "9f752a0a628c9ff5ef7aec8e1d4b731b669893ab0434df2ca3deccbb0819d1ee",
+      "name": "seeded-015",
+      "optimal_cost": 0,
+      "root_forced": [],
+      "status": "resolved",
+      "world_count": 4
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 70,
+        "probe_partitions": 25,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 15,
+        "states": 10,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 70,
+        "probe_partitions": 25,
+        "separator_reading_comparisons": 20,
+        "splitting_alternatives": 15,
+        "states": 10,
+        "witness_pair_checks": 10
+      },
+      "guided_first": "p0",
+      "input_sha256": "94aaf57ab8df216dba14cd887db6ad8b611de63dfb65a72159020e1bbb45bdf9",
+      "name": "seeded-016",
+      "optimal_cost": 4,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 4
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "169fb50354aa7bd808b5f86a5703214fe014c74ac10b95b8250b23b26f8d6ed4",
+      "name": "seeded-017",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 5
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "6190d56ac4622d82ebf8bfcd270d42991747f9620a08039dfd175ccbe92b1be5",
+      "name": "seeded-018",
+      "optimal_cost": 0,
+      "root_forced": [],
+      "status": "resolved",
+      "world_count": 3
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "524f53870ef83b1d671759d12fce0ce6678c7eb695863de0d95c63ab9dd33a99",
+      "name": "seeded-019",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 3
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "d39d4613898242e20c16102179e527632f2b0d091ebac952eb59b01b05758921",
+      "name": "seeded-020",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 8
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "c929fffc2c9ea139a797eb0ab537f95caed68b914dc1b6f11e329ac08f4f464a",
+      "name": "seeded-021",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "inconsistent",
+      "world_count": 5
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 15,
+        "probe_partitions": 6,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 5,
+        "states": 6,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 15,
+        "probe_partitions": 6,
+        "separator_reading_comparisons": 6,
+        "splitting_alternatives": 5,
+        "states": 6,
+        "witness_pair_checks": 3
+      },
+      "guided_first": "p0",
+      "input_sha256": "0c22ce664a2e2b6100913b52fc09369e56b370872f7740ef9c4059943445d9a8",
+      "name": "seeded-022",
+      "optimal_cost": 2,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 3
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 72,
+        "probe_partitions": 21,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 12,
+        "states": 14,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 4,
+        "partition_readings": 48,
+        "probe_partitions": 13,
+        "separator_reading_comparisons": 24,
+        "splitting_alternatives": 11,
+        "states": 14,
+        "witness_pair_checks": 22
+      },
+      "guided_first": "p0",
+      "input_sha256": "d451ee5f1f4db123352d195fd16e38b2992ba35e33cdd6393b4c223dad041199",
+      "name": "seeded-023",
+      "optimal_cost": 10,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 6
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 60,
+        "probe_partitions": 20,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 6,
+        "states": 9,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 3,
+        "partition_readings": 10,
+        "probe_partitions": 3,
+        "separator_reading_comparisons": 24,
+        "splitting_alternatives": 3,
+        "states": 7,
+        "witness_pair_checks": 9
+      },
+      "guided_first": "p2",
+      "input_sha256": "d061f248bd5069284d3f9c3a8258b5bb80ae7e81b1f2d735ca32719b3e338ad4",
+      "name": "seeded-024",
+      "optimal_cost": 5,
+      "root_forced": [
+        "p0",
+        "p2"
+      ],
+      "status": "planned",
+      "world_count": 7
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 6,
+        "probe_partitions": 2,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 2,
+        "states": 3,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p1",
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 6,
+        "probe_partitions": 2,
+        "separator_reading_comparisons": 4,
+        "splitting_alternatives": 2,
+        "states": 3,
+        "witness_pair_checks": 2
+      },
+      "guided_first": "p1",
+      "input_sha256": "fe733c7b9516b83fa904e6ee08b31fd9287fa1ee4498f5c9ca8d998a450f4c44",
+      "name": "seeded-025",
+      "optimal_cost": 2,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 3
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "5ba8193537adb606e40507b1ce26a712181054b8cd79aa1dfb4a41ff911eba57",
+      "name": "seeded-026",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 3
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "0188a98c65186d9181a17fb81ea4cae6b70b61651bb03e56c8913bdf73a94188",
+      "name": "seeded-027",
+      "optimal_cost": 0,
+      "root_forced": [],
+      "status": "resolved",
+      "world_count": 4
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "3aae0f518f6f3e90ed704c052ca1feeea4491c2ab635806d178a053a71d969bb",
+      "name": "seeded-028",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 4
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "70acf37032b4a7625422c65012c06abb10b6c91d56cfaeed7beae0d8e078e811",
+      "name": "seeded-029",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 5
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "e36218d2a494bfa9edfbb6b5b6ae4f051c6a88d7a767b33c854ec425d9c4d034",
+      "name": "seeded-030",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 8
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 220,
+        "probe_partitions": 75,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 43,
+        "states": 21,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p1",
+      "guided": {
+        "forced_states": 2,
+        "partition_readings": 204,
+        "probe_partitions": 67,
+        "separator_reading_comparisons": 45,
+        "splitting_alternatives": 43,
+        "states": 21,
+        "witness_pair_checks": 35
+      },
+      "guided_first": "p1",
+      "input_sha256": "f9b51b80bb6e3be61bf82e0ea6634a36d2cb6843f7b0b63112ef4d8b9532eb9e",
+      "name": "seeded-031",
+      "optimal_cost": 11,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 6
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "89aa73f1adf3771399ecd138dc913c4f56a52c352d4eb42f932db4b70721abe3",
+      "name": "seeded-032",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 5
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "ef4154524b29f22a17d929092610d8c1bbf53511efd53b8333727670a86ef8ab",
+      "name": "seeded-033",
+      "optimal_cost": 0,
+      "root_forced": [],
+      "status": "resolved",
+      "world_count": 6
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 68,
+        "probe_partitions": 24,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 15,
+        "states": 11,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 62,
+        "probe_partitions": 21,
+        "separator_reading_comparisons": 16,
+        "splitting_alternatives": 15,
+        "states": 11,
+        "witness_pair_checks": 12
+      },
+      "guided_first": "p0",
+      "input_sha256": "d129a0edab7e6d1e28de285c365d6510276455687433cfa0f647ab0f8bf36149",
+      "name": "seeded-034",
+      "optimal_cost": 7,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 4
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "17fa0cff11fdefbb95025a3139dafe743d729740a3f33b5e27a353fafb0912f6",
+      "name": "seeded-035",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 5
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 6,
+        "probe_partitions": 3,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 1,
+        "states": 3,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 2,
+        "probe_partitions": 1,
+        "separator_reading_comparisons": 3,
+        "splitting_alternatives": 1,
+        "states": 3,
+        "witness_pair_checks": 1
+      },
+      "guided_first": "p0",
+      "input_sha256": "c0264eacadd9bcf32c1f9e46d3a39513e4a26e925619c6558388a2d45b4583a6",
+      "name": "seeded-036",
+      "optimal_cost": 4,
+      "root_forced": [
+        "p0"
+      ],
+      "status": "planned",
+      "world_count": 6
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "534b648d7aa7bcc922b4176b8ec2d6efe48fb2178c50ecd7e4587dd69b593b55",
+      "name": "seeded-037",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 4
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 6,
+        "probe_partitions": 2,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 1,
+        "states": 3,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 3,
+        "probe_partitions": 1,
+        "separator_reading_comparisons": 4,
+        "splitting_alternatives": 1,
+        "states": 3,
+        "witness_pair_checks": 2
+      },
+      "guided_first": "p0",
+      "input_sha256": "d31df55254d522c8a5ba9a709278eb6847b2115a723badc60ec12f66ee4f1571",
+      "name": "seeded-038",
+      "optimal_cost": 2,
+      "root_forced": [
+        "p0"
+      ],
+      "status": "planned",
+      "world_count": 3
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 28,
+        "probe_partitions": 12,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 6,
+        "states": 6,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 22,
+        "probe_partitions": 9,
+        "separator_reading_comparisons": 8,
+        "splitting_alternatives": 6,
+        "states": 6,
+        "witness_pair_checks": 4
+      },
+      "guided_first": "p0",
+      "input_sha256": "f9477c1196cb53e7f8ac9ff5fe9535160aca1b7671eb3c7cfad23691f124614a",
+      "name": "seeded-039",
+      "optimal_cost": 5,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 3
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "fcb3ff5bda73aa3775a3742530ea1cf8a18fd452cb294305167ea15e084d76b0",
+      "name": "seeded-040",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 5
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 165,
+        "probe_partitions": 50,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 33,
+        "states": 21,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 165,
+        "probe_partitions": 50,
+        "separator_reading_comparisons": 40,
+        "splitting_alternatives": 33,
+        "states": 21,
+        "witness_pair_checks": 27
+      },
+      "guided_first": "p0",
+      "input_sha256": "f081f5da9a43c242f82a184301acd1cb7084da433965c2735fc829e78ed8759e",
+      "name": "seeded-041",
+      "optimal_cost": 3,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 6
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "ebf26d023c3eca0f092245c167efe4c3da92fac7f1cbd8637baf39e4daec4c4b",
+      "name": "seeded-042",
+      "optimal_cost": 0,
+      "root_forced": [],
+      "status": "resolved",
+      "world_count": 3
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "5600d5bd1831ebd8a8a00cb2819aaa2da37b555be270101dc28a1a9c03f60a37",
+      "name": "seeded-043",
+      "optimal_cost": 0,
+      "root_forced": [],
+      "status": "resolved",
+      "world_count": 3
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 28,
+        "probe_partitions": 12,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 8,
+        "states": 6,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 28,
+        "probe_partitions": 12,
+        "separator_reading_comparisons": 8,
+        "splitting_alternatives": 8,
+        "states": 6,
+        "witness_pair_checks": 4
+      },
+      "guided_first": "p0",
+      "input_sha256": "d879307dc1b20700c4af5d52c6b89242f19d5308e9c91ad778a7b1a57f23bd23",
+      "name": "seeded-044",
+      "optimal_cost": 2,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 3
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "3e909755edbb878184d1af2311c6ef7de75387d2bc559c3b02fbadf777163cb2",
+      "name": "seeded-045",
+      "optimal_cost": 0,
+      "root_forced": [],
+      "status": "resolved",
+      "world_count": 3
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 60,
+        "probe_partitions": 20,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 13,
+        "states": 12,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 52,
+        "probe_partitions": 16,
+        "separator_reading_comparisons": 15,
+        "splitting_alternatives": 13,
+        "states": 12,
+        "witness_pair_checks": 8
+      },
+      "guided_first": "p0",
+      "input_sha256": "8236029d52098c530cb8023d6bc3047621c4c048dfa434dc868afc300c1163b2",
+      "name": "seeded-046",
+      "optimal_cost": 1,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 4
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "440f87938517ef147c844f5d5d37b16a00ce1a3e292359e0d5daeb4483f5922c",
+      "name": "seeded-047",
+      "optimal_cost": 0,
+      "root_forced": [],
+      "status": "resolved",
+      "world_count": 3
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 25,
+        "probe_partitions": 10,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 6,
+        "states": 6,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p2",
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 25,
+        "probe_partitions": 10,
+        "separator_reading_comparisons": 10,
+        "splitting_alternatives": 6,
+        "states": 6,
+        "witness_pair_checks": 3
+      },
+      "guided_first": "p2",
+      "input_sha256": "f055d1b2aa26ee6253e44dc7c399b81e392abbd3a174b575912cd5771c75afc4",
+      "name": "seeded-048",
+      "optimal_cost": 1,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 7
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 340,
+        "probe_partitions": 105,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 62,
+        "states": 30,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 2,
+        "partition_readings": 324,
+        "probe_partitions": 97,
+        "separator_reading_comparisons": 60,
+        "splitting_alternatives": 62,
+        "states": 30,
+        "witness_pair_checks": 60
+      },
+      "guided_first": "p0",
+      "input_sha256": "b9e252ee455b055d5447dcfa04adf90f14dafc4104e9a8d70bf66e59bf609183",
+      "name": "seeded-049",
+      "optimal_cost": 9,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 7
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 235,
+        "probe_partitions": 70,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 43,
+        "states": 26,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p4",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 227,
+        "probe_partitions": 66,
+        "separator_reading_comparisons": 40,
+        "splitting_alternatives": 43,
+        "states": 26,
+        "witness_pair_checks": 39
+      },
+      "guided_first": "p4",
+      "input_sha256": "fa1a6544ea9001799d40dd6ff6dc48142b7726520c7bd82897627f3fd8c7ee81",
+      "name": "seeded-050",
+      "optimal_cost": 7,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 6
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "8361fda707c04928aeb936a27a69eb22b1dd49b72d1ca752ba5197d9d16b510e",
+      "name": "seeded-051",
+      "optimal_cost": 0,
+      "root_forced": [],
+      "status": "resolved",
+      "world_count": 7
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "52a9ab40bc97c8a2a347034b3b725e8f3a2363599f2f15925789d51c439f1aae",
+      "name": "seeded-052",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 6
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "2f244c85834107b882fe071b1c455585d6e440d4a37105a743678917238750cc",
+      "name": "seeded-053",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 7
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "d5caf7c91393c92d90c7796d68067a50476ef6aa21d588180a1b4524b2a2f5b3",
+      "name": "seeded-054",
+      "optimal_cost": 0,
+      "root_forced": [],
+      "status": "resolved",
+      "world_count": 4
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 270,
+        "probe_partitions": 75,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 43,
+        "states": 36,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p1",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 262,
+        "probe_partitions": 71,
+        "separator_reading_comparisons": 60,
+        "splitting_alternatives": 43,
+        "states": 36,
+        "witness_pair_checks": 49
+      },
+      "guided_first": "p1",
+      "input_sha256": "4f2cb530803b891082f4c6985a388885f45ae6fe432da279788773b66934d814",
+      "name": "seeded-055",
+      "optimal_cost": 5,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 8
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 102,
+        "probe_partitions": 36,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 20,
+        "states": 19,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 6,
+        "partition_readings": 74,
+        "probe_partitions": 24,
+        "separator_reading_comparisons": 27,
+        "splitting_alternatives": 19,
+        "states": 19,
+        "witness_pair_checks": 27
+      },
+      "guided_first": "p0",
+      "input_sha256": "eefa0ee9b2cc28ca2897c7ed8d7f2f6ee65dff4d78b07110d7dac561d5b16bd1",
+      "name": "seeded-056",
+      "optimal_cost": 8,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 6
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 15,
+        "probe_partitions": 6,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 3,
+        "states": 6,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 11,
+        "probe_partitions": 4,
+        "separator_reading_comparisons": 6,
+        "splitting_alternatives": 3,
+        "states": 6,
+        "witness_pair_checks": 3
+      },
+      "guided_first": "p0",
+      "input_sha256": "98bb667d3bb05a1d8118ab48bbd383ace255603c378f33afeedb5673d9810944",
+      "name": "seeded-057",
+      "optimal_cost": 1,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 6
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 10,
+        "probe_partitions": 4,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 3,
+        "states": 6,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p1",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 8,
+        "probe_partitions": 3,
+        "separator_reading_comparisons": 4,
+        "splitting_alternatives": 3,
+        "states": 6,
+        "witness_pair_checks": 3
+      },
+      "guided_first": "p1",
+      "input_sha256": "52c5a57f7d12a4b019d8e8f157eaecfdbbc66e72a3fdd59b9f41389be5ff3886",
+      "name": "seeded-058",
+      "optimal_cost": 1,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 3
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 144,
+        "probe_partitions": 48,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 28,
+        "states": 20,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p2",
+      "guided": {
+        "forced_states": 3,
+        "partition_readings": 126,
+        "probe_partitions": 39,
+        "separator_reading_comparisons": 36,
+        "splitting_alternatives": 28,
+        "states": 20,
+        "witness_pair_checks": 29
+      },
+      "guided_first": "p2",
+      "input_sha256": "d2b084d5264bdeb97796ccdd4bf2a31f1f2936cfd6ce9ed8230b9d7f6688b584",
+      "name": "seeded-059",
+      "optimal_cost": 5,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 6
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "575c4d26c65fc5a6407aba87d460561b5abb55645db41f8890bcc233c0674713",
+      "name": "seeded-060",
+      "optimal_cost": 0,
+      "root_forced": [],
+      "status": "resolved",
+      "world_count": 4
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 168,
+        "probe_partitions": 56,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 32,
+        "states": 23,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p1",
+      "guided": {
+        "forced_states": 2,
+        "partition_readings": 156,
+        "probe_partitions": 50,
+        "separator_reading_comparisons": 36,
+        "splitting_alternatives": 32,
+        "states": 23,
+        "witness_pair_checks": 35
+      },
+      "guided_first": "p1",
+      "input_sha256": "0e3f016ec457c9f990c16473bf88007c627ee78b1415fa50bf3a3e9f974ec6b8",
+      "name": "seeded-061",
+      "optimal_cost": 8,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 6
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 20,
+        "probe_partitions": 8,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 6,
+        "states": 6,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p1",
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 20,
+        "probe_partitions": 8,
+        "separator_reading_comparisons": 8,
+        "splitting_alternatives": 6,
+        "states": 6,
+        "witness_pair_checks": 3
+      },
+      "guided_first": "p1",
+      "input_sha256": "d217215bf6b1640db7dabbf4dd441ae5187a221730876df1d9a9ff2f5dea5ca0",
+      "name": "seeded-062",
+      "optimal_cost": 3,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 3
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "d3f71147aa9059a1e234892f924cee7ac3c313304b9f92b2a34d65fa0bca49c7",
+      "name": "seeded-063",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 4
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 21,
+        "probe_partitions": 9,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 7,
+        "states": 7,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 21,
+        "probe_partitions": 9,
+        "separator_reading_comparisons": 6,
+        "splitting_alternatives": 7,
+        "states": 7,
+        "witness_pair_checks": 4
+      },
+      "guided_first": "p0",
+      "input_sha256": "b45acb51b58ef7ec2774d2b36df7b9cbd1f82b36bdc4c7b72065b0bf0ee65bf0",
+      "name": "seeded-064",
+      "optimal_cost": 4,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 3
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 95,
+        "probe_partitions": 35,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 22,
+        "states": 12,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p2",
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 95,
+        "probe_partitions": 35,
+        "separator_reading_comparisons": 15,
+        "splitting_alternatives": 22,
+        "states": 12,
+        "witness_pair_checks": 12
+      },
+      "guided_first": "p2",
+      "input_sha256": "0acf1463723f9d92246d338c952ebb00fe122c1bada124fcaac32f9440ef02a6",
+      "name": "seeded-065",
+      "optimal_cost": 3,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 4
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 10,
+        "probe_partitions": 5,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 1,
+        "states": 3,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p1",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 2,
+        "probe_partitions": 1,
+        "separator_reading_comparisons": 5,
+        "splitting_alternatives": 1,
+        "states": 3,
+        "witness_pair_checks": 1
+      },
+      "guided_first": "p1",
+      "input_sha256": "7bfaa6fcbfdfbf551c0eda1d5d59792d53fb54e6749f343a52046855d7859db4",
+      "name": "seeded-066",
+      "optimal_cost": 4,
+      "root_forced": [
+        "p1"
+      ],
+      "status": "planned",
+      "world_count": 7
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 185,
+        "probe_partitions": 55,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 35,
+        "states": 27,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p1",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 177,
+        "probe_partitions": 51,
+        "separator_reading_comparisons": 50,
+        "splitting_alternatives": 35,
+        "states": 27,
+        "witness_pair_checks": 32
+      },
+      "guided_first": "p1",
+      "input_sha256": "88a196517ca138e7a7c5df6232455cf060715f2c91c0915cf1f81c762f8d7afd",
+      "name": "seeded-067",
+      "optimal_cost": 3,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 7
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "d605b382592f490ee70f7a661a12dfcad11fac59fc44caa25b7b01319cce752c",
+      "name": "seeded-068",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 7
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "a6d25445a2fd6711e2dba7242824e4037c829d2189c66c7ba6517eac632e7206",
+      "name": "seeded-069",
+      "optimal_cost": 0,
+      "root_forced": [],
+      "status": "resolved",
+      "world_count": 4
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 255,
+        "probe_partitions": 80,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 48,
+        "states": 25,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 2,
+        "partition_readings": 239,
+        "probe_partitions": 72,
+        "separator_reading_comparisons": 45,
+        "splitting_alternatives": 48,
+        "states": 25,
+        "witness_pair_checks": 43
+      },
+      "guided_first": "p0",
+      "input_sha256": "9c91bb2fd298932495d2a3fccf1085d3b2162ecc0ffde3db9a9a5bbfd9d66a5c",
+      "name": "seeded-070",
+      "optimal_cost": 5,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 6
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 12,
+        "probe_partitions": 4,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 1,
+        "states": 3,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p1",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 3,
+        "probe_partitions": 1,
+        "separator_reading_comparisons": 8,
+        "splitting_alternatives": 1,
+        "states": 3,
+        "witness_pair_checks": 2
+      },
+      "guided_first": "p1",
+      "input_sha256": "eb3f6e466b969e8a404bfc168604392cccdc707e80a82b56c6d94abd4ecc3811",
+      "name": "seeded-071",
+      "optimal_cost": 2,
+      "root_forced": [
+        "p1"
+      ],
+      "status": "planned",
+      "world_count": 3
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "72c3883788ab15d453e0bf5b66acf5667c47fd7834f374f7e5f4802b4268e2e0",
+      "name": "seeded-072",
+      "optimal_cost": 0,
+      "root_forced": [],
+      "status": "resolved",
+      "world_count": 3
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 93,
+        "probe_partitions": 21,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 12,
+        "states": 14,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p1",
+      "guided": {
+        "forced_states": 4,
+        "partition_readings": 63,
+        "probe_partitions": 13,
+        "separator_reading_comparisons": 36,
+        "splitting_alternatives": 11,
+        "states": 14,
+        "witness_pair_checks": 34
+      },
+      "guided_first": "p1",
+      "input_sha256": "c704360d0398a809c711ffb5dd3b8ba5840912ca5d0d4c593ea34db808d0f9b9",
+      "name": "seeded-073",
+      "optimal_cost": 4,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 7
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 180,
+        "probe_partitions": 60,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 36,
+        "states": 20,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 172,
+        "probe_partitions": 56,
+        "separator_reading_comparisons": 40,
+        "splitting_alternatives": 36,
+        "states": 20,
+        "witness_pair_checks": 27
+      },
+      "guided_first": "p0",
+      "input_sha256": "e0b86cb2e4f195d1ce4a6fd1b7f43753961cca5451155d56d1c1a6a211309814",
+      "name": "seeded-074",
+      "optimal_cost": 5,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 6
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "200e05f7c17eb57aaf9d1c101ec002a8318e3041f9a918fc91276c273ca857b6",
+      "name": "seeded-075",
+      "optimal_cost": 0,
+      "root_forced": [],
+      "status": "resolved",
+      "world_count": 7
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "2963ca6aef60e028a8568f2c2669411df4c1e8b5ce2c4eece6cd963a3b3a79e0",
+      "name": "seeded-076",
+      "optimal_cost": 0,
+      "root_forced": [],
+      "status": "resolved",
+      "world_count": 3
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 32,
+        "probe_partitions": 12,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 8,
+        "states": 8,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 26,
+        "probe_partitions": 9,
+        "separator_reading_comparisons": 12,
+        "splitting_alternatives": 8,
+        "states": 8,
+        "witness_pair_checks": 5
+      },
+      "guided_first": "p0",
+      "input_sha256": "85216a997f3e77e2c0cdc301d22db06d048afa4c249346ab2314d42988d6e538",
+      "name": "seeded-077",
+      "optimal_cost": 7,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 4
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "2b932bf767013290abb3397a136e0e4850798466a559e93bed6fc5550f10a816",
+      "name": "seeded-078",
+      "optimal_cost": 0,
+      "root_forced": [],
+      "status": "resolved",
+      "world_count": 4
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 260,
+        "probe_partitions": 85,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 47,
+        "states": 26,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 252,
+        "probe_partitions": 81,
+        "separator_reading_comparisons": 45,
+        "splitting_alternatives": 47,
+        "states": 26,
+        "witness_pair_checks": 44
+      },
+      "guided_first": "p0",
+      "input_sha256": "41ace8a0df066694061e77fcf03b52bd3c452792f0e1b0d9cfe6d967fd5987d0",
+      "name": "seeded-079",
+      "optimal_cost": 6,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 6
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 42,
+        "probe_partitions": 12,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 8,
+        "states": 10,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p1",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 38,
+        "probe_partitions": 10,
+        "separator_reading_comparisons": 18,
+        "splitting_alternatives": 8,
+        "states": 10,
+        "witness_pair_checks": 12
+      },
+      "guided_first": "p1",
+      "input_sha256": "167f8acce5f42b71acb2abe9075073d6cdfa930a4f171cb5a6ac43cb4af14cb8",
+      "name": "seeded-080",
+      "optimal_cost": 1,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 5
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "65b90ddf09314950afe28216985c73e35c5a963ad02fa29afb414263ba4b0d7b",
+      "name": "seeded-081",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 4
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 36,
+        "probe_partitions": 12,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 6,
+        "states": 6,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 27,
+        "probe_partitions": 9,
+        "separator_reading_comparisons": 12,
+        "splitting_alternatives": 6,
+        "states": 6,
+        "witness_pair_checks": 6
+      },
+      "guided_first": "p0",
+      "input_sha256": "9f85e8a28b96cf8802da780cb7a130ba643b6706d0f1848f172b08ce8bb2fec6",
+      "name": "seeded-082",
+      "optimal_cost": 5,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 4
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "ecbfdb49d1e67512b2da29b015163cea808aa997ed0389d287f88c9a68aa24d2",
+      "name": "seeded-083",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 6
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 60,
+        "probe_partitions": 20,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 10,
+        "states": 10,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 52,
+        "probe_partitions": 16,
+        "separator_reading_comparisons": 20,
+        "splitting_alternatives": 10,
+        "states": 10,
+        "witness_pair_checks": 9
+      },
+      "guided_first": "p0",
+      "input_sha256": "2008f8570cd0eeb7575dfd58a3e8cbf948e194ae376ed1ba14636d99e9edbef1",
+      "name": "seeded-084",
+      "optimal_cost": 1,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 7
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 160,
+        "probe_partitions": 50,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 30,
+        "states": 18,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 152,
+        "probe_partitions": 46,
+        "separator_reading_comparisons": 30,
+        "splitting_alternatives": 30,
+        "states": 18,
+        "witness_pair_checks": 25
+      },
+      "guided_first": "p0",
+      "input_sha256": "7cbce0f45c77b234754b855cd2225078c788f97b85b66a17fc6775b48153fef6",
+      "name": "seeded-085",
+      "optimal_cost": 5,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 5
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 165,
+        "probe_partitions": 55,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 35,
+        "states": 19,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p3",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 157,
+        "probe_partitions": 51,
+        "separator_reading_comparisons": 30,
+        "splitting_alternatives": 35,
+        "states": 19,
+        "witness_pair_checks": 25
+      },
+      "guided_first": "p3",
+      "input_sha256": "234e168d34aa4e1b9c8719aac01c38551e8bfd4d514cb4b70c4366f07a47aea8",
+      "name": "seeded-086",
+      "optimal_cost": 7,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 5
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 4,
+        "probe_partitions": 2,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 1,
+        "states": 3,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 2,
+        "probe_partitions": 1,
+        "separator_reading_comparisons": 2,
+        "splitting_alternatives": 1,
+        "states": 3,
+        "witness_pair_checks": 1
+      },
+      "guided_first": "p0",
+      "input_sha256": "0994dec6389971bd9e5b80a24c41040a744b7c7ea169c18f1342cdcdbf080517",
+      "name": "seeded-087",
+      "optimal_cost": 5,
+      "root_forced": [
+        "p0"
+      ],
+      "status": "planned",
+      "world_count": 6
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "a8acaf09d7638d2ab57b43782ee750474b2bb30b55034075ad231e8993faee24",
+      "name": "seeded-088",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 4
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 60,
+        "probe_partitions": 18,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 11,
+        "states": 18,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 2,
+        "partition_readings": 52,
+        "probe_partitions": 14,
+        "separator_reading_comparisons": 15,
+        "splitting_alternatives": 11,
+        "states": 18,
+        "witness_pair_checks": 14
+      },
+      "guided_first": "p0",
+      "input_sha256": "572ff0345a47fa8edc831191a82514c48e209ce6e2d64ef7a3011a8333ca5fd0",
+      "name": "seeded-089",
+      "optimal_cost": 4,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 6
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 27,
+        "probe_partitions": 9,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 4,
+        "states": 8,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 2,
+        "partition_readings": 19,
+        "probe_partitions": 5,
+        "separator_reading_comparisons": 12,
+        "splitting_alternatives": 4,
+        "states": 8,
+        "witness_pair_checks": 6
+      },
+      "guided_first": "p0",
+      "input_sha256": "81d5e05cf37ca096acee957a0875c21d436c7bc1d0fb1cf5d68584b473a75a24",
+      "name": "seeded-090",
+      "optimal_cost": 7,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 7
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 12,
+        "probe_partitions": 4,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 2,
+        "states": 3,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 12,
+        "probe_partitions": 4,
+        "separator_reading_comparisons": 8,
+        "splitting_alternatives": 2,
+        "states": 3,
+        "witness_pair_checks": 2
+      },
+      "guided_first": "p0",
+      "input_sha256": "f6aadfdd12757af4b63429d95a7b0c6e6d5bcacea201b78b705c505bcf75d4cc",
+      "name": "seeded-091",
+      "optimal_cost": 1,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 3
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 75,
+        "probe_partitions": 18,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 12,
+        "states": 15,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p1",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 67,
+        "probe_partitions": 16,
+        "separator_reading_comparisons": 36,
+        "splitting_alternatives": 12,
+        "states": 15,
+        "witness_pair_checks": 30
+      },
+      "guided_first": "p1",
+      "input_sha256": "4fb2fd29e691a82a5bf5ce390f6dae2556f945dfbc8f745028a4d8b9156d83c7",
+      "name": "seeded-092",
+      "optimal_cost": 5,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 7
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "0c47a64aa463543a6f9985805ca54d6d118a3a1a9ecf9de253af5e78ad8a220d",
+      "name": "seeded-093",
+      "optimal_cost": 0,
+      "root_forced": [],
+      "status": "resolved",
+      "world_count": 6
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "b2d4bc7e4c10e0083f2cc234d8fdcbb39bb26fe1f0770ebbfc6480175b2146c8",
+      "name": "seeded-094",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 8
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "e7ba48a5f489ed65862a75de0b4195c164c5ebace97de3ab6812377c3c903088",
+      "name": "seeded-095",
+      "optimal_cost": 0,
+      "root_forced": [],
+      "status": "resolved",
+      "world_count": 7
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "0c54859e53070cac5a27ec7a8b47b782546e69454e18f0106b6ca74739c0245c",
+      "name": "seeded-096",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 7
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 36,
+        "probe_partitions": 12,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 4,
+        "states": 6,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p2",
+      "guided": {
+        "forced_states": 2,
+        "partition_readings": 21,
+        "probe_partitions": 6,
+        "separator_reading_comparisons": 12,
+        "splitting_alternatives": 4,
+        "states": 6,
+        "witness_pair_checks": 6
+      },
+      "guided_first": "p2",
+      "input_sha256": "0884c92cad437d541d04247d3a4d2fac05e896b25f80a423c97c36b8f0fcfb58",
+      "name": "seeded-097",
+      "optimal_cost": 4,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 4
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 36,
+        "probe_partitions": 12,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 9,
+        "states": 10,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 36,
+        "probe_partitions": 12,
+        "separator_reading_comparisons": 12,
+        "splitting_alternatives": 9,
+        "states": 10,
+        "witness_pair_checks": 6
+      },
+      "guided_first": "p0",
+      "input_sha256": "2156a7cff673f5c9e6a1d9e879bbcdaf2750ba5c430b23e8ccd62ed652221693",
+      "name": "seeded-098",
+      "optimal_cost": 2,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 4
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "be77365bf89f6176839bd8cb4eb88e7ed6b7e40cddea4a92be81d1b828e27c2d",
+      "name": "seeded-099",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 6
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "14ae160279fecb8da798549e1b7a8b6872f5d835aa441edf00a300ea1442a2d3",
+      "name": "seeded-100",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 7
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 10,
+        "probe_partitions": 4,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 3,
+        "states": 6,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 8,
+        "probe_partitions": 3,
+        "separator_reading_comparisons": 4,
+        "splitting_alternatives": 3,
+        "states": 6,
+        "witness_pair_checks": 3
+      },
+      "guided_first": "p0",
+      "input_sha256": "ac1a4698801fdd58c2aece89ddd1ba137b6d8e4afa999fb0df44be1da3984890",
+      "name": "seeded-101",
+      "optimal_cost": 2,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 3
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "6334055dd478d6c4733715592996e3b5b07d533ff07423210f67e76647ce4044",
+      "name": "seeded-102",
+      "optimal_cost": 0,
+      "root_forced": [],
+      "status": "resolved",
+      "world_count": 6
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "d1523c1b46c9f5bbb75f957fdb24ffd2ee6daa761b85538a8c7cf898d8e982cd",
+      "name": "seeded-103",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 8
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 9,
+        "probe_partitions": 3,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 1,
+        "states": 3,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p1",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 3,
+        "probe_partitions": 1,
+        "separator_reading_comparisons": 6,
+        "splitting_alternatives": 1,
+        "states": 3,
+        "witness_pair_checks": 2
+      },
+      "guided_first": "p1",
+      "input_sha256": "47b2f18e90a818207907d55dd6bab5a1e2ffe1739974288e4206c8e8eea08801",
+      "name": "seeded-104",
+      "optimal_cost": 5,
+      "root_forced": [
+        "p1"
+      ],
+      "status": "planned",
+      "world_count": 3
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 36,
+        "probe_partitions": 12,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 6,
+        "states": 10,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p2",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 30,
+        "probe_partitions": 9,
+        "separator_reading_comparisons": 12,
+        "splitting_alternatives": 6,
+        "states": 10,
+        "witness_pair_checks": 6
+      },
+      "guided_first": "p2",
+      "input_sha256": "ff19f3a8d3725885d52a227ef7dcf21ab188d6db544c97e2572ff8b670a14461",
+      "name": "seeded-105",
+      "optimal_cost": 4,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 7
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 204,
+        "probe_partitions": 48,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 26,
+        "states": 21,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 3,
+        "partition_readings": 183,
+        "probe_partitions": 39,
+        "separator_reading_comparisons": 48,
+        "splitting_alternatives": 26,
+        "states": 21,
+        "witness_pair_checks": 47
+      },
+      "guided_first": "p0",
+      "input_sha256": "44268fea3edc07ec311f53e3dfeec1f16d498eb8c61e9f377a3cf4ad94eb2818",
+      "name": "seeded-106",
+      "optimal_cost": 8,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 8
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "98ecc85b142e435aecbbb97b6a78751d5b9bacec35905e00241feb03cc07f397",
+      "name": "seeded-107",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 5
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "c40de83561fcd2c7375fe34f800c73407e742a9757ed994d7b80c6b0d576d1fe",
+      "name": "seeded-108",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 5
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "601232f10f2d777711a718e5d176140b8859401b1c86a83fdf6ea2a2a007c183",
+      "name": "seeded-109",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 8
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "537c942f66122bd61aea9a945f2b9fa9b758ed6517707aecf21cb0ee2b348aa8",
+      "name": "seeded-110",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 6
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "d875dd63ed3f8fe41edf73d7b4d1531d9711d6a7a0ad2f52747395d9faf27d82",
+      "name": "seeded-111",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "inconsistent",
+      "world_count": 6
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 90,
+        "probe_partitions": 30,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 14,
+        "states": 14,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 2,
+        "partition_readings": 74,
+        "probe_partitions": 22,
+        "separator_reading_comparisons": 20,
+        "splitting_alternatives": 14,
+        "states": 14,
+        "witness_pair_checks": 12
+      },
+      "guided_first": "p0",
+      "input_sha256": "ced7a2bb527716fb03a7f7156ba3bbf55409f8b4c0ae11eac433c6200f04133f",
+      "name": "seeded-112",
+      "optimal_cost": 7,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 5
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 148,
+        "probe_partitions": 36,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 21,
+        "states": 20,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p2",
+      "guided": {
+        "forced_states": 2,
+        "partition_readings": 133,
+        "probe_partitions": 30,
+        "separator_reading_comparisons": 24,
+        "splitting_alternatives": 21,
+        "states": 20,
+        "witness_pair_checks": 28
+      },
+      "guided_first": "p2",
+      "input_sha256": "67d3a0386b886756d08bcde7709d16701888dd53b2588f86c2a52dd40024eaa7",
+      "name": "seeded-113",
+      "optimal_cost": 6,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 7
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "9fa83348bf12db48f316ebee03c7bd214e542d9158a3e67b8e7759122f97991a",
+      "name": "seeded-114",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "inconsistent",
+      "world_count": 4
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 180,
+        "probe_partitions": 52,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 31,
+        "states": 27,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p2",
+      "guided": {
+        "forced_states": 2,
+        "partition_readings": 168,
+        "probe_partitions": 46,
+        "separator_reading_comparisons": 48,
+        "splitting_alternatives": 31,
+        "states": 27,
+        "witness_pair_checks": 41
+      },
+      "guided_first": "p2",
+      "input_sha256": "89b5f5a2f28a525514ad2bf576af854bea9c9a196caf06df5f18c6a525d54b36",
+      "name": "seeded-115",
+      "optimal_cost": 6,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 7
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 72,
+        "probe_partitions": 20,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 9,
+        "states": 13,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 2,
+        "partition_readings": 57,
+        "probe_partitions": 14,
+        "separator_reading_comparisons": 20,
+        "splitting_alternatives": 9,
+        "states": 13,
+        "witness_pair_checks": 13
+      },
+      "guided_first": "p0",
+      "input_sha256": "70f3203c1b2d2c921d979faa3082d816c2b89a82f7c4095aaef794f0fc093f78",
+      "name": "seeded-116",
+      "optimal_cost": 3,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 6
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "4b28b2fdca8c21b3253911cd59913e1bd2ac77d02d7bcbab0835b279bd3d1281",
+      "name": "seeded-117",
+      "optimal_cost": 0,
+      "root_forced": [],
+      "status": "resolved",
+      "world_count": 5
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "a51c283cb4c1ebb8652b37b3b3e0878071324b7b79994929ecfbad4ee6a3ace8",
+      "name": "seeded-118",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 6
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 315,
+        "probe_partitions": 85,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 52,
+        "states": 38,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 307,
+        "probe_partitions": 81,
+        "separator_reading_comparisons": 60,
+        "splitting_alternatives": 52,
+        "states": 38,
+        "witness_pair_checks": 59
+      },
+      "guided_first": "p0",
+      "input_sha256": "6d231ab4be548c252ec2f00ec2af7c9fd63588b1c853606dd32d3bb6383db23e",
+      "name": "seeded-119",
+      "optimal_cost": 3,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 8
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "4b26d00156fa10364733e4d2726aea77b65da298f5886911ec4eace42175bc66",
+      "name": "seeded-120",
+      "optimal_cost": 0,
+      "root_forced": [],
+      "status": "resolved",
+      "world_count": 3
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 8,
+        "probe_partitions": 2,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 1,
+        "states": 3,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p1",
+      "guided": {
+        "forced_states": 1,
+        "partition_readings": 4,
+        "probe_partitions": 1,
+        "separator_reading_comparisons": 8,
+        "splitting_alternatives": 1,
+        "states": 3,
+        "witness_pair_checks": 4
+      },
+      "guided_first": "p1",
+      "input_sha256": "0c69d4797713d6764b8994ff18ed91c265c6ef3ecf4912afe7d61de37ef45dc0",
+      "name": "seeded-121",
+      "optimal_cost": 3,
+      "root_forced": [
+        "p1"
+      ],
+      "status": "planned",
+      "world_count": 4
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "347fd778e129e59a08530b72602e38b18945a3d5f4974faf7016ac1533fc8371",
+      "name": "seeded-122",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 5
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 35,
+        "probe_partitions": 15,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 9,
+        "states": 7,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 35,
+        "probe_partitions": 15,
+        "separator_reading_comparisons": 10,
+        "splitting_alternatives": 9,
+        "states": 7,
+        "witness_pair_checks": 4
+      },
+      "guided_first": "p0",
+      "input_sha256": "a4f974d1b9c2f9afd354cff9e92cf0aeac7d0eab784eb63aa2e52302f060e8f3",
+      "name": "seeded-123",
+      "optimal_cost": 4,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 8
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 69,
+        "probe_partitions": 18,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 11,
+        "states": 14,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 2,
+        "partition_readings": 59,
+        "probe_partitions": 14,
+        "separator_reading_comparisons": 27,
+        "splitting_alternatives": 11,
+        "states": 14,
+        "witness_pair_checks": 22
+      },
+      "guided_first": "p0",
+      "input_sha256": "ef2906061221c4318ac36027400f979824df1cee166aa5235e83f45b9e7fb74f",
+      "name": "seeded-124",
+      "optimal_cost": 4,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 6
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 0,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "2214050ddc79457a9558e64de5e2b2b4eeb300c4f959799e3a8a10b158f2e68a",
+      "name": "seeded-125",
+      "optimal_cost": null,
+      "root_forced": [],
+      "status": "irreducible",
+      "world_count": 4
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": null,
+      "guided": {
+        "forced_states": 0,
+        "partition_readings": 0,
+        "probe_partitions": 0,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 0,
+        "states": 1,
+        "witness_pair_checks": 0
+      },
+      "guided_first": null,
+      "input_sha256": "f082e58e8979d2159f534a46e675834b4c191391b54a40ef6df6b0e9dcfd20f6",
+      "name": "seeded-126",
+      "optimal_cost": 0,
+      "root_forced": [],
+      "status": "resolved",
+      "world_count": 5
+    },
+    {
+      "baseline": {
+        "forced_states": 0,
+        "partition_readings": 28,
+        "probe_partitions": 12,
+        "separator_reading_comparisons": 0,
+        "splitting_alternatives": 4,
+        "states": 6,
+        "witness_pair_checks": 0
+      },
+      "baseline_first": "p0",
+      "guided": {
+        "forced_states": 2,
+        "partition_readings": 16,
+        "probe_partitions": 6,
+        "separator_reading_comparisons": 8,
+        "splitting_alternatives": 4,
+        "states": 6,
+        "witness_pair_checks": 4
+      },
+      "guided_first": "p0",
+      "input_sha256": "d05fe234e33afabae5e5baeab6d2e7b341ab4503e6cc63f344d9b7677b132885",
+      "name": "seeded-127",
+      "optimal_cost": 3,
+      "root_forced": [],
+      "status": "planned",
+      "world_count": 3
+    }
+  ],
+  "generated_status_counts": {
+    "inconsistent": 3,
+    "irreducible": 35,
+    "planned": 66,
+    "resolved": 24
+  },
+  "generated_totals": {
+    "baseline": {
+      "forced_states": 0,
+      "partition_readings": 5796,
+      "probe_partitions": 1798,
+      "separator_reading_comparisons": 0,
+      "splitting_alternatives": 1052,
+      "states": 891,
+      "witness_pair_checks": 0
+    },
+    "guided": {
+      "forced_states": 91,
+      "partition_readings": 5203,
+      "probe_partitions": 1543,
+      "separator_reading_comparisons": 1437,
+      "splitting_alternatives": 1044,
+      "states": 889,
+      "witness_pair_checks": 1103
+    }
+  },
+  "matched_cases": 137,
+  "schema": "witness-guided-planning/v1",
+  "scope": "Finite deterministic synthetic carriers; no field, energy or hardware claims",
+  "script_sha256": "eeeac64e5fc610e9e2e3d32dc9189ccd556b8f9eb043da56027977f0b4f48a3c",
+  "seed": 20261222,
+  "source_commit": "5d6a503e6815ee1b99a66d8bd69f75dcf79fa47f"
+}
