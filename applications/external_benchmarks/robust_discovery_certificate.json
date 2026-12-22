@@ -1,0 +1,4252 @@
+{
+  "discovery_traces": [
+    [
+      {
+        "compatible": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "history": [],
+        "next_probe": "q",
+        "possible_targets": [
+          "0",
+          "1"
+        ],
+        "remaining_cost": 4,
+        "status": "planned"
+      },
+      {
+        "compatible": [
+          0,
+          1
+        ],
+        "history": [
+          [
+            "q",
+            "hard"
+          ]
+        ],
+        "next_probe": "r",
+        "possible_targets": [
+          "0",
+          "1"
+        ],
+        "remaining_cost": 3,
+        "status": "planned"
+      },
+      {
+        "compatible": [
+          0
+        ],
+        "history": [
+          [
+            "q",
+            "hard"
+          ],
+          [
+            "r",
+            "0"
+          ]
+        ],
+        "next_probe": null,
+        "possible_targets": [
+          "0"
+        ],
+        "remaining_cost": 0,
+        "status": "resolved"
+      }
+    ],
+    [
+      {
+        "compatible": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "history": [],
+        "next_probe": "q",
+        "possible_targets": [
+          "0",
+          "1"
+        ],
+        "remaining_cost": 4,
+        "status": "planned"
+      },
+      {
+        "compatible": [
+          0,
+          2
+        ],
+        "history": [
+          [
+            "q",
+            "e0"
+          ]
+        ],
+        "next_probe": "p",
+        "possible_targets": [
+          "0",
+          "1"
+        ],
+        "remaining_cost": 2,
+        "status": "planned"
+      },
+      {
+        "compatible": [
+          0
+        ],
+        "history": [
+          [
+            "q",
+            "e0"
+          ],
+          [
+            "p",
+            "x"
+          ]
+        ],
+        "next_probe": null,
+        "possible_targets": [
+          "0"
+        ],
+        "remaining_cost": 0,
+        "status": "resolved"
+      }
+    ],
+    [
+      {
+        "compatible": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "history": [],
+        "next_probe": "q",
+        "possible_targets": [
+          "0",
+          "1"
+        ],
+        "remaining_cost": 4,
+        "status": "planned"
+      },
+      {
+        "compatible": [],
+        "history": [
+          [
+            "q",
+            "out-of-model"
+          ]
+        ],
+        "next_probe": null,
+        "possible_targets": [],
+        "remaining_cost": null,
+        "status": "inconsistent"
+      }
+    ]
+  ],
+  "fixed": [
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 192,
+        "splitting_alternatives": 27,
+        "states": 27
+      },
+      "cost": 6,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 28,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 7,
+        "partition_memberships": 48,
+        "splitting_alternatives": 7,
+        "states": 15
+      },
+      "input_sha256": "710e508e71bced0fc95a7d5bc5d0e349600fbf7d951851e99be27bb6059f2039",
+      "name": "bounded-parity-3",
+      "obstruction": null,
+      "replay_leaves": [
+        64,
+        64
+      ],
+      "root_reason": {
+        "kind": "directional",
+        "probe": "p0"
+      },
+      "status": "planned",
+      "worlds": 8
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 5120,
+        "splitting_alternatives": 405,
+        "states": 243
+      },
+      "cost": 9,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 576,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 31,
+        "partition_memberships": 320,
+        "splitting_alternatives": 31,
+        "states": 63
+      },
+      "input_sha256": "aaa9e2f37ba2ba075f198ca5c5d0e4247ad5a39d19d6c189be7e1aed3357a30c",
+      "name": "bounded-parity-5",
+      "obstruction": null,
+      "replay_leaves": [
+        1024,
+        1024
+      ],
+      "root_reason": {
+        "kind": "directional",
+        "probe": "p0"
+      },
+      "status": "planned",
+      "worlds": 32
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 24576,
+        "splitting_alternatives": 1458,
+        "states": 729
+      },
+      "cost": 12,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 2304,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 63,
+        "partition_memberships": 768,
+        "splitting_alternatives": 63,
+        "states": 127
+      },
+      "input_sha256": "8bda8907c322fa68379d13c7d0df1c25b668a50b479a56a03dc476199aa9f6e6",
+      "name": "bounded-parity-6",
+      "obstruction": null,
+      "replay_leaves": [
+        4096,
+        4096
+      ],
+      "root_reason": {
+        "kind": "directional",
+        "probe": "p0"
+      },
+      "status": "planned",
+      "worlds": 64
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 46,
+        "splitting_alternatives": 11,
+        "states": 18
+      },
+      "cost": 4,
+      "guided": {
+        "cover_memberships": 34,
+        "cover_states": 14,
+        "directional_checks": 14,
+        "fallback_states": 5,
+        "forced_collective": 0,
+        "forced_directional": 3,
+        "partition_memberships": 40,
+        "splitting_alternatives": 11,
+        "states": 18
+      },
+      "input_sha256": "90f312a2074ba0778097d11a14fc1f7130d5ef34edef6a98e852ec465d865d1d",
+      "name": "overlap-is-not-compulsion",
+      "obstruction": null,
+      "replay_leaves": [
+        6,
+        6
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 4
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 11,
+        "splitting_alternatives": 4,
+        "states": 8
+      },
+      "cost": 3,
+      "guided": {
+        "cover_memberships": 7,
+        "cover_states": 5,
+        "directional_checks": 2,
+        "fallback_states": 0,
+        "forced_collective": 1,
+        "forced_directional": 0,
+        "partition_memberships": 3,
+        "splitting_alternatives": 1,
+        "states": 3
+      },
+      "input_sha256": "d7b9c1ddcc6991cd7994a4d61e85038ced017533429366d39155137b2ff9ed8c",
+      "name": "collective-cover",
+      "obstruction": null,
+      "replay_leaves": [
+        2,
+        2
+      ],
+      "root_reason": {
+        "kind": "collective",
+        "probe": "p"
+      },
+      "status": "planned",
+      "worlds": 3
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 8,
+        "splitting_alternatives": 1,
+        "states": 3
+      },
+      "cost": 3,
+      "guided": {
+        "cover_memberships": 8,
+        "cover_states": 3,
+        "directional_checks": 1,
+        "fallback_states": 1,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 8,
+        "splitting_alternatives": 1,
+        "states": 3
+      },
+      "input_sha256": "d018b2a1c2cc6d2db4f96fd2bf82069e35f5b11e477ffba6530d32a238a56226",
+      "name": "ambiguous-erasure",
+      "obstruction": null,
+      "replay_leaves": [
+        4,
+        4
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 2
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "942beb132d605cd47430d1cc357719b136a107e407183f62efc315fbe2a5d37d",
+      "name": "unresolvable-noisy",
+      "obstruction": {
+        "common_trace": {
+          "p": "?",
+          "q": "x"
+        },
+        "pair": [
+          0,
+          1
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 2
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "36d45af86782beb697bf87ccc538024a39df64aff1f42914181d40380583144f",
+      "name": "unexpected-reading",
+      "obstruction": null,
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "inconsistent",
+      "worlds": 2
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "cost": 0,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "input_sha256": "ab6417045fc6edd547a52235bea5f1eb682040f2652f5f0f968d0faa7b3b0d6f",
+      "name": "learned-target",
+      "obstruction": null,
+      "replay_leaves": [
+        1,
+        1
+      ],
+      "root_reason": null,
+      "status": "resolved",
+      "worlds": 2
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 2,
+        "splitting_alternatives": 1,
+        "states": 3
+      },
+      "cost": 1,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 1,
+        "partition_memberships": 2,
+        "splitting_alternatives": 1,
+        "states": 3
+      },
+      "input_sha256": "246959271d5b9d080aedc64cfdcc6cbecb3979aeb55925ad8c55fc4fdbe8ba72",
+      "name": "learned-ambiguity",
+      "obstruction": null,
+      "replay_leaves": [
+        2,
+        2
+      ],
+      "root_reason": {
+        "kind": "directional",
+        "probe": "q"
+      },
+      "status": "planned",
+      "worlds": 2
+    }
+  ],
+  "generated": [
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 30,
+        "splitting_alternatives": 4,
+        "states": 10
+      },
+      "cost": 2,
+      "guided": {
+        "cover_memberships": 42,
+        "cover_states": 16,
+        "directional_checks": 5,
+        "fallback_states": 3,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 30,
+        "splitting_alternatives": 4,
+        "states": 10
+      },
+      "input_sha256": "6a9566a4f068773a842e3cbf7c848cea9d045e64459e2a936a815f65c7caa89b",
+      "name": "generated-000",
+      "obstruction": null,
+      "replay_leaves": [
+        3,
+        3
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 7
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 14,
+        "splitting_alternatives": 4,
+        "states": 10
+      },
+      "cost": 9,
+      "guided": {
+        "cover_memberships": 9,
+        "cover_states": 5,
+        "directional_checks": 1,
+        "fallback_states": 1,
+        "forced_collective": 0,
+        "forced_directional": 2,
+        "partition_memberships": 14,
+        "splitting_alternatives": 4,
+        "states": 10
+      },
+      "input_sha256": "45c8261aa34c4eca09849a5fd93d310aa3424a4cebfcf0365c270040a003cf0e",
+      "name": "generated-001",
+      "obstruction": null,
+      "replay_leaves": [
+        5,
+        5
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 3
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "e884759b8423185be09a3f5d3d057e4f1c0682a2ab077dbbc1cafa7eafcf29df",
+      "name": "generated-002",
+      "obstruction": {
+        "common_trace": {
+          "p0": "1",
+          "p1": "0",
+          "p2": "1",
+          "p3": "0"
+        },
+        "pair": [
+          0,
+          3
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 4
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 162,
+        "splitting_alternatives": 25,
+        "states": 57
+      },
+      "cost": 1,
+      "guided": {
+        "cover_memberships": 144,
+        "cover_states": 38,
+        "directional_checks": 32,
+        "fallback_states": 11,
+        "forced_collective": 0,
+        "forced_directional": 2,
+        "partition_memberships": 159,
+        "splitting_alternatives": 25,
+        "states": 57
+      },
+      "input_sha256": "30003141d21b43cf6e2ed630ac5d1ea21db4b3849dda2cffe4505658033d439b",
+      "name": "generated-003",
+      "obstruction": null,
+      "replay_leaves": [
+        3,
+        3
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 7
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "cost": 0,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "input_sha256": "97c0c85cc9fc702bf07761e241a4fbdcc4a83442ec4159fa9060ee39f16d437e",
+      "name": "generated-004",
+      "obstruction": null,
+      "replay_leaves": [
+        1,
+        1
+      ],
+      "root_reason": null,
+      "status": "resolved",
+      "worlds": 3
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "825596012174864f46ad98ce6f9307b230b39bb902d5aaa97388c8ae6015958d",
+      "name": "generated-005",
+      "obstruction": {
+        "common_trace": {
+          "p0": "0",
+          "p1": "1",
+          "p2": "0",
+          "p3": "1"
+        },
+        "pair": [
+          2,
+          3
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 5
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 19,
+        "splitting_alternatives": 5,
+        "states": 12
+      },
+      "cost": 3,
+      "guided": {
+        "cover_memberships": 17,
+        "cover_states": 8,
+        "directional_checks": 5,
+        "fallback_states": 2,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 19,
+        "splitting_alternatives": 5,
+        "states": 12
+      },
+      "input_sha256": "e550e3dd46633b5f5a1ca60545163a00de620d6821dc0ca5159a633a8b6e7ee7",
+      "name": "generated-006",
+      "obstruction": null,
+      "replay_leaves": [
+        3,
+        3
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 3
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "17579fcb89f6a6fb926ab29e66db52607de715fe05402b7c825be8e1123d02d4",
+      "name": "generated-007",
+      "obstruction": {
+        "common_trace": {
+          "p0": "0",
+          "p1": "2"
+        },
+        "pair": [
+          1,
+          2
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 4
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 6,
+        "splitting_alternatives": 2,
+        "states": 5
+      },
+      "cost": 2,
+      "guided": {
+        "cover_memberships": 8,
+        "cover_states": 7,
+        "directional_checks": 3,
+        "fallback_states": 1,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 6,
+        "splitting_alternatives": 2,
+        "states": 5
+      },
+      "input_sha256": "6888088ec32a4648aee676f4364dc8537044be2c4d47b024f57b446f91d21243",
+      "name": "generated-008",
+      "obstruction": null,
+      "replay_leaves": [
+        2,
+        2
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 5
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 137,
+        "splitting_alternatives": 22,
+        "states": 56
+      },
+      "cost": 2,
+      "guided": {
+        "cover_memberships": 127,
+        "cover_states": 37,
+        "directional_checks": 21,
+        "fallback_states": 9,
+        "forced_collective": 0,
+        "forced_directional": 1,
+        "partition_memberships": 137,
+        "splitting_alternatives": 22,
+        "states": 56
+      },
+      "input_sha256": "a3fc4f50d104b62c1ff4b5ac686f1fde8e048e1ce5fca135dcec5e25141a6ebe",
+      "name": "generated-009",
+      "obstruction": null,
+      "replay_leaves": [
+        4,
+        4
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 6
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "cc2d4dfd157f0fd27c70a01c8626b993a016a75dbf70929da91c6b1088a95595",
+      "name": "generated-010",
+      "obstruction": {
+        "common_trace": {
+          "p0": "1",
+          "p1": "2",
+          "p2": "1"
+        },
+        "pair": [
+          1,
+          2
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 7
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "a310d14f99d4865425c09f3281348c4bd88dd115f51c98262a08b6a16b3b658d",
+      "name": "generated-011",
+      "obstruction": {
+        "common_trace": {
+          "p0": "1",
+          "p1": "2",
+          "p2": "0",
+          "p3": "1"
+        },
+        "pair": [
+          1,
+          2
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 6
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "cost": 0,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "input_sha256": "81ac5eda41546b31e5168f401d231a2eb2198ad4fbfedf17bb3d9a2816d38794",
+      "name": "generated-012",
+      "obstruction": null,
+      "replay_leaves": [
+        1,
+        1
+      ],
+      "root_reason": null,
+      "status": "resolved",
+      "worlds": 3
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "ca98d68ced07b78d1e5e431bf10e3858b99dbdc525f080db6fb3a2dcfe099530",
+      "name": "generated-013",
+      "obstruction": {
+        "common_trace": {
+          "p0": "1",
+          "p1": "1",
+          "p2": "2",
+          "p3": "1"
+        },
+        "pair": [
+          1,
+          2
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 6
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 59,
+        "splitting_alternatives": 15,
+        "states": 27
+      },
+      "cost": 7,
+      "guided": {
+        "cover_memberships": 50,
+        "cover_states": 20,
+        "directional_checks": 17,
+        "fallback_states": 6,
+        "forced_collective": 0,
+        "forced_directional": 3,
+        "partition_memberships": 59,
+        "splitting_alternatives": 15,
+        "states": 27
+      },
+      "input_sha256": "3b360194fc62093e278b8241a7b6dea6689f792cb9522c991cd0702b123fc913",
+      "name": "generated-014",
+      "obstruction": null,
+      "replay_leaves": [
+        4,
+        4
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 5
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 141,
+        "splitting_alternatives": 30,
+        "states": 64
+      },
+      "cost": 4,
+      "guided": {
+        "cover_memberships": 138,
+        "cover_states": 43,
+        "directional_checks": 65,
+        "fallback_states": 13,
+        "forced_collective": 0,
+        "forced_directional": 1,
+        "partition_memberships": 139,
+        "splitting_alternatives": 30,
+        "states": 64
+      },
+      "input_sha256": "4286168e2684af333ae2e932aa552aacc54b9c9e13f37624975151c431e6d09e",
+      "name": "generated-015",
+      "obstruction": null,
+      "replay_leaves": [
+        4,
+        4
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 6
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "843d2ad07bc4aef6c94ec32c8fbc307f016eb110b5777d4b2ed0ee72fd43dd1d",
+      "name": "generated-016",
+      "obstruction": {
+        "common_trace": {
+          "p1": "0",
+          "p2": "2"
+        },
+        "pair": [
+          0,
+          2
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 7
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 26,
+        "splitting_alternatives": 10,
+        "states": 21
+      },
+      "cost": 4,
+      "guided": {
+        "cover_memberships": 24,
+        "cover_states": 18,
+        "directional_checks": 9,
+        "fallback_states": 3,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 26,
+        "splitting_alternatives": 10,
+        "states": 21
+      },
+      "input_sha256": "28e7a0cc676f86cb29fa88ae37d9a512e53812566f18676576c20d6c96790b7c",
+      "name": "generated-017",
+      "obstruction": null,
+      "replay_leaves": [
+        3,
+        3
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 3
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 14,
+        "splitting_alternatives": 1,
+        "states": 4
+      },
+      "cost": 5,
+      "guided": {
+        "cover_memberships": 14,
+        "cover_states": 5,
+        "directional_checks": 2,
+        "fallback_states": 1,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 14,
+        "splitting_alternatives": 1,
+        "states": 4
+      },
+      "input_sha256": "7fb39b6433b2c60111ad41c4f7b6079ff8d67d43fc46dd02b09e38c820142849",
+      "name": "generated-018",
+      "obstruction": null,
+      "replay_leaves": [
+        3,
+        3
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 5
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "8f26b949b3ba62a7be826ef8f4a987e582521a1418a8901170b1f2ae0ba03b3e",
+      "name": "generated-019",
+      "obstruction": {
+        "common_trace": {
+          "p0": "0",
+          "p1": "0",
+          "p2": "0",
+          "p3": "0"
+        },
+        "pair": [
+          0,
+          3
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 5
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 43,
+        "splitting_alternatives": 10,
+        "states": 22
+      },
+      "cost": 6,
+      "guided": {
+        "cover_memberships": 34,
+        "cover_states": 14,
+        "directional_checks": 10,
+        "fallback_states": 3,
+        "forced_collective": 0,
+        "forced_directional": 4,
+        "partition_memberships": 37,
+        "splitting_alternatives": 10,
+        "states": 22
+      },
+      "input_sha256": "8087c8fcd02507587e83cdba76cea13e7cbecda1e42f1d303b009b5c45ac1068",
+      "name": "generated-020",
+      "obstruction": null,
+      "replay_leaves": [
+        4,
+        4
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 6
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 32,
+        "splitting_alternatives": 4,
+        "states": 14
+      },
+      "cost": 2,
+      "guided": {
+        "cover_memberships": 21,
+        "cover_states": 5,
+        "directional_checks": 4,
+        "fallback_states": 1,
+        "forced_collective": 0,
+        "forced_directional": 2,
+        "partition_memberships": 32,
+        "splitting_alternatives": 4,
+        "states": 14
+      },
+      "input_sha256": "b4673ffd330a21b46d058d3cd7dd7ee66f32bcbbd61434c6f3208e7d5502dbe4",
+      "name": "generated-021",
+      "obstruction": null,
+      "replay_leaves": [
+        4,
+        4
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 7
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 63,
+        "splitting_alternatives": 11,
+        "states": 22
+      },
+      "cost": 6,
+      "guided": {
+        "cover_memberships": 53,
+        "cover_states": 21,
+        "directional_checks": 18,
+        "fallback_states": 5,
+        "forced_collective": 0,
+        "forced_directional": 1,
+        "partition_memberships": 61,
+        "splitting_alternatives": 11,
+        "states": 22
+      },
+      "input_sha256": "1bc7d1e932fdab62cd8a3d760cc80c7359f51d8a2e77d584b34af330459f5780",
+      "name": "generated-022",
+      "obstruction": null,
+      "replay_leaves": [
+        3,
+        3
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 4
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "01989c6f8dfce2b14b6d60108a1d1b67078ef0efd61b660b14b24b1e22beff68",
+      "name": "generated-023",
+      "obstruction": {
+        "common_trace": {
+          "p0": "0",
+          "p1": "2",
+          "p2": "2"
+        },
+        "pair": [
+          0,
+          6
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 7
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 11,
+        "splitting_alternatives": 2,
+        "states": 5
+      },
+      "cost": 1,
+      "guided": {
+        "cover_memberships": 18,
+        "cover_states": 7,
+        "directional_checks": 4,
+        "fallback_states": 1,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 11,
+        "splitting_alternatives": 2,
+        "states": 5
+      },
+      "input_sha256": "0ee64027f5656cf425a875c8e5fb7d93cf940ac438c211b30ad25f72044bc928",
+      "name": "generated-024",
+      "obstruction": null,
+      "replay_leaves": [
+        3,
+        3
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 5
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 16,
+        "splitting_alternatives": 3,
+        "states": 8
+      },
+      "cost": 4,
+      "guided": {
+        "cover_memberships": 23,
+        "cover_states": 13,
+        "directional_checks": 6,
+        "fallback_states": 2,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 16,
+        "splitting_alternatives": 3,
+        "states": 8
+      },
+      "input_sha256": "26dd0f922b055c55653776affc311e98138718ca1521c5d03c4380c213433222",
+      "name": "generated-025",
+      "obstruction": null,
+      "replay_leaves": [
+        2,
+        2
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 3
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "cost": 0,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "input_sha256": "e3fa0de7bbca3ef46a5a3bca8be5e47b2977126eef233a22ee24ffa6bd6e7444",
+      "name": "generated-026",
+      "obstruction": null,
+      "replay_leaves": [
+        1,
+        1
+      ],
+      "root_reason": null,
+      "status": "resolved",
+      "worlds": 3
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 18,
+        "splitting_alternatives": 3,
+        "states": 8
+      },
+      "cost": 2,
+      "guided": {
+        "cover_memberships": 15,
+        "cover_states": 7,
+        "directional_checks": 3,
+        "fallback_states": 1,
+        "forced_collective": 0,
+        "forced_directional": 1,
+        "partition_memberships": 14,
+        "splitting_alternatives": 3,
+        "states": 8
+      },
+      "input_sha256": "5a4b29d368f85e5193c4ba5f278a18c7c4589fd735a190babead53ff8788f820",
+      "name": "generated-027",
+      "obstruction": null,
+      "replay_leaves": [
+        2,
+        2
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 3
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "7aec13a943a53c7ef85354e549500475f30e12961324178c6088573a929fd8e2",
+      "name": "generated-028",
+      "obstruction": {
+        "common_trace": {
+          "p1": "0"
+        },
+        "pair": [
+          0,
+          2
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 7
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "b160ca57eeca366706e73d7633e7066143f540dc9ec70d0130af350e53438733",
+      "name": "generated-029",
+      "obstruction": {
+        "common_trace": {
+          "p0": "1",
+          "p1": "2",
+          "p2": "0",
+          "p3": "0"
+        },
+        "pair": [
+          1,
+          2
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 3
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 20,
+        "splitting_alternatives": 4,
+        "states": 13
+      },
+      "cost": 5,
+      "guided": {
+        "cover_memberships": 13,
+        "cover_states": 6,
+        "directional_checks": 9,
+        "fallback_states": 1,
+        "forced_collective": 0,
+        "forced_directional": 2,
+        "partition_memberships": 20,
+        "splitting_alternatives": 4,
+        "states": 13
+      },
+      "input_sha256": "61997facf0b650e7ebb2694d382ed38452d63068112ea0ed4f444c42ceb7ada8",
+      "name": "generated-030",
+      "obstruction": null,
+      "replay_leaves": [
+        4,
+        4
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 5
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "cost": 0,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "input_sha256": "c2874d28a4f6e1b2ada36d6575550be05c6af675a0c5916c3a51b277de8b8ca2",
+      "name": "generated-031",
+      "obstruction": null,
+      "replay_leaves": [
+        1,
+        1
+      ],
+      "root_reason": null,
+      "status": "resolved",
+      "worlds": 3
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "cost": 0,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "input_sha256": "6be9fdd1835ccd805c71a7fa4c71479b20c26f0ad26cfc4e3cbea90893ab9787",
+      "name": "generated-032",
+      "obstruction": null,
+      "replay_leaves": [
+        1,
+        1
+      ],
+      "root_reason": null,
+      "status": "resolved",
+      "worlds": 4
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 123,
+        "splitting_alternatives": 24,
+        "states": 56
+      },
+      "cost": 3,
+      "guided": {
+        "cover_memberships": 125,
+        "cover_states": 38,
+        "directional_checks": 39,
+        "fallback_states": 10,
+        "forced_collective": 0,
+        "forced_directional": 1,
+        "partition_memberships": 123,
+        "splitting_alternatives": 24,
+        "states": 56
+      },
+      "input_sha256": "8918f57b6b196d62898bfa18bc99ec274a400224a16fb5224dfb7188fef3112c",
+      "name": "generated-033",
+      "obstruction": null,
+      "replay_leaves": [
+        4,
+        4
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 5
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 164,
+        "splitting_alternatives": 36,
+        "states": 60
+      },
+      "cost": 6,
+      "guided": {
+        "cover_memberships": 154,
+        "cover_states": 58,
+        "directional_checks": 38,
+        "fallback_states": 19,
+        "forced_collective": 0,
+        "forced_directional": 2,
+        "partition_memberships": 164,
+        "splitting_alternatives": 36,
+        "states": 60
+      },
+      "input_sha256": "c6813b9a03ebc7cd258828a62bfc5658d62cee5e594c7a1e8c52dfd2816d8ee8",
+      "name": "generated-034",
+      "obstruction": null,
+      "replay_leaves": [
+        7,
+        7
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 5
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 19,
+        "splitting_alternatives": 3,
+        "states": 7
+      },
+      "cost": 1,
+      "guided": {
+        "cover_memberships": 23,
+        "cover_states": 8,
+        "directional_checks": 3,
+        "fallback_states": 2,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 19,
+        "splitting_alternatives": 3,
+        "states": 7
+      },
+      "input_sha256": "c9bb0cd6b57c809e51c32b0c1cf095c652273c8647690d8c2620c30f1629b55d",
+      "name": "generated-035",
+      "obstruction": null,
+      "replay_leaves": [
+        2,
+        2
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 3
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 4,
+        "splitting_alternatives": 1,
+        "states": 3
+      },
+      "cost": 3,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 1,
+        "partition_memberships": 4,
+        "splitting_alternatives": 1,
+        "states": 3
+      },
+      "input_sha256": "836722c97714c67b75921d01b918a93790dab0183b2d56a2db3c064efdb9e6fa",
+      "name": "generated-036",
+      "obstruction": null,
+      "replay_leaves": [
+        4,
+        4
+      ],
+      "root_reason": {
+        "kind": "directional",
+        "probe": "p1"
+      },
+      "status": "planned",
+      "worlds": 7
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 98,
+        "splitting_alternatives": 15,
+        "states": 41
+      },
+      "cost": 5,
+      "guided": {
+        "cover_memberships": 87,
+        "cover_states": 31,
+        "directional_checks": 18,
+        "fallback_states": 6,
+        "forced_collective": 0,
+        "forced_directional": 2,
+        "partition_memberships": 95,
+        "splitting_alternatives": 15,
+        "states": 41
+      },
+      "input_sha256": "66244403edaa37debc421d5ca2b0dc6c5bbfeb4e48ec9889407c80589f1fed0d",
+      "name": "generated-037",
+      "obstruction": null,
+      "replay_leaves": [
+        3,
+        3
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 6
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "2ca1500414d42d309cc6570bd919857e10ec2b39e76fd891e335af58965dd6d6",
+      "name": "generated-038",
+      "obstruction": {
+        "common_trace": {
+          "p0": "1",
+          "p1": "1",
+          "p2": "0",
+          "p3": "1"
+        },
+        "pair": [
+          0,
+          6
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 7
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 15,
+        "splitting_alternatives": 3,
+        "states": 8
+      },
+      "cost": 5,
+      "guided": {
+        "cover_memberships": 12,
+        "cover_states": 4,
+        "directional_checks": 2,
+        "fallback_states": 1,
+        "forced_collective": 0,
+        "forced_directional": 1,
+        "partition_memberships": 15,
+        "splitting_alternatives": 3,
+        "states": 8
+      },
+      "input_sha256": "d18e18c32796ed4a396afa0c73665df201c8c4028ef3bcda443fba7d71d601e0",
+      "name": "generated-039",
+      "obstruction": null,
+      "replay_leaves": [
+        3,
+        3
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 4
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "cost": 0,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "input_sha256": "fa77644b7f57ad19f4a38a81035faa64738037208d773180fc6e323ad4cd87ed",
+      "name": "generated-040",
+      "obstruction": null,
+      "replay_leaves": [
+        1,
+        1
+      ],
+      "root_reason": null,
+      "status": "resolved",
+      "worlds": 4
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "f2beb0cb9469c09a7c7f113de25b57005989830e38e3f1fcf4181c223c369c0f",
+      "name": "generated-041",
+      "obstruction": {
+        "common_trace": {
+          "p0": "0",
+          "p1": "2"
+        },
+        "pair": [
+          0,
+          4
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 5
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 45,
+        "splitting_alternatives": 9,
+        "states": 21
+      },
+      "cost": 1,
+      "guided": {
+        "cover_memberships": 44,
+        "cover_states": 14,
+        "directional_checks": 12,
+        "fallback_states": 4,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 45,
+        "splitting_alternatives": 9,
+        "states": 21
+      },
+      "input_sha256": "41a042a02ee53ebf3d0d4ffddd9e9bcd09aa38c2661ad9172171237f7109dbcb",
+      "name": "generated-042",
+      "obstruction": null,
+      "replay_leaves": [
+        4,
+        4
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 6
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "cost": 0,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "input_sha256": "36e2cb0d8274a01a08e3d06274aef54bcc2594af75f4232d4f985a752b82a026",
+      "name": "generated-043",
+      "obstruction": null,
+      "replay_leaves": [
+        1,
+        1
+      ],
+      "root_reason": null,
+      "status": "resolved",
+      "worlds": 5
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "cost": 0,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "input_sha256": "37ffe2afa2106a7e80bb3d5e4387546f05452b49b16be19d26e058e3a31d2e9d",
+      "name": "generated-044",
+      "obstruction": null,
+      "replay_leaves": [
+        1,
+        1
+      ],
+      "root_reason": null,
+      "status": "resolved",
+      "worlds": 6
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 16,
+        "splitting_alternatives": 3,
+        "states": 9
+      },
+      "cost": 5,
+      "guided": {
+        "cover_memberships": 18,
+        "cover_states": 8,
+        "directional_checks": 6,
+        "fallback_states": 1,
+        "forced_collective": 0,
+        "forced_directional": 1,
+        "partition_memberships": 14,
+        "splitting_alternatives": 3,
+        "states": 9
+      },
+      "input_sha256": "f5aa39b272a76e9d2aae73cb67537f981fb8a274eae5964633a80a58717b20a1",
+      "name": "generated-045",
+      "obstruction": null,
+      "replay_leaves": [
+        3,
+        3
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 3
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 28,
+        "splitting_alternatives": 3,
+        "states": 8
+      },
+      "cost": 1,
+      "guided": {
+        "cover_memberships": 43,
+        "cover_states": 15,
+        "directional_checks": 6,
+        "fallback_states": 2,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 28,
+        "splitting_alternatives": 3,
+        "states": 8
+      },
+      "input_sha256": "4169e9d423fcee74ed04661b27da9ecaf255480926025f9476eefe23ada9829d",
+      "name": "generated-046",
+      "obstruction": null,
+      "replay_leaves": [
+        3,
+        3
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 3
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 112,
+        "splitting_alternatives": 22,
+        "states": 40
+      },
+      "cost": 8,
+      "guided": {
+        "cover_memberships": 112,
+        "cover_states": 37,
+        "directional_checks": 22,
+        "fallback_states": 10,
+        "forced_collective": 0,
+        "forced_directional": 1,
+        "partition_memberships": 110,
+        "splitting_alternatives": 22,
+        "states": 40
+      },
+      "input_sha256": "feaef07d3e3d4d1db0c41d1a1e9f757e9ef628c13c02acaba956fbbbcd3186ff",
+      "name": "generated-047",
+      "obstruction": null,
+      "replay_leaves": [
+        5,
+        5
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 4
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 8,
+        "splitting_alternatives": 2,
+        "states": 6
+      },
+      "cost": 1,
+      "guided": {
+        "cover_memberships": 8,
+        "cover_states": 3,
+        "directional_checks": 4,
+        "fallback_states": 1,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 8,
+        "splitting_alternatives": 2,
+        "states": 6
+      },
+      "input_sha256": "7574d577e48d5505f8d7176fb1913efccf37eb8c0d8b2d078feaab81df636a22",
+      "name": "generated-048",
+      "obstruction": null,
+      "replay_leaves": [
+        4,
+        4
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 7
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "291dcc6e70e4ae75970aaaed466a94b4b28b6f28ab0d9fa14848d7326863c5e8",
+      "name": "generated-049",
+      "obstruction": {
+        "common_trace": {
+          "p0": "0",
+          "p1": "2"
+        },
+        "pair": [
+          0,
+          2
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 4
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "5e9318c00fb9515f43e039a0de11b8320e5de3307ed8596db250a303a3e9e6f6",
+      "name": "generated-050",
+      "obstruction": {
+        "common_trace": {
+          "p0": "0",
+          "p1": "2"
+        },
+        "pair": [
+          2,
+          3
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 4
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "cost": 0,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "input_sha256": "646f06a289028e30c508967c694378d0e35e45ea74e6b094d5cd1e6bcece4850",
+      "name": "generated-051",
+      "obstruction": null,
+      "replay_leaves": [
+        1,
+        1
+      ],
+      "root_reason": null,
+      "status": "resolved",
+      "worlds": 3
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "cost": 0,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "input_sha256": "bdb4bcf359865a902cd1a5e277107a84748a613b497c6382faa2b7f835defbd4",
+      "name": "generated-052",
+      "obstruction": null,
+      "replay_leaves": [
+        1,
+        1
+      ],
+      "root_reason": null,
+      "status": "resolved",
+      "worlds": 7
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "cost": 0,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "input_sha256": "bd2dc0358f1be9cb386703e16641f6f239d7be5188a31f28e3492b8343fd8d13",
+      "name": "generated-053",
+      "obstruction": null,
+      "replay_leaves": [
+        1,
+        1
+      ],
+      "root_reason": null,
+      "status": "resolved",
+      "worlds": 3
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "cost": 0,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "input_sha256": "a619dd1fef1a6ded96bdbc48caae8b91d8b2be8a8431ada15cb84e73d97b9285",
+      "name": "generated-054",
+      "obstruction": null,
+      "replay_leaves": [
+        1,
+        1
+      ],
+      "root_reason": null,
+      "status": "resolved",
+      "worlds": 3
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 106,
+        "splitting_alternatives": 22,
+        "states": 45
+      },
+      "cost": 2,
+      "guided": {
+        "cover_memberships": 81,
+        "cover_states": 42,
+        "directional_checks": 28,
+        "fallback_states": 11,
+        "forced_collective": 0,
+        "forced_directional": 2,
+        "partition_memberships": 102,
+        "splitting_alternatives": 22,
+        "states": 45
+      },
+      "input_sha256": "e54390194c5d425c6bacfb1e46de6479c9b8ce793004137cddaf1d3892e1f161",
+      "name": "generated-055",
+      "obstruction": null,
+      "replay_leaves": [
+        3,
+        3
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 4
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 8,
+        "splitting_alternatives": 1,
+        "states": 3
+      },
+      "cost": 5,
+      "guided": {
+        "cover_memberships": 7,
+        "cover_states": 5,
+        "directional_checks": 1,
+        "fallback_states": 1,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 8,
+        "splitting_alternatives": 1,
+        "states": 3
+      },
+      "input_sha256": "1d92caa0dd2e8b68f73551868910c00514ff6e12cb6dbc41d51919f3703600f1",
+      "name": "generated-056",
+      "obstruction": null,
+      "replay_leaves": [
+        2,
+        2
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 6
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 24,
+        "splitting_alternatives": 5,
+        "states": 13
+      },
+      "cost": 2,
+      "guided": {
+        "cover_memberships": 14,
+        "cover_states": 6,
+        "directional_checks": 2,
+        "fallback_states": 0,
+        "forced_collective": 1,
+        "forced_directional": 0,
+        "partition_memberships": 6,
+        "splitting_alternatives": 1,
+        "states": 4
+      },
+      "input_sha256": "b9665463328090c9de6f6a0c06fb3008d911c9aeff8c09cdbf71c1693c421e65",
+      "name": "generated-057",
+      "obstruction": null,
+      "replay_leaves": [
+        3,
+        3
+      ],
+      "root_reason": {
+        "kind": "collective",
+        "probe": "p1"
+      },
+      "status": "planned",
+      "worlds": 5
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "865bed56d2079cc94081cf2cae156ab2bdc992f3ff7d6e462be909dbe13d320a",
+      "name": "generated-058",
+      "obstruction": {
+        "common_trace": {
+          "p0": "0",
+          "p1": "1"
+        },
+        "pair": [
+          1,
+          4
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 7
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "92748c3e8725d62efa1748145bb26838495931bd31aead5dff7ce45359a39473",
+      "name": "generated-059",
+      "obstruction": {
+        "common_trace": {
+          "p0": "0",
+          "p1": "0",
+          "p2": "0",
+          "p3": "2"
+        },
+        "pair": [
+          2,
+          6
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 7
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 6,
+        "splitting_alternatives": 1,
+        "states": 3
+      },
+      "cost": 5,
+      "guided": {
+        "cover_memberships": 6,
+        "cover_states": 3,
+        "directional_checks": 1,
+        "fallback_states": 1,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 6,
+        "splitting_alternatives": 1,
+        "states": 3
+      },
+      "input_sha256": "bb926a3951811a53b216967db09b32e970111d0e3c824034f3f92062fe9f3786",
+      "name": "generated-060",
+      "obstruction": null,
+      "replay_leaves": [
+        3,
+        3
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 7
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "f2fb6854ed8d4542574b3345a4e5612b55cdcd67e2e083f3768e00dee764babe",
+      "name": "generated-061",
+      "obstruction": {
+        "common_trace": {
+          "p0": "1",
+          "p1": "0",
+          "p2": "0",
+          "p3": "2"
+        },
+        "pair": [
+          0,
+          5
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 7
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "dcf8a39d5cf0bc0ae94d63fede506ce0e552af3ac87101c58aa1551f28087070",
+      "name": "generated-062",
+      "obstruction": {
+        "common_trace": {
+          "p0": "2",
+          "p1": "0",
+          "p2": "1"
+        },
+        "pair": [
+          1,
+          5
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 6
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 10,
+        "splitting_alternatives": 2,
+        "states": 7
+      },
+      "cost": 1,
+      "guided": {
+        "cover_memberships": 10,
+        "cover_states": 4,
+        "directional_checks": 2,
+        "fallback_states": 1,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 10,
+        "splitting_alternatives": 2,
+        "states": 7
+      },
+      "input_sha256": "72acb13f43907f9ded1a25557a27a8f11399a04ebdd0f2ee69023ce11ae5a8c8",
+      "name": "generated-063",
+      "obstruction": null,
+      "replay_leaves": [
+        3,
+        3
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 4
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 13,
+        "splitting_alternatives": 1,
+        "states": 4
+      },
+      "cost": 2,
+      "guided": {
+        "cover_memberships": 16,
+        "cover_states": 8,
+        "directional_checks": 5,
+        "fallback_states": 1,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 13,
+        "splitting_alternatives": 1,
+        "states": 4
+      },
+      "input_sha256": "b2f838ece5480782f176fae762f0aeb1decf3742ac0edeb9053ef68c28a64667",
+      "name": "generated-064",
+      "obstruction": null,
+      "replay_leaves": [
+        3,
+        3
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 5
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "e67d2fefe25a13408430ebc40efec8807ff5ac999b9e497aca4ff468a27a669d",
+      "name": "generated-065",
+      "obstruction": {
+        "common_trace": {
+          "p0": "1",
+          "p1": "0",
+          "p2": "1",
+          "p3": "0"
+        },
+        "pair": [
+          0,
+          3
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 7
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 57,
+        "splitting_alternatives": 10,
+        "states": 27
+      },
+      "cost": 3,
+      "guided": {
+        "cover_memberships": 53,
+        "cover_states": 16,
+        "directional_checks": 13,
+        "fallback_states": 4,
+        "forced_collective": 0,
+        "forced_directional": 2,
+        "partition_memberships": 57,
+        "splitting_alternatives": 10,
+        "states": 27
+      },
+      "input_sha256": "27a3422920d4a997bf99b97bc651da2a7c2be4ba0d4bb0f10dec1e33b8efd81d",
+      "name": "generated-066",
+      "obstruction": null,
+      "replay_leaves": [
+        4,
+        4
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 6
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 205,
+        "splitting_alternatives": 41,
+        "states": 78
+      },
+      "cost": 6,
+      "guided": {
+        "cover_memberships": 177,
+        "cover_states": 69,
+        "directional_checks": 52,
+        "fallback_states": 19,
+        "forced_collective": 0,
+        "forced_directional": 3,
+        "partition_memberships": 203,
+        "splitting_alternatives": 41,
+        "states": 78
+      },
+      "input_sha256": "e79923d5dd20400cee6cafb9ccc5b73210b3cd03a7a2faee8580b95248d71007",
+      "name": "generated-067",
+      "obstruction": null,
+      "replay_leaves": [
+        5,
+        5
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 7
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 2,
+        "splitting_alternatives": 1,
+        "states": 3
+      },
+      "cost": 2,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 1,
+        "partition_memberships": 2,
+        "splitting_alternatives": 1,
+        "states": 3
+      },
+      "input_sha256": "336ed979f512e8e2b49321e8412004a9862c5c5123f12ef1073c73f4d70ae3b7",
+      "name": "generated-068",
+      "obstruction": null,
+      "replay_leaves": [
+        2,
+        2
+      ],
+      "root_reason": {
+        "kind": "directional",
+        "probe": "p1"
+      },
+      "status": "planned",
+      "worlds": 3
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 47,
+        "splitting_alternatives": 12,
+        "states": 25
+      },
+      "cost": 5,
+      "guided": {
+        "cover_memberships": 43,
+        "cover_states": 17,
+        "directional_checks": 13,
+        "fallback_states": 5,
+        "forced_collective": 0,
+        "forced_directional": 2,
+        "partition_memberships": 47,
+        "splitting_alternatives": 12,
+        "states": 25
+      },
+      "input_sha256": "c43b712569ad6a7430d8369fff2fa69525ec621bf84ecb9404e45519e5b9e5a9",
+      "name": "generated-069",
+      "obstruction": null,
+      "replay_leaves": [
+        3,
+        3
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 4
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "43ccf56245f0858ab19e8e3ae01832b52d6440f0f8a90f333f745f05a640de0b",
+      "name": "generated-070",
+      "obstruction": {
+        "common_trace": {
+          "p0": "1",
+          "p1": "2",
+          "p2": "0"
+        },
+        "pair": [
+          2,
+          5
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 6
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 9,
+        "splitting_alternatives": 3,
+        "states": 8
+      },
+      "cost": 4,
+      "guided": {
+        "cover_memberships": 7,
+        "cover_states": 5,
+        "directional_checks": 4,
+        "fallback_states": 1,
+        "forced_collective": 0,
+        "forced_directional": 1,
+        "partition_memberships": 9,
+        "splitting_alternatives": 3,
+        "states": 8
+      },
+      "input_sha256": "c67934f73117e2aa21d94c3793c4386adbd7873a9cf3ed5dbbeb932a2fbe2057",
+      "name": "generated-071",
+      "obstruction": null,
+      "replay_leaves": [
+        3,
+        3
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 3
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 3,
+        "splitting_alternatives": 1,
+        "states": 3
+      },
+      "cost": 5,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 1,
+        "partition_memberships": 3,
+        "splitting_alternatives": 1,
+        "states": 3
+      },
+      "input_sha256": "1c63fc42fb308bd2b9b9a219fb6fe848feb42320e47c1537941b6578f22830a4",
+      "name": "generated-072",
+      "obstruction": null,
+      "replay_leaves": [
+        3,
+        3
+      ],
+      "root_reason": {
+        "kind": "directional",
+        "probe": "p1"
+      },
+      "status": "planned",
+      "worlds": 3
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "a005dad50ab9fbeee04669dbb0ba3f3029d17bc14b22be36982cde94bd1fda3e",
+      "name": "generated-073",
+      "obstruction": {
+        "common_trace": {
+          "p0": "0",
+          "p1": "1"
+        },
+        "pair": [
+          0,
+          1
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 4
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "82132b631bdb8f08beb4392b92341038f17837e698b725d5c3c0efca8a906cdf",
+      "name": "generated-074",
+      "obstruction": {
+        "common_trace": {
+          "p0": "1",
+          "p1": "1"
+        },
+        "pair": [
+          0,
+          2
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 4
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 74,
+        "splitting_alternatives": 10,
+        "states": 19
+      },
+      "cost": 2,
+      "guided": {
+        "cover_memberships": 74,
+        "cover_states": 30,
+        "directional_checks": 17,
+        "fallback_states": 7,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 74,
+        "splitting_alternatives": 10,
+        "states": 19
+      },
+      "input_sha256": "01d8e87e12b00410e1c82f49a82de7f6a2c64d3527a43b149877c054652df9f9",
+      "name": "generated-075",
+      "obstruction": null,
+      "replay_leaves": [
+        3,
+        3
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 3
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "6a3f5a18d867655874249ceeb7ab7f0787323059d51aee9f11d26f560f3bce4f",
+      "name": "generated-076",
+      "obstruction": {
+        "common_trace": {
+          "p1": "1"
+        },
+        "pair": [
+          0,
+          1
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 3
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "8af654bf63e735a41629c9fedcaf16920bb9d0b461d0449426d6541da3cb19d6",
+      "name": "generated-077",
+      "obstruction": {
+        "common_trace": {
+          "p0": "2",
+          "p1": "2"
+        },
+        "pair": [
+          0,
+          3
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 4
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 50,
+        "splitting_alternatives": 10,
+        "states": 23
+      },
+      "cost": 1,
+      "guided": {
+        "cover_memberships": 43,
+        "cover_states": 15,
+        "directional_checks": 29,
+        "fallback_states": 4,
+        "forced_collective": 0,
+        "forced_directional": 2,
+        "partition_memberships": 48,
+        "splitting_alternatives": 10,
+        "states": 23
+      },
+      "input_sha256": "1096f59d71d81f03b92fd6f75d9d9c0bf8156e0563f6574ad244b586da9a9772",
+      "name": "generated-078",
+      "obstruction": null,
+      "replay_leaves": [
+        3,
+        3
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 6
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "62356f39094470ef08e66bae04b0191758a7a1963fae7dbdd30f2f7db87b1657",
+      "name": "generated-079",
+      "obstruction": {
+        "common_trace": {
+          "p0": "1",
+          "p1": "0",
+          "p2": "1"
+        },
+        "pair": [
+          0,
+          2
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 7
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "cost": 0,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "input_sha256": "f6c660d21b267481c4d0256e1959cd82d143d7262f1c8ba16af2478dd0913387",
+      "name": "generated-080",
+      "obstruction": null,
+      "replay_leaves": [
+        1,
+        1
+      ],
+      "root_reason": null,
+      "status": "resolved",
+      "worlds": 6
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 70,
+        "splitting_alternatives": 16,
+        "states": 36
+      },
+      "cost": 1,
+      "guided": {
+        "cover_memberships": 65,
+        "cover_states": 22,
+        "directional_checks": 16,
+        "fallback_states": 6,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 70,
+        "splitting_alternatives": 16,
+        "states": 36
+      },
+      "input_sha256": "72eaf40c4f9ea7095bb844c3deb711e670f3fecde8ee0b35b65dca926089ee7b",
+      "name": "generated-081",
+      "obstruction": null,
+      "replay_leaves": [
+        3,
+        3
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 5
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 11,
+        "splitting_alternatives": 1,
+        "states": 3
+      },
+      "cost": 3,
+      "guided": {
+        "cover_memberships": 11,
+        "cover_states": 4,
+        "directional_checks": 1,
+        "fallback_states": 1,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 11,
+        "splitting_alternatives": 1,
+        "states": 3
+      },
+      "input_sha256": "f05e8083e0db6a45da6edf2d39fba56c802879e915a1c26a35fb76d4c4edddeb",
+      "name": "generated-082",
+      "obstruction": null,
+      "replay_leaves": [
+        2,
+        2
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 4
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 16,
+        "splitting_alternatives": 4,
+        "states": 10
+      },
+      "cost": 7,
+      "guided": {
+        "cover_memberships": 10,
+        "cover_states": 3,
+        "directional_checks": 1,
+        "fallback_states": 1,
+        "forced_collective": 0,
+        "forced_directional": 2,
+        "partition_memberships": 16,
+        "splitting_alternatives": 4,
+        "states": 10
+      },
+      "input_sha256": "fab35b9fbc49be60a22418dfbc460b5f1f61113f9ac8083f44814d98432806c1",
+      "name": "generated-083",
+      "obstruction": null,
+      "replay_leaves": [
+        5,
+        5
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 3
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "cost": 0,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "input_sha256": "fcc931d7f6c4bdb216f0b8965ae2d5312c0c19ba0121f5c230042c9b7b83b503",
+      "name": "generated-084",
+      "obstruction": null,
+      "replay_leaves": [
+        1,
+        1
+      ],
+      "root_reason": null,
+      "status": "resolved",
+      "worlds": 7
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "1d766d70f639f7b21a2db33d4914ddd8ccf59a2f5fef167d24ad5426368b4991",
+      "name": "generated-085",
+      "obstruction": {
+        "common_trace": {
+          "p0": "1",
+          "p1": "1"
+        },
+        "pair": [
+          2,
+          3
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 6
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "6508ae4ae8ad931f89b137f53765885f0b49c526abb0aa97c30a62531822dddb",
+      "name": "generated-086",
+      "obstruction": {
+        "common_trace": {
+          "p0": "1",
+          "p1": "0",
+          "p2": "2"
+        },
+        "pair": [
+          0,
+          2
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 4
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 11,
+        "splitting_alternatives": 2,
+        "states": 6
+      },
+      "cost": 3,
+      "guided": {
+        "cover_memberships": 18,
+        "cover_states": 7,
+        "directional_checks": 4,
+        "fallback_states": 1,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 11,
+        "splitting_alternatives": 2,
+        "states": 6
+      },
+      "input_sha256": "981b3fb83394e06027841a0c79afb0db33c0b201740b01870bc84c76887593ed",
+      "name": "generated-087",
+      "obstruction": null,
+      "replay_leaves": [
+        2,
+        2
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 3
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "cost": 0,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "input_sha256": "33e1ea32c6a736a7cf95f721cf7680b1c2a750217178c59c61f0576b3f2ef681",
+      "name": "generated-088",
+      "obstruction": null,
+      "replay_leaves": [
+        1,
+        1
+      ],
+      "root_reason": null,
+      "status": "resolved",
+      "worlds": 7
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "535e584393c546a395c08d44320d480b747a76cfd5a2e6574107754674211841",
+      "name": "generated-089",
+      "obstruction": {
+        "common_trace": {
+          "p0": "2",
+          "p1": "0"
+        },
+        "pair": [
+          0,
+          1
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 7
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 32,
+        "splitting_alternatives": 5,
+        "states": 16
+      },
+      "cost": 1,
+      "guided": {
+        "cover_memberships": 30,
+        "cover_states": 8,
+        "directional_checks": 9,
+        "fallback_states": 2,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 32,
+        "splitting_alternatives": 5,
+        "states": 16
+      },
+      "input_sha256": "63d3290b6ce0ab51420e2d8a4bb35d2428b8a53f5077e198aeee22129c898cb4",
+      "name": "generated-090",
+      "obstruction": null,
+      "replay_leaves": [
+        3,
+        3
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 5
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "49efdbab52586a449f8a31857d32e3efd54560efaf3e364795c4a261e43fa6de",
+      "name": "generated-091",
+      "obstruction": {
+        "common_trace": {
+          "p0": "0",
+          "p1": "0",
+          "p2": "0"
+        },
+        "pair": [
+          3,
+          4
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 7
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "cost": 0,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 1
+      },
+      "input_sha256": "818f61b567aa94877b308f893009fdc46c8db1c68e67a181c5e8598b0cbb3318",
+      "name": "generated-092",
+      "obstruction": null,
+      "replay_leaves": [
+        1,
+        1
+      ],
+      "root_reason": null,
+      "status": "resolved",
+      "worlds": 4
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 31,
+        "splitting_alternatives": 5,
+        "states": 16
+      },
+      "cost": 3,
+      "guided": {
+        "cover_memberships": 19,
+        "cover_states": 6,
+        "directional_checks": 7,
+        "fallback_states": 0,
+        "forced_collective": 1,
+        "forced_directional": 0,
+        "partition_memberships": 10,
+        "splitting_alternatives": 1,
+        "states": 5
+      },
+      "input_sha256": "2e999b5710de9100d3728db0718c9edb09584e79fac73fcf3fcdb6557663cd9b",
+      "name": "generated-093",
+      "obstruction": null,
+      "replay_leaves": [
+        4,
+        4
+      ],
+      "root_reason": {
+        "kind": "collective",
+        "probe": "p1"
+      },
+      "status": "planned",
+      "worlds": 7
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "cost": null,
+      "guided": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 0,
+        "splitting_alternatives": 0,
+        "states": 0
+      },
+      "input_sha256": "b637af185e1cfe65a93c8ce0aa0014ed943e81e8d04da19531188ae08022fb54",
+      "name": "generated-094",
+      "obstruction": {
+        "common_trace": {
+          "p0": "1",
+          "p1": "1",
+          "p2": "2"
+        },
+        "pair": [
+          0,
+          2
+        ]
+      },
+      "replay_leaves": [
+        0,
+        0
+      ],
+      "root_reason": null,
+      "status": "irreducible",
+      "worlds": 6
+    },
+    {
+      "baseline": {
+        "cover_memberships": 0,
+        "cover_states": 0,
+        "directional_checks": 0,
+        "fallback_states": 0,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 74,
+        "splitting_alternatives": 16,
+        "states": 37
+      },
+      "cost": 1,
+      "guided": {
+        "cover_memberships": 80,
+        "cover_states": 33,
+        "directional_checks": 15,
+        "fallback_states": 8,
+        "forced_collective": 0,
+        "forced_directional": 0,
+        "partition_memberships": 74,
+        "splitting_alternatives": 16,
+        "states": 37
+      },
+      "input_sha256": "36dd7a8956d3865389b4c19b374fab443364efc282f9648688219ac0cefe9c4f",
+      "name": "generated-095",
+      "obstruction": null,
+      "replay_leaves": [
+        3,
+        3
+      ],
+      "root_reason": null,
+      "status": "planned",
+      "worlds": 4
+    }
+  ],
+  "generated_totals": {
+    "baseline": {
+      "cover_memberships": 0,
+      "cover_states": 0,
+      "directional_checks": 0,
+      "fallback_states": 0,
+      "forced_collective": 0,
+      "forced_directional": 0,
+      "partition_memberships": 2302,
+      "splitting_alternatives": 445,
+      "states": 1018
+    },
+    "guided": {
+      "cover_memberships": 2140,
+      "cover_states": 789,
+      "directional_checks": 584,
+      "fallback_states": 194,
+      "forced_collective": 2,
+      "forced_directional": 44,
+      "partition_memberships": 2231,
+      "splitting_alternatives": 437,
+      "states": 998
+    }
+  },
+  "matched_cases": 106,
+  "overlap_negative_control": {
+    "exact_cost": 4,
+    "invalid_rule_cost": 5,
+    "invalid_rule_first": {
+      "kind": "overlap_only",
+      "probe": "p"
+    }
+  },
+  "schema": "robust-discovery/v1",
+  "script_sha256": "5fcdc94ab9471a640a99bfa4b703bf50c1f812037d38269182e46505650b396d",
+  "seed": 20261223,
+  "source_commit": "2c1751e576914fc85d40783b0bdcb141a0f14b75",
+  "statuses": {
+    "inconsistent": 0,
+    "irreducible": 31,
+    "planned": 49,
+    "resolved": 16
+  }
+}
