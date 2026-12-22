@@ -18,6 +18,8 @@ python3.12 -IB global_applications.py
 
 The framework question in each case is which difference must survive a change of representation. The example rules are deliberately simple. They show how to retain a difference, replay the reasoning and inspect the evidence needed for a stronger claim.
 
+**New complementary-memory applications (22 December 2026):** [real-data weather, power and exact quantum recognition](applications/external_benchmarks/global_challenge_pilots/DISCOVERED_FOUNDATIONS_APPLICATIONS.md). Seattle's revisited 365-day heavy-rain proxy has Brier 0.073817 versus previous EWMA 0.080330; Germany's 1,096-day demand forecast gives MAE 40.421392 GWh/day versus weekly seasonal naive 49.234460, but the earlier frozen learner (34.62313) remains stronger. Matched conventional estimators tie exactly. On a declared ideal Bloch carrier, H-only recognition of future Z requires one added channel, H/S requires two. Eight focused controls and exact source-pinned replay; reused archive holdouts, no hardware or field validation.
+
 ## Flagship global challenge: AI result certification and black-box assurance
 
 **Already implemented beyond the two synthetic AI examples.** The proposed

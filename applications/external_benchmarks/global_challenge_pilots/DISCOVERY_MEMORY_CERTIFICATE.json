@@ -1,0 +1,225 @@
+{
+  "applications": {
+    "power": {
+      "development": {
+        "denominator": 730000,
+        "numerators": {
+          "cut_drift1": 31969970,
+          "cut_drift14": 41852284,
+          "cut_drift3": 36442950,
+          "cut_drift7": 42157708,
+          "cut_zero": 37678125,
+          "drift": 115174239,
+          "ewma20": 94094845,
+          "ewma50": 92000759,
+          "matched_drift1": 31969970,
+          "matched_drift14": 41852284,
+          "matched_drift3": 36442950,
+          "matched_drift7": 42157708,
+          "matched_zero": 37678125,
+          "mean3": 106753390,
+          "mean7": 87225089,
+          "persistence": 74347418,
+          "seasonal_naive": 37678125,
+          "weekly_blend": 48168958,
+          "weekly_mean2": 40095142,
+          "weekly_mean4": 43254191,
+          "weekly_mean8": 47686534
+        },
+        "paired": 730,
+        "planned": 730,
+        "record_sha256": "cdeb577d04072e3c51ffbaec64d80870c083059283be111195286d167b1c52a1"
+      },
+      "development_start": "2013-01-01",
+      "end_exclusive": "2018-01-01",
+      "holdout": {
+        "denominator": 1096000,
+        "numerators": {
+          "cut_drift1": 44301846,
+          "cut_drift14": 58926555,
+          "cut_drift3": 51492171,
+          "cut_drift7": 61770447,
+          "cut_zero": 53960968,
+          "drift": 172630395,
+          "ewma20": 143949047,
+          "ewma50": 140856745,
+          "matched_drift1": 44301846,
+          "matched_drift14": 58926555,
+          "matched_drift3": 51492171,
+          "matched_drift7": 61770447,
+          "matched_zero": 53960968,
+          "mean3": 164707810,
+          "mean7": 134060800,
+          "persistence": 112037043,
+          "seasonal_naive": 53960968,
+          "weekly_blend": 71125111,
+          "weekly_mean2": 56364532,
+          "weekly_mean4": 62325392,
+          "weekly_mean8": 71049821
+        },
+        "paired": 1096,
+        "planned": 1096,
+        "record_sha256": "1e377129f4ea5dd93eef1b432192f76a3b4d53c7e8f29ecb9f8597a12c50497a"
+      },
+      "holdout_start": "2015-01-01",
+      "matched_conventional": "matched_drift1",
+      "metric": "MAE",
+      "scope": "retrospective reused archived holdout; not a fresh prospective evaluation",
+      "selected_candidate": "cut_drift1",
+      "selected_conventional": "seasonal_naive",
+      "source_sha256": "729b025d984497827cb6b89048d7c2c6a551e7aa727bc47ea0b74a2d1e84675d",
+      "source_url": "https://github.com/jenfly/opsd/blob/e62374961f90a1accced6d2bbca5afe7f9e05045/opsd_germany_daily.csv"
+    },
+    "weather": {
+      "development": {
+        "denominator": 365000000,
+        "numerators": {
+          "binary_markov": 40292685,
+          "category_markov1": 37869757,
+          "climatology": 41584685,
+          "cut_depth1": 37869757,
+          "cut_depth2": 37597499,
+          "cut_depth3": 38593026,
+          "drift": 68000000,
+          "ewma20": 41460959,
+          "ewma50": 46863784,
+          "matched_depth1": 37869757,
+          "matched_depth2": 37597499,
+          "matched_depth3": 38593026,
+          "mean3": 48006678,
+          "mean7": 43596177,
+          "persistence": 68000000,
+          "seasonal_climatology": 40780292
+        },
+        "paired": 365,
+        "planned": 365,
+        "record_sha256": "f7cda76469464ea1cdfadf9df05b887c6f16eac67ec6a44daf788c840e2cd0fe"
+      },
+      "development_start": "2014-01-01",
+      "end_exclusive": "2016-01-01",
+      "holdout": {
+        "denominator": 365000000,
+        "numerators": {
+          "binary_markov": 28002541,
+          "category_markov1": 27301540,
+          "climatology": 30855365,
+          "cut_depth1": 27301540,
+          "cut_depth2": 26943260,
+          "cut_depth3": 26746289,
+          "drift": 40000000,
+          "ewma20": 29320546,
+          "ewma50": 30961387,
+          "matched_depth1": 27301540,
+          "matched_depth2": 26943260,
+          "matched_depth3": 26746289,
+          "mean3": 33557785,
+          "mean7": 32290009,
+          "persistence": 40000000,
+          "seasonal_climatology": 29727214
+        },
+        "paired": 365,
+        "planned": 365,
+        "record_sha256": "43ad55eb6cb393987f85ac5e9646be319649de0573db78018ae01c87d2480480"
+      },
+      "holdout_start": "2015-01-01",
+      "matched_conventional": "matched_depth2",
+      "metric": "Brier",
+      "scope": "retrospective reused archived holdout; not a fresh prospective evaluation",
+      "selected_candidate": "cut_depth2",
+      "selected_conventional": "category_markov1",
+      "source_sha256": "0845078a290b48e3149ab8639966824110a251db4e06fc144c06ebb534af23be",
+      "source_url": "https://github.com/vega/vega-datasets/blob/360675726da45d8f416ba57ffff2c0cec05c5e4b/data/seattle-weather.csv"
+    }
+  },
+  "foundation_paths": [
+    "theorum/24_clock_free_recognition_seam_cut_calculus.md",
+    "theorum/morphic_recognition/02_path_blindness_minimal_memory_repair.md",
+    "theorum/morphic_recognition/04_future_complete_linear_recognition.md"
+  ],
+  "foundation_revision": "ecbdc9cb64554911ffc597b42f6a59f1262ace0f",
+  "power_linear_cut": {
+    "complementary_row": [
+      0,
+      1,
+      -1
+    ],
+    "endpoint_rank": 1,
+    "endpoint_row": [
+      1,
+      0,
+      0
+    ],
+    "joint_rank": 2,
+    "minimum_extra_channels": 1,
+    "target_row": [
+      1,
+      1,
+      -1
+    ]
+  },
+  "quantum": {
+    "composition": {
+      "actual_HH_Z": 1,
+      "recognized_product": 0,
+      "seam": 1
+    },
+    "phase_blind_witness": {
+      "after_H_Z": [
+        1,
+        -1
+      ],
+      "initial_Z": [
+        0,
+        0
+      ]
+    },
+    "result": {
+      "H_S": {
+        "basis": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ]
+        ],
+        "exact_word_state_controls": 217,
+        "growth_rounds": 2,
+        "matched_conventional": "full Bloch rotation; identical Z predictions",
+        "minimum_extra_channels": 2,
+        "rank": 3
+      },
+      "H_only": {
+        "basis": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "exact_word_state_controls": 35,
+        "growth_rounds": 1,
+        "matched_conventional": "full Bloch rotation; identical Z predictions",
+        "minimum_extra_channels": 1,
+        "rank": 2
+      }
+    },
+    "scope": "ideal finite Bloch carrier; incompatible channels require separate copies; no hardware shots"
+  },
+  "runner_sha256": "4026cc984028fecd0f36fe736efb4f1cf647a8493f5c7c85b2b1cbf3aa84e453",
+  "schema": "discovered-foundations-application-v1"
+}

@@ -4,6 +4,8 @@
 
 **Next research stage:** [Recognition Self-Learning Programme](SELF_LEARNING.md) learns conditional forecast reliability from retained outcomes, trains and restores checkpoints, and evaluates on two additional real-data archives. The strongest new result is Germany daily electricity demand; the full learning curve, comparisons and trained certificate are available there. This original five-archive benchmark is preserved unchanged.
 
+**New complementary-memory applications (22 December 2026):** [real-data weather, power and exact quantum recognition](DISCOVERED_FOUNDATIONS_APPLICATIONS.md). Seattle's revisited 365-day heavy-rain proxy has Brier 0.073817 versus previous EWMA 0.080330; Germany's 1,096-day demand forecast gives MAE 40.421392 GWh/day versus weekly seasonal naive 49.234460, but the earlier frozen learner (34.62313) remains stronger. Matched conventional estimators tie exactly. On a declared ideal Bloch carrier, H-only recognition of future Z requires one added channel, H/S requires two. Eight focused controls and exact source-pinned replay; reused archive holdouts, no hardware or field validation.
+
 ## Held-out results
 
 Candidate = development-selected residual correction, with the zero-correction (persistence) option; conventional comparator = development-selected best of six ordinary forecasts. The whole holdout is scored without reselection. Lower is better; units differ. The adjacent proxy tasks are deliberately labelled.
