@@ -2,6 +2,8 @@
 
 **22 December 2026 · public-source guide, not a new theorem or manuscript release.**
 
+**Related geometric layer — [EMK Seam Curvature (native curvature)](https://github.com/Parveen117/Publications/blob/542149efe2d4eaa15cfd528ce67135ec786ab17a/SEAM_CURVATURE.md).** The preferred public name applies to the cut-graded ordered-transport curvature programme, with separate operator, observer-relative, memory-relative and distributional types. A recognition residue is not automatically a curvature scalar; each identification needs its own source theorem.
+
 The [controlled terminology](TERMINOLOGY_AND_FILING_ALIGNMENT.md) distinguishes three complementary layers:
 
 | Public name | Role |
