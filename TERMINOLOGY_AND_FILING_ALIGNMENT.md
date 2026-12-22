@@ -18,6 +18,10 @@ Recognition-Seam Calculus (RSC)
 EMK
     geometric and tensor recognition representation
 
+EMK Seam Curvature (native curvature)
+    preferred public name for the native cut-graded ordered-transport curvature programme
+    use qualified types in mathematical statements
+
 UGD
     phase–scale–seam computational and ledger representation
 
@@ -79,6 +83,12 @@ proof-transport certificate
 ```
 
 Avoid loaded, adversarial, or promotional rhetoric. Public claims should describe the exact dependency, residue, failed obligation, or certificate boundary instead of assigning moral or dramatic labels to mathematical objects.
+
+## EMK Seam Curvature terminology (22 December 2026)
+
+Use **EMK Seam Curvature (native curvature)** on first mention, then **seam curvature** when the type is clear. The [controlled type and theorem map](https://github.com/Parveen117/Publications/blob/542149efe2d4eaa15cfd528ce67135ec786ab17a/SEAM_CURVATURE.md) distinguishes the cut-loop coefficient (T42/T43/T48), connection curvature (EMK-C1/NT-2), selected thermodynamic and memory-relative curvature (NT-3–6), and SC-03's distributional seam current. Use their qualified names in formulas. The NT-4 Riemann/Hessian bridge is conditional; metric curvature, recognition holonomy, response two-forms and complete-state return are not interchangeable. T43 §9 already uses the term seam curvature for its observed coefficient.
+
+Adopt the name in new public writing and navigation, but do not rename historical theorem identifiers, source titles, paths, code, schemas, source pins or frozen certificates. This is a public terminology convention, not a change of theorem, proof, or filing scope.
 
 ## Historical identifiers
 
