@@ -1,0 +1,1942 @@
+{
+  "code_sha256": {
+    "archive.py": "baa63b631ace38087e7e653ec2caeb2d84c7ffccda1c889a978abce31c20a56f",
+    "learner.py": "c60f00fe0476eba9dbdf5d1ea4525c3e517bda41fb9866f9aef5ea4025acb651",
+    "replay.py": "7f126201e08441da3113c958e1190183a89d455cf5cb28ed0eda33c65de53faf",
+    "requirements.txt": "cfa889a8d30e9997012f953793fae40cb3bed01d74c29f5dea7b986387bdeea2"
+  },
+  "frozen": [
+    "learned",
+    [
+      [
+        1,
+        8,
+        0.67081645469
+      ],
+      [
+        7,
+        14,
+        -0.251519274928
+      ],
+      [
+        7,
+        8,
+        -0.074469931244
+      ]
+    ]
+  ],
+  "primary": {
+    "common_days": 354,
+    "coverage_ok": true,
+    "gated_minus_control": {
+      "boost": {
+        "ci95_mu": [
+          -8.010416,
+          -3.260103
+        ],
+        "delta_mu": -5.542508,
+        "losses": 0,
+        "ties": 0,
+        "wins": 5
+      },
+      "frozen_de": {
+        "ci95_mu": [
+          -6.482511,
+          -2.006537
+        ],
+        "delta_mu": -4.220713,
+        "losses": 0,
+        "ties": 0,
+        "wins": 5
+      },
+      "immediate": {
+        "ci95_mu": [
+          -1.688747,
+          0.408326
+        ],
+        "delta_mu": -0.621241,
+        "losses": 2,
+        "ties": 0,
+        "wins": 3
+      },
+      "legacy11": {
+        "ci95_mu": [
+          -1.05942,
+          0.862393
+        ],
+        "delta_mu": -0.088944,
+        "losses": 3,
+        "ties": 0,
+        "wins": 2
+      },
+      "online": {
+        "ci95_mu": [
+          -4.317029,
+          -1.910234
+        ],
+        "delta_mu": -3.123683,
+        "losses": 1,
+        "ties": 0,
+        "wins": 4
+      },
+      "persistence": {
+        "ci95_mu": [
+          -2.833085,
+          -1.122726
+        ],
+        "delta_mu": -1.989129,
+        "losses": 2,
+        "ties": 0,
+        "wins": 3
+      },
+      "ridge": {
+        "ci95_mu": [
+          -0.592792,
+          1.206726
+        ],
+        "delta_mu": 0.259919,
+        "losses": 4,
+        "ties": 0,
+        "wins": 1
+      },
+      "uniform": {
+        "ci95_mu": [
+          -5.479386,
+          -1.344861
+        ],
+        "delta_mu": -3.367734,
+        "losses": 1,
+        "ties": 0,
+        "wins": 4
+      },
+      "weekly": {
+        "ci95_mu": [
+          -41.428862,
+          -25.624415
+        ],
+        "delta_mu": -33.454553,
+        "losses": 0,
+        "ties": 0,
+        "wins": 5
+      },
+      "weekly_change": {
+        "ci95_mu": [
+          -8.689408,
+          -4.25533
+        ],
+        "delta_mu": -6.43366,
+        "losses": 0,
+        "ties": 0,
+        "wins": 5
+      }
+    },
+    "mae_mu": {
+      "boost": 30.300136,
+      "frozen_de": 28.978341,
+      "gated": 24.757628,
+      "immediate": 25.378869,
+      "legacy11": 24.846572,
+      "online": 27.881311,
+      "persistence": 26.746757,
+      "ridge": 24.497709,
+      "uniform": 28.125362,
+      "weekly": 58.212181,
+      "weekly_change": 31.191288
+    },
+    "planned_days": 354,
+    "series": 5
+  },
+  "primary_pass": true,
+  "protocol_sha256": "d758d696a735eb8716064ff833aeaa87db56a5d2f1c20ff70242e3103e7ca48c",
+  "secondary": {
+    "common_days": 354,
+    "coverage_ok": true,
+    "gated_minus_control": {
+      "boost": {
+        "ci95_mu": [
+          -1.5812,
+          -0.71639
+        ],
+        "delta_mu": -1.13989,
+        "losses": 1,
+        "ties": 0,
+        "wins": 27
+      },
+      "frozen_de": {
+        "ci95_mu": [
+          -1.400899,
+          -0.692966
+        ],
+        "delta_mu": -1.050929,
+        "losses": 2,
+        "ties": 0,
+        "wins": 26
+      },
+      "immediate": {
+        "ci95_mu": [
+          -0.110942,
+          0.078031
+        ],
+        "delta_mu": -0.015729,
+        "losses": 16,
+        "ties": 0,
+        "wins": 12
+      },
+      "legacy11": {
+        "ci95_mu": [
+          -0.085139,
+          0.162548
+        ],
+        "delta_mu": 0.035109,
+        "losses": 16,
+        "ties": 0,
+        "wins": 12
+      },
+      "online": {
+        "ci95_mu": [
+          -1.05513,
+          -0.604982
+        ],
+        "delta_mu": -0.824879,
+        "losses": 1,
+        "ties": 0,
+        "wins": 27
+      },
+      "persistence": {
+        "ci95_mu": [
+          -0.34945,
+          -0.171754
+        ],
+        "delta_mu": -0.260362,
+        "losses": 13,
+        "ties": 0,
+        "wins": 15
+      },
+      "ridge": {
+        "ci95_mu": [
+          -0.116021,
+          0.104947
+        ],
+        "delta_mu": -0.006931,
+        "losses": 12,
+        "ties": 0,
+        "wins": 16
+      },
+      "uniform": {
+        "ci95_mu": [
+          -0.935425,
+          -0.326562
+        ],
+        "delta_mu": -0.627177,
+        "losses": 8,
+        "ties": 0,
+        "wins": 20
+      },
+      "weekly": {
+        "ci95_mu": [
+          -7.92651,
+          -5.275682
+        ],
+        "delta_mu": -6.610394,
+        "losses": 0,
+        "ties": 0,
+        "wins": 28
+      },
+      "weekly_change": {
+        "ci95_mu": [
+          -2.02074,
+          -1.211955
+        ],
+        "delta_mu": -1.608373,
+        "losses": 0,
+        "ties": 0,
+        "wins": 28
+      }
+    },
+    "mae_mu": {
+      "boost": 6.630737,
+      "frozen_de": 6.541776,
+      "gated": 5.490847,
+      "immediate": 5.506576,
+      "legacy11": 5.455737,
+      "online": 6.315726,
+      "persistence": 5.751209,
+      "ridge": 5.497777,
+      "uniform": 6.118024,
+      "weekly": 12.101241,
+      "weekly_change": 7.099219
+    },
+    "planned_days": 354,
+    "series": 28
+  },
+  "sites": {
+    "Andhra Pradesh": {
+      "actions": {
+        "adopt": 6,
+        "fallback_persistence": 4,
+        "retain": 3
+      },
+      "issue_sha256": "ab5f23bac3ddbe477ec8003b53945411b9d3c65d8ee97f8bbd1e4677abd4e812",
+      "issued": 354,
+      "legacy_config": [
+        "trend",
+        2,
+        3
+      ],
+      "mae_mu": {
+        "boost": 7.105003,
+        "frozen_de": 7.090359,
+        "gated": 5.720862,
+        "immediate": 5.718619,
+        "legacy11": 5.490701,
+        "online": 7.04376,
+        "persistence": 5.569011,
+        "ridge": 5.706825,
+        "uniform": 6.56752,
+        "weekly": 12.918023,
+        "weekly_change": 7.670876
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 186,
+        "persistence": 168
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 2515171,
+        "frozen_de": 2509987,
+        "gated": 2025185,
+        "immediate": 2024391,
+        "legacy11": 1943708,
+        "online": 2493491,
+        "persistence": 1971430,
+        "ridge": 2020216,
+        "uniform": 2324902,
+        "weekly": 4572980,
+        "weekly_change": 2715490
+      },
+      "truth_sha256": "6491cfc7bf92644a9cc63e2d98e73f58324b97f109466abfea72457bfa3fb36d"
+    },
+    "Arunachal Pradesh": {
+      "actions": {
+        "adopt": 3,
+        "fallback_persistence": 1,
+        "retain": 9
+      },
+      "issue_sha256": "1d608ac2d5f7b77c7795df1f4fd3b0366533e3e88e02f5228beba8255c8819a1",
+      "issued": 354,
+      "legacy_config": [
+        "phase",
+        10,
+        1
+      ],
+      "mae_mu": {
+        "boost": 0.184076,
+        "frozen_de": 0.191489,
+        "gated": 0.156444,
+        "immediate": 0.159992,
+        "legacy11": 0.171523,
+        "online": 0.171164,
+        "persistence": 0.16678,
+        "ridge": 0.166025,
+        "uniform": 0.167384,
+        "weekly": 0.249746,
+        "weekly_change": 0.236356
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 196,
+        "persistence": 158
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 65163,
+        "frozen_de": 67787,
+        "gated": 55381,
+        "immediate": 56637,
+        "legacy11": 60719,
+        "online": 60592,
+        "persistence": 59040,
+        "ridge": 58773,
+        "uniform": 59254,
+        "weekly": 88410,
+        "weekly_change": 83670
+      },
+      "truth_sha256": "9dfdb8b90437d254d1f8ffec2d83aeeebe00f3f6fafd56742fe3c2cbc5868c31"
+    },
+    "Assam": {
+      "actions": {
+        "adopt": 2,
+        "fallback_persistence": 2,
+        "fallback_weekly": 2,
+        "retain": 7
+      },
+      "issue_sha256": "0fd868274c539bbe65dfd314726fb9aaca0b1251febeed88e8bc98f0e378cc3c",
+      "issued": 354,
+      "legacy_config": [
+        "trend",
+        2,
+        3
+      ],
+      "mae_mu": {
+        "boost": 2.010726,
+        "frozen_de": 1.974681,
+        "gated": 1.889548,
+        "immediate": 1.734161,
+        "legacy11": 1.795799,
+        "online": 1.904771,
+        "persistence": 1.76322,
+        "ridge": 1.733068,
+        "uniform": 1.816107,
+        "weekly": 3.096497,
+        "weekly_change": 2.198785
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 224,
+        "persistence": 74,
+        "weekly": 56
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 711797,
+        "frozen_de": 699037,
+        "gated": 668900,
+        "immediate": 613893,
+        "legacy11": 635713,
+        "online": 674289,
+        "persistence": 624180,
+        "ridge": 613506,
+        "uniform": 642902,
+        "weekly": 1096160,
+        "weekly_change": 778370
+      },
+      "truth_sha256": "8ba6afbb8cb76d5007cdd438ed07f2ea8ae9513dc1dc1304811b1bce745d25da"
+    },
+    "Bihar": {
+      "actions": {
+        "adopt": 3,
+        "fallback_persistence": 3,
+        "fallback_weekly": 1,
+        "retain": 6
+      },
+      "issue_sha256": "772360ad03eec5102d32cb5c77b5b8b37ab23dc72658ca61460e0e7ab3c86ef7",
+      "issued": 354,
+      "legacy_config": [
+        "trend",
+        2,
+        1
+      ],
+      "mae_mu": {
+        "boost": 7.964963,
+        "frozen_de": 8.129559,
+        "gated": 6.839353,
+        "immediate": 6.43813,
+        "legacy11": 6.277977,
+        "online": 7.192616,
+        "persistence": 6.207395,
+        "ridge": 6.448232,
+        "uniform": 7.20437,
+        "weekly": 14.827718,
+        "weekly_change": 9.438836
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 168,
+        "persistence": 158,
+        "weekly": 28
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 2819597,
+        "frozen_de": 2877864,
+        "gated": 2421131,
+        "immediate": 2279098,
+        "legacy11": 2222404,
+        "online": 2546186,
+        "persistence": 2197418,
+        "ridge": 2282674,
+        "uniform": 2550347,
+        "weekly": 5249012,
+        "weekly_change": 3341348
+      },
+      "truth_sha256": "723c54ccd1518559e924e8fe99442a1e91b6ac063ebbec3f864a88e414e4876e"
+    },
+    "Chhattisgarh": {
+      "actions": {
+        "adopt": 3,
+        "fallback_persistence": 1,
+        "retain": 9
+      },
+      "issue_sha256": "fe5440d51b0cc52c84954c7c9f00416cf708333eb815d02b454f27a7554fbaa2",
+      "issued": 354,
+      "legacy_config": [
+        "trend",
+        2,
+        1
+      ],
+      "mae_mu": {
+        "boost": 4.807514,
+        "frozen_de": 5.027743,
+        "gated": 3.501729,
+        "immediate": 3.537593,
+        "legacy11": 3.576395,
+        "online": 4.124167,
+        "persistence": 3.560282,
+        "ridge": 3.564619,
+        "uniform": 4.382331,
+        "weekly": 9.307825,
+        "weekly_change": 5.391328
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 186,
+        "persistence": 168
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 1701860,
+        "frozen_de": 1779821,
+        "gated": 1239612,
+        "immediate": 1252308,
+        "legacy11": 1266044,
+        "online": 1459955,
+        "persistence": 1260340,
+        "ridge": 1261875,
+        "uniform": 1551345,
+        "weekly": 3294970,
+        "weekly_change": 1908530
+      },
+      "truth_sha256": "cbd34e48a29dcbd111649d126edfc19dbbdc2e77dc13f75a52a301adeb79b2d2"
+    },
+    "Goa": {
+      "actions": {
+        "adopt": 4,
+        "fallback_persistence": 3,
+        "fallback_weekly": 1,
+        "retain": 5
+      },
+      "issue_sha256": "6e8c45548a57bc7af9e80122395ae7bed8955c85e0f54c084efe594049cb16ab",
+      "issued": 354,
+      "legacy_config": [
+        "phase",
+        2,
+        3
+      ],
+      "mae_mu": {
+        "boost": 0.881912,
+        "frozen_de": 0.867616,
+        "gated": 0.854839,
+        "immediate": 0.851305,
+        "legacy11": 0.754545,
+        "online": 0.961514,
+        "persistence": 0.840571,
+        "ridge": 0.839955,
+        "uniform": 0.797333,
+        "weekly": 1.068831,
+        "weekly_change": 1.061164
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 168,
+        "persistence": 158,
+        "weekly": 28
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 312197,
+        "frozen_de": 307136,
+        "gated": 302613,
+        "immediate": 301362,
+        "legacy11": 267109,
+        "online": 340376,
+        "persistence": 297562,
+        "ridge": 297344,
+        "uniform": 282256,
+        "weekly": 378366,
+        "weekly_change": 375652
+      },
+      "truth_sha256": "6de37008e0f2c4077bccc5ec5346db0a82a782f933d72a4776cf3b32bfba36c1"
+    },
+    "Gujarat": {
+      "actions": {
+        "adopt": 6,
+        "fallback_persistence": 3,
+        "retain": 4
+      },
+      "issue_sha256": "1192c7471e0715c1faad39853e7e5d61d83df5b721b1cc9998e103ca9012d876",
+      "issued": 354,
+      "legacy_config": [
+        "phase",
+        10,
+        3
+      ],
+      "mae_mu": {
+        "boost": 18.051025,
+        "frozen_de": 16.059475,
+        "gated": 14.728421,
+        "immediate": 14.287551,
+        "legacy11": 12.947712,
+        "online": 17.817791,
+        "persistence": 14.564842,
+        "ridge": 13.797144,
+        "uniform": 15.573887,
+        "weekly": 31.36513,
+        "weekly_change": 17.533576
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 280,
+        "persistence": 74
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 6390063,
+        "frozen_de": 5685054,
+        "gated": 5213861,
+        "immediate": 5057793,
+        "legacy11": 4583490,
+        "online": 6307498,
+        "persistence": 5155954,
+        "ridge": 4884189,
+        "uniform": 5513156,
+        "weekly": 11103256,
+        "weekly_change": 6206886
+      },
+      "truth_sha256": "52761e478b9c8024428ef3cc6916c8eb3035d2bf8227acb975efeb9087e2da4f"
+    },
+    "HP": {
+      "actions": {
+        "adopt": 6,
+        "fallback_weekly": 1,
+        "retain": 6
+      },
+      "issue_sha256": "a2db0d3accc762f3b8fb30cfd60ccde545063a0a3ec2790b6bfb5577c44bbf42",
+      "issued": 354,
+      "legacy_config": [
+        "joint",
+        10,
+        3
+      ],
+      "mae_mu": {
+        "boost": 1.546797,
+        "frozen_de": 1.525017,
+        "gated": 1.446421,
+        "immediate": 1.434285,
+        "legacy11": 1.393065,
+        "online": 1.571771,
+        "persistence": 1.675169,
+        "ridge": 1.469737,
+        "uniform": 1.38152,
+        "weekly": 2.072401,
+        "weekly_change": 1.837571
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 326,
+        "weekly": 28
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 547566,
+        "frozen_de": 539856,
+        "gated": 512033,
+        "immediate": 507737,
+        "legacy11": 493145,
+        "online": 556407,
+        "persistence": 593010,
+        "ridge": 520287,
+        "uniform": 489058,
+        "weekly": 733630,
+        "weekly_change": 650500
+      },
+      "truth_sha256": "5db86dc14e2930ef997f770d7afa136ef6b854394179e7399369b982e7e48ab5"
+    },
+    "Haryana": {
+      "actions": {
+        "adopt": 6,
+        "fallback_persistence": 1,
+        "fallback_weekly": 1,
+        "retain": 5
+      },
+      "issue_sha256": "7e3d286f9cc08d9d573f82dbf85811f90804107a08005722258f813764c6d6ba",
+      "issued": 354,
+      "legacy_config": [
+        "trend",
+        10,
+        1
+      ],
+      "mae_mu": {
+        "boost": 12.116223,
+        "frozen_de": 11.178325,
+        "gated": 10.659291,
+        "immediate": 10.334285,
+        "legacy11": 11.553647,
+        "online": 11.265847,
+        "persistence": 11.296299,
+        "ridge": 10.329831,
+        "uniform": 10.997537,
+        "weekly": 22.345113,
+        "weekly_change": 12.416073
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 298,
+        "persistence": 28,
+        "weekly": 28
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 4289143,
+        "frozen_de": 3957127,
+        "gated": 3773389,
+        "immediate": 3658337,
+        "legacy11": 4089991,
+        "online": 3988110,
+        "persistence": 3998890,
+        "ridge": 3656760,
+        "uniform": 3893128,
+        "weekly": 7910170,
+        "weekly_change": 4395290
+      },
+      "truth_sha256": "cd10a14fb48e88b785e9714cc8f9b7a6e9e7f00ac7a77f301775d647fc65fee5"
+    },
+    "Jharkhand": {
+      "actions": {
+        "adopt": 3,
+        "fallback_persistence": 1,
+        "retain": 9
+      },
+      "issue_sha256": "8cfae3ca4b66af0d3a6d5b4f053432b1576b8378654ca72d889fc16967a741f0",
+      "issued": 354,
+      "legacy_config": [
+        "trend",
+        2,
+        3
+      ],
+      "mae_mu": {
+        "boost": 1.927144,
+        "frozen_de": 1.957667,
+        "gated": 1.589621,
+        "immediate": 1.629172,
+        "legacy11": 1.619881,
+        "online": 1.7935,
+        "persistence": 1.625232,
+        "ridge": 1.633941,
+        "uniform": 1.755782,
+        "weekly": 3.089169,
+        "weekly_change": 2.37178
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 214,
+        "persistence": 140
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 682209,
+        "frozen_de": 693014,
+        "gated": 562726,
+        "immediate": 576727,
+        "legacy11": 573438,
+        "online": 634899,
+        "persistence": 575332,
+        "ridge": 578415,
+        "uniform": 621547,
+        "weekly": 1093566,
+        "weekly_change": 839610
+      },
+      "truth_sha256": "1dbefd75562d928a630ed7f0d1c762905a0ead03ded7b41fb3e1e9266ced1b02"
+    },
+    "Karnataka": {
+      "actions": {
+        "adopt": 7,
+        "fallback_persistence": 1,
+        "retain": 5
+      },
+      "issue_sha256": "67677857d1f9d64189a26c8fa55fe0df5df9b2de4fc3c93d1a69f4fe08055493",
+      "issued": 354,
+      "legacy_config": [
+        "phase",
+        2,
+        3
+      ],
+      "mae_mu": {
+        "boost": 11.321331,
+        "frozen_de": 9.759511,
+        "gated": 9.485689,
+        "immediate": 9.131992,
+        "legacy11": 9.809703,
+        "online": 10.482901,
+        "persistence": 11.585989,
+        "ridge": 9.107692,
+        "uniform": 10.027876,
+        "weekly": 18.888616,
+        "weekly_change": 10.890989
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 326,
+        "persistence": 28
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 4007751,
+        "frozen_de": 3454867,
+        "gated": 3357934,
+        "immediate": 3232725,
+        "legacy11": 3472635,
+        "online": 3710947,
+        "persistence": 4101440,
+        "ridge": 3224123,
+        "uniform": 3549868,
+        "weekly": 6686570,
+        "weekly_change": 3855410
+      },
+      "truth_sha256": "6a1be375011d239d372ba0d489268af393c14a9d39caaada4cb21978a0a60abc"
+    },
+    "Kerala": {
+      "actions": {
+        "adopt": 2,
+        "fallback_weekly": 1,
+        "retain": 10
+      },
+      "issue_sha256": "6969e7000a948e0c4f56ed63c62b74a694c732b0a12ce9cd1df75e734a4aa3b5",
+      "issued": 354,
+      "legacy_config": [
+        "trend",
+        2,
+        3
+      ],
+      "mae_mu": {
+        "boost": 2.667014,
+        "frozen_de": 2.446331,
+        "gated": 2.463531,
+        "immediate": 2.462308,
+        "legacy11": 2.420816,
+        "online": 2.731305,
+        "persistence": 3.647571,
+        "ridge": 2.494172,
+        "uniform": 2.562895,
+        "weekly": 4.118729,
+        "weekly_change": 2.89048
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 336,
+        "weekly": 18
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 944123,
+        "frozen_de": 866001,
+        "gated": 872090,
+        "immediate": 871657,
+        "legacy11": 856969,
+        "online": 966882,
+        "persistence": 1291240,
+        "ridge": 882937,
+        "uniform": 907265,
+        "weekly": 1458030,
+        "weekly_change": 1023230
+      },
+      "truth_sha256": "c45e6063c2d261a5f7aa3b392e0c5945f996320f36b795545c059c34fca4a052"
+    },
+    "MP": {
+      "actions": {
+        "adopt": 6,
+        "fallback_persistence": 3,
+        "retain": 4
+      },
+      "issue_sha256": "33b4236439d09585d31e2a74e386b9e4dee3760ddbb124fda296ab6381e95ff2",
+      "issued": 354,
+      "legacy_config": [
+        "joint",
+        10,
+        3
+      ],
+      "mae_mu": {
+        "boost": 8.599175,
+        "frozen_de": 10.08711,
+        "gated": 7.281664,
+        "immediate": 7.573862,
+        "legacy11": 6.947686,
+        "online": 9.448794,
+        "persistence": 7.197429,
+        "ridge": 7.622302,
+        "uniform": 8.864918,
+        "weekly": 18.833757,
+        "weekly_change": 10.352571
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 196,
+        "persistence": 158
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 3044108,
+        "frozen_de": 3570837,
+        "gated": 2577709,
+        "immediate": 2681147,
+        "legacy11": 2459481,
+        "online": 3344873,
+        "persistence": 2547890,
+        "ridge": 2698295,
+        "uniform": 3138181,
+        "weekly": 6667150,
+        "weekly_change": 3664810
+      },
+      "truth_sha256": "daaf713970dc229f15237decca750559a3591bc29e1c3ebffd36cd0a61a1c873"
+    },
+    "Maharashtra": {
+      "actions": {
+        "adopt": 5,
+        "fallback_persistence": 2,
+        "fallback_weekly": 1,
+        "retain": 5
+      },
+      "issue_sha256": "36dd1bffde73b768f1816eabb7d56fe002fa32f8089c38a32762bd54d55a675c",
+      "issued": 354,
+      "legacy_config": [
+        "joint",
+        2,
+        3
+      ],
+      "mae_mu": {
+        "boost": 15.521757,
+        "frozen_de": 15.130232,
+        "gated": 13.471766,
+        "immediate": 13.247927,
+        "legacy11": 12.603667,
+        "online": 15.184113,
+        "persistence": 13.769633,
+        "ridge": 13.457794,
+        "uniform": 14.303898,
+        "weekly": 27.433175,
+        "weekly_change": 16.344011
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 270,
+        "persistence": 56,
+        "weekly": 28
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 5494702,
+        "frozen_de": 5356102,
+        "gated": 4769005,
+        "immediate": 4689766,
+        "legacy11": 4461698,
+        "online": 5375176,
+        "persistence": 4874450,
+        "ridge": 4764059,
+        "uniform": 5063580,
+        "weekly": 9711344,
+        "weekly_change": 5785780
+      },
+      "truth_sha256": "94a15c74d8a4f7687ab12c66e32f4196afed9d8b13b0156eabd861afa5639b96"
+    },
+    "Manipur": {
+      "actions": {
+        "adopt": 4,
+        "fallback_persistence": 1,
+        "retain": 8
+      },
+      "issue_sha256": "e06065b2ccc039c1a4e1a2fc0500eefcdefe5ec9ef3ca695b6669fad5e50cef0",
+      "issued": 354,
+      "legacy_config": [
+        "trend",
+        2,
+        3
+      ],
+      "mae_mu": {
+        "boost": 0.142921,
+        "frozen_de": 0.152771,
+        "gated": 0.125308,
+        "immediate": 0.125218,
+        "legacy11": 0.121619,
+        "online": 0.146155,
+        "persistence": 0.128644,
+        "ridge": 0.131102,
+        "uniform": 0.131076,
+        "weekly": 0.192175,
+        "weekly_change": 0.191469
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 326,
+        "persistence": 28
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 50594,
+        "frozen_de": 54081,
+        "gated": 44359,
+        "immediate": 44327,
+        "legacy11": 43053,
+        "online": 51739,
+        "persistence": 45540,
+        "ridge": 46410,
+        "uniform": 46401,
+        "weekly": 68030,
+        "weekly_change": 67780
+      },
+      "truth_sha256": "ba77e9686c8371f53c71a1a7db609fb172a6d8e0e7f3358549eccf38fed9dce2"
+    },
+    "Meghalaya": {
+      "actions": {
+        "adopt": 5,
+        "fallback_persistence": 2,
+        "fallback_weekly": 1,
+        "retain": 5
+      },
+      "issue_sha256": "8a2e0824f91d1d50b7b1aac14914ec95da99799186884a886d4cc65a8793d208",
+      "issued": 354,
+      "legacy_config": [
+        "trend",
+        2,
+        3
+      ],
+      "mae_mu": {
+        "boost": 0.204636,
+        "frozen_de": 0.210551,
+        "gated": 0.194534,
+        "immediate": 0.18546,
+        "legacy11": 0.182124,
+        "online": 0.201901,
+        "persistence": 0.193107,
+        "ridge": 0.189376,
+        "uniform": 0.19178,
+        "weekly": 0.297175,
+        "weekly_change": 0.256215
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 270,
+        "persistence": 56,
+        "weekly": 28
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 72441,
+        "frozen_de": 74535,
+        "gated": 68865,
+        "immediate": 65653,
+        "legacy11": 64472,
+        "online": 71473,
+        "persistence": 68360,
+        "ridge": 67039,
+        "uniform": 67890,
+        "weekly": 105200,
+        "weekly_change": 90700
+      },
+      "truth_sha256": "dc307b39a2d109bab94aa327caf680a750b22da8f5de843a4fc35976de69558b"
+    },
+    "Mizoram": {
+      "actions": {
+        "adopt": 7,
+        "fallback_persistence": 1,
+        "retain": 5
+      },
+      "issue_sha256": "a5ad722e2e02fde289be88fad8e29816f690c9253c1824fcb30e7e0460b9363b",
+      "issued": 354,
+      "legacy_config": [
+        "trend",
+        2,
+        3
+      ],
+      "mae_mu": {
+        "boost": 0.142616,
+        "frozen_de": 0.170085,
+        "gated": 0.139506,
+        "immediate": 0.134828,
+        "legacy11": 0.130511,
+        "online": 0.139921,
+        "persistence": 0.156017,
+        "ridge": 0.132619,
+        "uniform": 0.13735,
+        "weekly": 0.17565,
+        "weekly_change": 0.21452
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 326,
+        "persistence": 28
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 50486,
+        "frozen_de": 60210,
+        "gated": 49385,
+        "immediate": 47729,
+        "legacy11": 46201,
+        "online": 49532,
+        "persistence": 55230,
+        "ridge": 46947,
+        "uniform": 48622,
+        "weekly": 62180,
+        "weekly_change": 75940
+      },
+      "truth_sha256": "29ff18f01f0feaa20890f920341702073df977af8d7c3466bde24ec26260089e"
+    },
+    "Nagaland": {
+      "actions": {
+        "adopt": 6,
+        "fallback_persistence": 2,
+        "fallback_weekly": 1,
+        "retain": 4
+      },
+      "issue_sha256": "bc7e36df3f259a983e47da2e7c8abfbac4d02273687cda94e8bb77a1cb21f739",
+      "issued": 354,
+      "legacy_config": [
+        "phase",
+        2,
+        3
+      ],
+      "mae_mu": {
+        "boost": 0.161387,
+        "frozen_de": 0.187517,
+        "gated": 0.167186,
+        "immediate": 0.148218,
+        "legacy11": 0.159994,
+        "online": 0.163028,
+        "persistence": 0.157938,
+        "ridge": 0.148723,
+        "uniform": 0.152839,
+        "weekly": 0.208955,
+        "weekly_change": 0.228277
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 270,
+        "persistence": 56,
+        "weekly": 28
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 57131,
+        "frozen_de": 66381,
+        "gated": 59184,
+        "immediate": 52469,
+        "legacy11": 56638,
+        "online": 57712,
+        "persistence": 55910,
+        "ridge": 52648,
+        "uniform": 54105,
+        "weekly": 73970,
+        "weekly_change": 80810
+      },
+      "truth_sha256": "d5e52900365d731108946d7bb358e6b8668218ad6c28a23edafb389e607cb97e"
+    },
+    "Odisha": {
+      "actions": {
+        "adopt": 5,
+        "fallback_persistence": 3,
+        "retain": 5
+      },
+      "issue_sha256": "652c2be7ce82fbeb055fcc96d105f853e5b609d3e6f931ee16d770c13193f38f",
+      "issued": 354,
+      "legacy_config": [
+        "trend",
+        2,
+        1
+      ],
+      "mae_mu": {
+        "boost": 5.122732,
+        "frozen_de": 5.216599,
+        "gated": 4.189788,
+        "immediate": 4.198333,
+        "legacy11": 4.26596,
+        "online": 4.759274,
+        "persistence": 4.232373,
+        "ridge": 4.216641,
+        "uniform": 4.802593,
+        "weekly": 9.606808,
+        "weekly_change": 6.068785
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 168,
+        "persistence": 186
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 1813447,
+        "frozen_de": 1846676,
+        "gated": 1483185,
+        "immediate": 1486210,
+        "legacy11": 1510150,
+        "online": 1684783,
+        "persistence": 1498260,
+        "ridge": 1492691,
+        "uniform": 1700118,
+        "weekly": 3400810,
+        "weekly_change": 2148350
+      },
+      "truth_sha256": "289f0433fa17e8b1dc1fff3685079b6545d100336492734cb040b365b2d16040"
+    },
+    "Punjab": {
+      "actions": {
+        "adopt": 4,
+        "fallback_persistence": 3,
+        "retain": 6
+      },
+      "issue_sha256": "3982dd577788a9615478ba60796806845479decde64387c9e9760169cb0dad74",
+      "issued": 354,
+      "legacy_config": [
+        "phase",
+        2,
+        3
+      ],
+      "mae_mu": {
+        "boost": 13.351814,
+        "frozen_de": 13.573068,
+        "gated": 10.531831,
+        "immediate": 10.97111,
+        "legacy11": 11.361311,
+        "online": 12.385667,
+        "persistence": 10.44904,
+        "ridge": 11.204268,
+        "uniform": 12.343175,
+        "weekly": 23.225932,
+        "weekly_change": 14.138136
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 140,
+        "persistence": 214
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 4726542,
+        "frozen_de": 4804866,
+        "gated": 3728268,
+        "immediate": 3883773,
+        "legacy11": 4021904,
+        "online": 4384526,
+        "persistence": 3698960,
+        "ridge": 3966311,
+        "uniform": 4369484,
+        "weekly": 8221980,
+        "weekly_change": 5004900
+      },
+      "truth_sha256": "b5b09291c9e28e64323e1c88398d05b2102dcb092e0f60b7295ffff91cd71a3d"
+    },
+    "Rajasthan": {
+      "actions": {
+        "adopt": 4,
+        "fallback_persistence": 2,
+        "retain": 7
+      },
+      "issue_sha256": "1dfa7bec004c4f47e015ff419137af3df82e5882fbfb746d97f0c5f1d60863c8",
+      "issued": 354,
+      "legacy_config": [
+        "trend",
+        2,
+        3
+      ],
+      "mae_mu": {
+        "boost": 12.493946,
+        "frozen_de": 13.339698,
+        "gated": 10.024975,
+        "immediate": 10.180169,
+        "legacy11": 10.328407,
+        "online": 11.39998,
+        "persistence": 9.955339,
+        "ridge": 10.267808,
+        "uniform": 12.099983,
+        "weekly": 25.892881,
+        "weekly_change": 14.596695
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 158,
+        "persistence": 196
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 4422857,
+        "frozen_de": 4722253,
+        "gated": 3548841,
+        "immediate": 3603780,
+        "legacy11": 3656256,
+        "online": 4035593,
+        "persistence": 3524190,
+        "ridge": 3634804,
+        "uniform": 4283394,
+        "weekly": 9166080,
+        "weekly_change": 5167230
+      },
+      "truth_sha256": "a3b5907c49d3afafd08d64963fb3f3ffe0291fe70a66c20bf9016627f4e8de6e"
+    },
+    "Sikkim": {
+      "actions": {
+        "adopt": 5,
+        "fallback_persistence": 1,
+        "retain": 7
+      },
+      "issue_sha256": "1fe0c1dcc09b50eea60cbe8a86868741536dc9eef68f05a2b20a75c2abacd785",
+      "issued": 354,
+      "legacy_config": [
+        "trend",
+        2,
+        3
+      ],
+      "mae_mu": {
+        "boost": 0.130876,
+        "frozen_de": 0.120328,
+        "gated": 0.120825,
+        "immediate": 0.122542,
+        "legacy11": 0.114983,
+        "online": 0.12915,
+        "persistence": 0.147006,
+        "ridge": 0.121056,
+        "uniform": 0.118949,
+        "weekly": 0.167119,
+        "weekly_change": 0.141808
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 308,
+        "persistence": 46
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 46330,
+        "frozen_de": 42596,
+        "gated": 42772,
+        "immediate": 43380,
+        "legacy11": 40704,
+        "online": 45719,
+        "persistence": 52040,
+        "ridge": 42854,
+        "uniform": 42108,
+        "weekly": 59160,
+        "weekly_change": 50200
+      },
+      "truth_sha256": "2a3a4c3bbc2668bf76587efbbc924a697add565bbd38460a801624820c749a76"
+    },
+    "Tamil Nadu": {
+      "actions": {
+        "adopt": 3,
+        "fallback_persistence": 1,
+        "retain": 9
+      },
+      "issue_sha256": "373265e66419fc8830ddf2e599449c83cbf3b999c38d72f2acf90a4a3b686207",
+      "issued": 354,
+      "legacy_config": [
+        "phase",
+        2,
+        3
+      ],
+      "mae_mu": {
+        "boost": 14.523972,
+        "frozen_de": 12.583593,
+        "gated": 12.206333,
+        "immediate": 13.068008,
+        "legacy11": 12.637977,
+        "online": 14.408274,
+        "persistence": 15.851977,
+        "ridge": 12.665684,
+        "uniform": 12.797011,
+        "weekly": 21.292373,
+        "weekly_change": 14.273418
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 336,
+        "persistence": 18
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 5141486,
+        "frozen_de": 4454592,
+        "gated": 4321042,
+        "immediate": 4626075,
+        "legacy11": 4473844,
+        "online": 5100529,
+        "persistence": 5611600,
+        "ridge": 4483652,
+        "uniform": 4530142,
+        "weekly": 7537500,
+        "weekly_change": 5052790
+      },
+      "truth_sha256": "ad0b111b17ff5eb7dbe4368ece25140f2d7f7e3fbd821cfb79ae26a06c3b8309"
+    },
+    "Telangana": {
+      "actions": {
+        "adopt": 6,
+        "fallback_persistence": 4,
+        "retain": 3
+      },
+      "issue_sha256": "6b6a802e3e85098ea729e856d9f5a51324a5613c6f4cd8b723d84d5018327ec3",
+      "issued": 354,
+      "legacy_config": [
+        "joint",
+        10,
+        3
+      ],
+      "mae_mu": {
+        "boost": 9.522427,
+        "frozen_de": 9.703455,
+        "gated": 7.874975,
+        "immediate": 7.753669,
+        "legacy11": 7.589107,
+        "online": 8.742237,
+        "persistence": 7.84839,
+        "ridge": 7.700438,
+        "uniform": 8.595523,
+        "weekly": 16.511243,
+        "weekly_change": 9.681695
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 186,
+        "persistence": 168
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 3370939,
+        "frozen_de": 3435023,
+        "gated": 2787741,
+        "immediate": 2744799,
+        "legacy11": 2686544,
+        "online": 3094752,
+        "persistence": 2778330,
+        "ridge": 2725955,
+        "uniform": 3042815,
+        "weekly": 5844980,
+        "weekly_change": 3427320
+      },
+      "truth_sha256": "b6d87f390534e46a2f3f7d0a76f33ae49d91e13b1af1be80dd0e9f9a362ba093"
+    },
+    "Tripura": {
+      "actions": {
+        "adopt": 4,
+        "fallback_persistence": 3,
+        "retain": 6
+      },
+      "issue_sha256": "f8b704812d5fd71543c52ebc939247a78a3f7ff21fc21efea2f267795ba3351b",
+      "issued": 354,
+      "legacy_config": [
+        "joint",
+        2,
+        3
+      ],
+      "mae_mu": {
+        "boost": 0.431737,
+        "frozen_de": 0.435181,
+        "gated": 0.368458,
+        "immediate": 0.39522,
+        "legacy11": 0.368314,
+        "online": 0.404353,
+        "persistence": 0.359463,
+        "ridge": 0.393415,
+        "uniform": 0.388633,
+        "weekly": 0.626328,
+        "weekly_change": 0.517881
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 280,
+        "persistence": 74
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 152835,
+        "frozen_de": 154054,
+        "gated": 130434,
+        "immediate": 139908,
+        "legacy11": 130383,
+        "online": 143141,
+        "persistence": 127250,
+        "ridge": 139269,
+        "uniform": 137576,
+        "weekly": 221720,
+        "weekly_change": 183330
+      },
+      "truth_sha256": "796b8ec119c50a2b36fd49fd170e23dc085eb0cf37b97be7d327851b7504fd1d"
+    },
+    "UP": {
+      "actions": {
+        "adopt": 2,
+        "fallback_persistence": 2,
+        "retain": 9
+      },
+      "issue_sha256": "d636f8035b1efa32dba48b01e8d2e16862ff2588eb0fbfa589366d0d82d14938",
+      "issued": 354,
+      "legacy_config": [
+        "trend",
+        2,
+        1
+      ],
+      "mae_mu": {
+        "boost": 22.896876,
+        "frozen_de": 24.597381,
+        "gated": 17.768686,
+        "immediate": 18.04272,
+        "legacy11": 17.876215,
+        "online": 21.047401,
+        "persistence": 17.633814,
+        "ridge": 18.161599,
+        "uniform": 22.045551,
+        "weekly": 50.728136,
+        "weekly_change": 25.310282
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 84,
+        "persistence": 270
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 8105494,
+        "frozen_de": 8707473,
+        "gated": 6290115,
+        "immediate": 6387123,
+        "legacy11": 6328180,
+        "online": 7450780,
+        "persistence": 6242370,
+        "ridge": 6429206,
+        "uniform": 7804125,
+        "weekly": 17957760,
+        "weekly_change": 8959840
+      },
+      "truth_sha256": "bd640336b0dd0bcd90ad857d45e53e3490d684043a17490d3f84d017f1679a2c"
+    },
+    "Uttarakhand": {
+      "actions": {
+        "adopt": 7,
+        "fallback_persistence": 1,
+        "retain": 5
+      },
+      "issue_sha256": "d16b6ac658cb728c05dfb25169acb3123bdf69997cc763ae71cb39dd829656f7",
+      "issued": 354,
+      "legacy_config": [
+        "trend",
+        2,
+        1
+      ],
+      "mae_mu": {
+        "boost": 2.278308,
+        "frozen_de": 2.256559,
+        "gated": 2.091836,
+        "immediate": 2.085466,
+        "legacy11": 2.115528,
+        "online": 2.276192,
+        "persistence": 2.229972,
+        "ridge": 2.115712,
+        "uniform": 2.078249,
+        "weekly": 3.584633,
+        "weekly_change": 2.586412
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 326,
+        "persistence": 28
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 806521,
+        "frozen_de": 798822,
+        "gated": 740510,
+        "immediate": 738255,
+        "legacy11": 748897,
+        "online": 805772,
+        "persistence": 789410,
+        "ridge": 748962,
+        "uniform": 735700,
+        "weekly": 1268960,
+        "weekly_change": 915590
+      },
+      "truth_sha256": "ad25d8dd21624196901c405f7e11b8f1b0f1c13c33085f167c8ec00fb390a608"
+    },
+    "West Bengal": {
+      "actions": {
+        "adopt": 4,
+        "fallback_persistence": 1,
+        "fallback_weekly": 1,
+        "retain": 7
+      },
+      "issue_sha256": "d8f5fb85c0d8690f1c08d2bf0a70944aa80d36f2b67d5692528acb2a25965f88",
+      "issued": 354,
+      "legacy_config": [
+        "joint",
+        2,
+        3
+      ],
+      "mae_mu": {
+        "boost": 9.551718,
+        "frozen_de": 9.197833,
+        "gated": 7.850291,
+        "immediate": 8.231986,
+        "legacy11": 8.14548,
+        "online": 8.942782,
+        "persistence": 8.22135,
+        "ridge": 8.117992,
+        "uniform": 9.018593,
+        "weekly": 16.710616,
+        "weekly_change": 9.938153
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 242,
+        "persistence": 56,
+        "weekly": 56
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 3381308,
+        "frozen_de": 3256033,
+        "gated": 2779003,
+        "immediate": 2914123,
+        "legacy11": 2883500,
+        "online": 3165745,
+        "persistence": 2910358,
+        "ridge": 2873769,
+        "uniform": 3192582,
+        "weekly": 5915558,
+        "weekly_change": 3518106
+      },
+      "truth_sha256": "f5b2bbf28e5ae3347bb9aae96ef6db15cfb29b039d5ecdca1ade603707069428"
+    },
+    "er": {
+      "actions": {
+        "adopt": 4,
+        "fallback_persistence": 2,
+        "fallback_weekly": 1,
+        "retain": 6
+      },
+      "issue_sha256": "46e2276d20391882a6e4508c6f648b0a5e9a4340c65a533f85d48e4bb475dd0e",
+      "issued": 354,
+      "legacy_config": [
+        "joint",
+        2,
+        3
+      ],
+      "mae_mu": {
+        "boost": 20.745421,
+        "frozen_de": 20.35665,
+        "gated": 16.91835,
+        "immediate": 16.014059,
+        "legacy11": 16.448062,
+        "online": 17.650297,
+        "persistence": 16.319068,
+        "ridge": 15.834234,
+        "uniform": 18.553483,
+        "weekly": 38.948475,
+        "weekly_change": 22.125339
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 196,
+        "persistence": 130,
+        "weekly": 28
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 7343879,
+        "frozen_de": 7206254,
+        "gated": 5989096,
+        "immediate": 5668977,
+        "legacy11": 5822614,
+        "online": 6248205,
+        "persistence": 5776950,
+        "ridge": 5605319,
+        "uniform": 6567933,
+        "weekly": 13787760,
+        "weekly_change": 7832370
+      },
+      "truth_sha256": "471c8fa0f71b7b49b279004397adbb2ee4db4940312da957535961973f8d5e4c"
+    },
+    "ner": {
+      "actions": {
+        "adopt": 4,
+        "fallback_persistence": 2,
+        "fallback_weekly": 2,
+        "retain": 5
+      },
+      "issue_sha256": "b8df202031eab06f615eea9060b723afeabbacdcf3aebd7a3929c33142dbe89f",
+      "issued": 354,
+      "legacy_config": [
+        "joint",
+        2,
+        3
+      ],
+      "mae_mu": {
+        "boost": 2.463415,
+        "frozen_de": 2.43437,
+        "gated": 2.377636,
+        "immediate": 2.130356,
+        "legacy11": 2.340311,
+        "online": 2.372644,
+        "persistence": 2.137768,
+        "ridge": 2.10198,
+        "uniform": 2.2255,
+        "weekly": 3.855452,
+        "weekly_change": 2.696497
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 168,
+        "persistence": 130,
+        "weekly": 56
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 872049,
+        "frozen_de": 861767,
+        "gated": 841683,
+        "immediate": 754146,
+        "legacy11": 828470,
+        "online": 839916,
+        "persistence": 756770,
+        "ridge": 744101,
+        "uniform": 787827,
+        "weekly": 1364830,
+        "weekly_change": 954560
+      },
+      "truth_sha256": "44a8156b154c84ce420df897959a4ca3fa9a065f53b9a5fe272d348700fc4622"
+    },
+    "nr": {
+      "actions": {
+        "adopt": 3,
+        "fallback_persistence": 2,
+        "retain": 8
+      },
+      "issue_sha256": "66d347c11eda5074080f5240d64ec9d217e021d7e8f306abf50e5bfe84347710",
+      "issued": 354,
+      "legacy_config": [
+        "trend",
+        10,
+        3
+      ],
+      "mae_mu": {
+        "boost": 56.457381,
+        "frozen_de": 55.714161,
+        "gated": 45.847551,
+        "immediate": 49.805893,
+        "legacy11": 46.955302,
+        "online": 51.210944,
+        "persistence": 47.14661,
+        "ridge": 46.33996,
+        "uniform": 54.171322,
+        "weekly": 120.034746,
+        "weekly_change": 58.440395
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 158,
+        "persistence": 196
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 19985913,
+        "frozen_de": 19722813,
+        "gated": 16230033,
+        "immediate": 17631286,
+        "legacy11": 16622177,
+        "online": 18128674,
+        "persistence": 16689900,
+        "ridge": 16404346,
+        "uniform": 19176648,
+        "weekly": 42492300,
+        "weekly_change": 20687900
+      },
+      "truth_sha256": "22769c1c510e5f39d37d79741883dc783f7282edc87fea62dd77891af426e1bc"
+    },
+    "sr": {
+      "actions": {
+        "adopt": 3,
+        "retain": 10
+      },
+      "issue_sha256": "6d64550093c43cfa9d21f5b384551e88cebdf17cdbcd158db53bea3d2eb7761a",
+      "issued": 354,
+      "legacy_config": [
+        "phase",
+        2,
+        3
+      ],
+      "mae_mu": {
+        "boost": 33.908452,
+        "frozen_de": 30.826169,
+        "gated": 28.773184,
+        "immediate": 28.797085,
+        "legacy11": 30.536071,
+        "online": 33.357161,
+        "persistence": 37.060847,
+        "ridge": 28.344613,
+        "uniform": 30.759653,
+        "weekly": 56.00613,
+        "weekly_change": 34.226977
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 354
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 12003592,
+        "frozen_de": 10912464,
+        "gated": 10185707,
+        "immediate": 10194168,
+        "legacy11": 10809769,
+        "online": 11808435,
+        "persistence": 13119540,
+        "ridge": 10033993,
+        "uniform": 10888917,
+        "weekly": 19826170,
+        "weekly_change": 12116350
+      },
+      "truth_sha256": "a9141814671d0d860933caee768c9f4fef571cb24bad26d7f2d83418fc5ae1ce"
+    },
+    "wr": {
+      "actions": {
+        "adopt": 5,
+        "fallback_persistence": 2,
+        "retain": 6
+      },
+      "issue_sha256": "64ae00be7bbe47c6ab616f6d8fe636a270c645568d58549b41c2c2d521b340fc",
+      "issued": 354,
+      "legacy_config": [
+        "joint",
+        2,
+        3
+      ],
+      "mae_mu": {
+        "boost": 37.926011,
+        "frozen_de": 35.560356,
+        "gated": 29.871421,
+        "immediate": 30.146955,
+        "legacy11": 27.953116,
+        "online": 34.815511,
+        "persistence": 31.069492,
+        "ridge": 29.867757,
+        "uniform": 34.916853,
+        "weekly": 72.216102,
+        "weekly_change": 38.467232
+      },
+      "paired": 354,
+      "planned": 354,
+      "routes": {
+        "learned": 270,
+        "persistence": 84
+      },
+      "statuses": {
+        "issued": 354
+      },
+      "total_abs_milli_mu": {
+        "boost": 13425808,
+        "frozen_de": 12588366,
+        "gated": 10574483,
+        "immediate": 10672022,
+        "legacy11": 9895403,
+        "online": 12324691,
+        "persistence": 10998600,
+        "ridge": 10573186,
+        "uniform": 12360566,
+        "weekly": 25564500,
+        "weekly_change": 13617400
+      },
+      "truth_sha256": "914e025a2b5e4ee1933c20b5cce844f959ec3c8dc37d1ee14a977696ffbe3d7d"
+    }
+  }
+}
