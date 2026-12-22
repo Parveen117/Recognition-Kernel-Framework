@@ -1,0 +1,42 @@
+{
+  "id": "adaptive-grid-memory-2026-12-v1",
+  "base": "5d6a503e6815ee1b99a66d8bd69f75dcf79fa47f",
+  "design": "Historical next-calendar-day replay. Previous day's final observation is assumed available. No reconstruction of publication times. Dates and missingness inspected before evaluation.",
+  "inputs": {
+    "germany.csv": {
+      "url": "https://raw.githubusercontent.com/jenfly/opsd/e62374961f90a1accced6d2bbca5afe7f9e05045/opsd_germany_daily.csv",
+      "sha256": "729b025d984497827cb6b89048d7c2c6a551e7aa727bc47ea0b74a2d1e84675d"
+    },
+    "study1_daily.csv": {
+      "url": "https://raw.githubusercontent.com/Deducinnamoroll/Grid-Sentinel/ddd05fbc034f6b22196f4cb81c8a989e8e056d6b/Dataset/study1_daily.csv",
+      "sha256": "39aa2ae7fa5050675dbacda47a448bc704fca6cf66ac58c7ef8c8bf1f1d001f0"
+    },
+    "study3_states.csv": {
+      "url": "https://raw.githubusercontent.com/Deducinnamoroll/Grid-Sentinel/ddd05fbc034f6b22196f4cb81c8a989e8e056d6b/Dataset/study3_states.csv",
+      "sha256": "43ee191f6f46d700bc993d50ba9ca9965ec687de78ba88c868c456fbce480965"
+    }
+  },
+  "legacy_sha256": {
+    "benchmark.py": "204c718b5d34ea971cdbc2475dbbfb4ec99687b6dee9972a985fd13d31c17707",
+    "self_learning.py": "71a96570fe08b244b923000eb554eb6eb56d463e9001dcbb4a1deab1205e2fd9",
+    "memory_learning.py": "fd080992b94e59efac72451eb00ea0f695f4b61e26e89b6a0420ae64451da7b0",
+    "discovery_memory.py": "4026cc984028fecd0f36fe736efb4f1cf647a8493f5c7c85b2b1cbf3aa84e453"
+  },
+  "credit": "Halcyon Vector, Grid-Sentinel, India Power Grid NLDC Daily PSP Reports, GRID-INDIA. OPSD Germany via jenfly. No raw redistribution.",
+  "primary": ["nr", "wr", "sr", "er", "ner"],
+  "secondary": ["Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat", "Haryana", "HP", "Jharkhand", "Karnataka", "Kerala", "MP", "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "UP", "Uttarakhand", "West Bengal"],
+  "target": "Daily energy met, MU. Not latent demand. Regions and states overlap. Regional 2023-25 used in earlier offline work.",
+  "source_stop_exclusive": "2012-01-01",
+  "history_start": "2025-01-01",
+  "development_start": "2025-07-01",
+  "test_start": "2026-01-01",
+  "test_stop_exclusive": "2026-12-21",
+  "model": "Weekly anchor. Fit normalized weekly error to the 91 signed pairs of 14 lags by greedy normalized residual correlation, joint least squares, up to 3 terms. Scale by trailing 14-day mean. No intercept. Round final levels to 0.001 MU, clip below zero.",
+  "training": "Refit on 168 past calendar targets, at least 84 complete rows. No interpolation. Start 28 days before test. Refit every 28 days. Prior incumbent persists until the just-completed shadow trial selects a replacement.",
+  "gate": "Start persistence. Compare incumbent, persistence, weekly and new sparse fit on the same 28 future trial dates. Require at least 21 paired observations. Minimum total absolute loss, ties in listed order, replace only with at least 1 percent reduction and strictly lower loss. No retroactive rescoring.",
+  "comparators": ["persistence", "weekly", "weekly_change", "legacy11", "frozen_de", "uniform", "immediate", "ridge", "boost", "online"],
+  "comparison_details": "Legacy contextual 11-expert grid selected on pretest data. Frozen German sparse fit. Uniform mean of persistence, weekly, frozen and immediate. Ridge alpha 0.1 and gradient boosting 32 depth-2 trees learning rate 0.05 seed 17 on same normalized pair features and training dates. Online normalized LMS step 0.25 initialized zero. No 2026 tuning.",
+  "missing": "No origin means request observation and abstain for all. Missing lag means use persistence for affected forecasts. Missing truth means no score or update. Keep all scheduled days in denominator.",
+  "primary_test": "Mean across five regions of daily absolute error difference (gated minus persistence), common paired calendar. Success requires >=95% coverage in each region and upper 95% circular block bootstrap limit below zero. Report other comparators and state panel separately, descriptive only.",
+  "uncertainty": "Resample identical 14-day circular calendar blocks across series, 2000 replicates, seed 20261222. Percentile interval conditional on issued forecasts. Secondary results exploratory. No industrial or live generalization."
+}

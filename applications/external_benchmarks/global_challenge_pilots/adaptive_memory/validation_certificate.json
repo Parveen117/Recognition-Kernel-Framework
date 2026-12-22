@@ -1,0 +1,735 @@
+{
+  "panels": {
+    "brazil": {
+      "aggregate": {
+        "common_days": 731,
+        "coverage_ok": true,
+        "mae": {
+          "boost": 625.264233,
+          "immediate": 552.696913,
+          "legacy11": 572.753448,
+          "no_weekly": 550.238715,
+          "persistence": 1084.179639,
+          "phase_ridge": 454.708698,
+          "ridge": 555.281471,
+          "uncalibrated": 441.583128,
+          "unordered": 442.897669,
+          "v1": 551.273594,
+          "v2": 442.322673,
+          "weekday_change": 452.97637,
+          "weekly": 934.607402
+        },
+        "passed": true,
+        "planned_days": 731,
+        "v2_minus_control": {
+          "boost": {
+            "ci95": [
+              -212.655906,
+              -151.461032
+            ],
+            "delta": -182.94156
+          },
+          "immediate": {
+            "ci95": [
+              -131.923161,
+              -87.772825
+            ],
+            "delta": -110.37424
+          },
+          "legacy11": {
+            "ci95": [
+              -153.252821,
+              -106.587816
+            ],
+            "delta": -130.430775
+          },
+          "no_weekly": {
+            "ci95": [
+              -129.715671,
+              -84.017125
+            ],
+            "delta": -107.916041
+          },
+          "persistence": {
+            "ci95": [
+              -681.031675,
+              -597.368582
+            ],
+            "delta": -641.856965
+          },
+          "phase_ridge": {
+            "ci95": [
+              -17.930328,
+              -7.239796
+            ],
+            "delta": -12.386025
+          },
+          "ridge": {
+            "ci95": [
+              -133.306665,
+              -91.233429
+            ],
+            "delta": -112.958797
+          },
+          "uncalibrated": {
+            "ci95": [
+              -1.700803,
+              3.177645
+            ],
+            "delta": 0.739545
+          },
+          "unordered": {
+            "ci95": [
+              -1.670225,
+              0.46238
+            ],
+            "delta": -0.574996
+          },
+          "v1": {
+            "ci95": [
+              -130.877533,
+              -85.04404
+            ],
+            "delta": -108.950921
+          },
+          "weekday_change": {
+            "ci95": [
+              -29.659473,
+              6.714105
+            ],
+            "delta": -10.653697
+          },
+          "weekly": {
+            "ci95": [
+              -556.141831,
+              -426.045742
+            ],
+            "delta": -492.284728
+          }
+        }
+      },
+      "sites": {
+        "N": {
+          "fractions": {
+            "full": 395,
+            "partial": 336
+          },
+          "issue_sha256": "0d8d169cda9b19b3cedd8642c82880d6f971481efe2a4600ab86d9d67aaafbff",
+          "issued": 731,
+          "legacy_config": [
+            "phase",
+            10,
+            1
+          ],
+          "mae": {
+            "boost": 157.571491,
+            "immediate": 143.69246,
+            "legacy11": 153.465034,
+            "no_weekly": 143.127321,
+            "persistence": 240.889951,
+            "phase_ridge": 120.479239,
+            "ridge": 144.140661,
+            "uncalibrated": 118.408349,
+            "unordered": 118.674161,
+            "v1": 144.831948,
+            "v2": 118.217661,
+            "weekday_change": 123.704895,
+            "weekly": 203.060134
+          },
+          "missing_truth": 0,
+          "paired": 731,
+          "planned": 731,
+          "repair_status": {
+            "full": 731
+          },
+          "total_abs_thousandths": {
+            "boost": 115184760,
+            "immediate": 105039188,
+            "legacy11": 112182940,
+            "no_weekly": 104626072,
+            "persistence": 176090554,
+            "phase_ridge": 88070324,
+            "ridge": 105366823,
+            "uncalibrated": 86556503,
+            "unordered": 86750812,
+            "v1": 105872154,
+            "v2": 86417110,
+            "weekday_change": 90428278,
+            "weekly": 148436958
+          },
+          "truth_sha256": "c1f34b7141b7aaf1c94facfc39daf063d98ae58dc86f9c342a265a4595249dad",
+          "v1_status": {
+            "issued": 731
+          }
+        },
+        "NE": {
+          "fractions": {
+            "full": 517,
+            "partial": 214
+          },
+          "issue_sha256": "36d2d6e5473f3c7c0468c78ceec1bea7cfadbc5a1314455f84c1ccdf3e5f7ff5",
+          "issued": 731,
+          "legacy_config": [
+            "phase",
+            10,
+            3
+          ],
+          "mae": {
+            "boost": 319.785754,
+            "immediate": 291.755285,
+            "legacy11": 296.221966,
+            "no_weekly": 288.605885,
+            "persistence": 541.733776,
+            "phase_ridge": 242.268937,
+            "ridge": 296.379721,
+            "uncalibrated": 235.835803,
+            "unordered": 236.801019,
+            "v1": 291.040776,
+            "v2": 236.952345,
+            "weekday_change": 244.67377,
+            "weekly": 409.22309
+          },
+          "missing_truth": 0,
+          "paired": 731,
+          "planned": 731,
+          "repair_status": {
+            "full": 731
+          },
+          "total_abs_thousandths": {
+            "boost": 233763386,
+            "immediate": 213273113,
+            "legacy11": 216538257,
+            "no_weekly": 210970902,
+            "persistence": 396007390,
+            "phase_ridge": 177098593,
+            "ridge": 216653576,
+            "uncalibrated": 172395972,
+            "unordered": 173101545,
+            "v1": 212750807,
+            "v2": 173212164,
+            "weekday_change": 178856526,
+            "weekly": 299142079
+          },
+          "truth_sha256": "cd9c2e056c50d142e6a6c900c66014a4ba94ef0cc42ffbdffb5c83250f49b9a7",
+          "v1_status": {
+            "issued": 731
+          }
+        },
+        "S": {
+          "fractions": {
+            "full": 498,
+            "partial": 233
+          },
+          "issue_sha256": "75f49894f46677f38c3576a3dd6b2d6d1b737371c86f81c124a3774797de149a",
+          "issued": 731,
+          "legacy_config": [
+            "trend",
+            10,
+            3
+          ],
+          "mae": {
+            "boost": 636.012409,
+            "immediate": 572.320952,
+            "legacy11": 603.762145,
+            "no_weekly": 570.955315,
+            "persistence": 1151.778752,
+            "phase_ridge": 478.424022,
+            "ridge": 579.930542,
+            "uncalibrated": 471.052508,
+            "unordered": 473.134352,
+            "v1": 570.955315,
+            "v2": 472.319435,
+            "weekday_change": 474.885144,
+            "weekly": 932.189105
+          },
+          "missing_truth": 0,
+          "paired": 731,
+          "planned": 731,
+          "repair_status": {
+            "full": 731
+          },
+          "total_abs_thousandths": {
+            "boost": 464925071,
+            "immediate": 418366616,
+            "legacy11": 441350128,
+            "no_weekly": 417368335,
+            "persistence": 841950268,
+            "phase_ridge": 349727960,
+            "ridge": 423929226,
+            "uncalibrated": 344339383,
+            "unordered": 345861211,
+            "v1": 417368335,
+            "v2": 345265507,
+            "weekday_change": 347141040,
+            "weekly": 681430236
+          },
+          "truth_sha256": "4439f76fa006b81f8bbdad798c4d2b828e1145909abe17ec58271e5580d91f84",
+          "v1_status": {
+            "issued": 731
+          }
+        },
+        "SE": {
+          "fractions": {
+            "full": 386,
+            "partial": 345
+          },
+          "issue_sha256": "c374927a82da0b0b0b51a67763335908630302f9eb78558983212b4d34c6e951",
+          "issued": 731,
+          "legacy_config": [
+            "trend",
+            2,
+            3
+          ],
+          "mae": {
+            "boost": 1387.687279,
+            "immediate": 1203.018956,
+            "legacy11": 1237.564647,
+            "no_weekly": 1198.266338,
+            "persistence": 2402.316077,
+            "phase_ridge": 977.662594,
+            "ridge": 1200.674959,
+            "uncalibrated": 941.035854,
+            "unordered": 942.981144,
+            "v1": 1198.266338,
+            "v2": 941.801253,
+            "weekday_change": 968.641672,
+            "weekly": 2193.957278
+          },
+          "missing_truth": 0,
+          "paired": 731,
+          "planned": 731,
+          "repair_status": {
+            "full": 731
+          },
+          "total_abs_thousandths": {
+            "boost": 1014399401,
+            "immediate": 879406857,
+            "legacy11": 904659757,
+            "no_weekly": 875932693,
+            "persistence": 1756093052,
+            "phase_ridge": 714671356,
+            "ridge": 877693395,
+            "uncalibrated": 687897209,
+            "unordered": 689319216,
+            "v1": 875932693,
+            "v2": 688456716,
+            "weekday_change": 708077062,
+            "weekly": 1603782770
+          },
+          "truth_sha256": "b0fe250d83ac8f01a6ed9c224a1e7950dfb68eb6ca8db03c0a46108db400828e",
+          "v1_status": {
+            "issued": 731
+          }
+        }
+      },
+      "unit": "daily mean MW, ONS load"
+    },
+    "india": {
+      "aggregate": {
+        "common_days": 349,
+        "coverage_ok": true,
+        "mae": {
+          "boost": 23.226944,
+          "immediate": 20.000164,
+          "legacy11": 19.297711,
+          "no_weekly": 19.695632,
+          "persistence": 20.853295,
+          "phase_ridge": 16.878195,
+          "ridge": 19.856617,
+          "uncalibrated": 16.443355,
+          "unordered": 16.437822,
+          "v1": 19.826864,
+          "v2": 16.353573,
+          "weekday_change": 16.061032,
+          "weekly": 41.080802
+        },
+        "passed": true,
+        "planned_days": 365,
+        "v2_minus_control": {
+          "boost": {
+            "ci95": [
+              -8.538206,
+              -5.447877
+            ],
+            "delta": -6.873371
+          },
+          "immediate": {
+            "ci95": [
+              -4.171642,
+              -3.119768
+            ],
+            "delta": -3.646591
+          },
+          "legacy11": {
+            "ci95": [
+              -3.542122,
+              -2.350745
+            ],
+            "delta": -2.944138
+          },
+          "no_weekly": {
+            "ci95": [
+              -3.846659,
+              -2.8312
+            ],
+            "delta": -3.342059
+          },
+          "persistence": {
+            "ci95": [
+              -5.079211,
+              -3.855346
+            ],
+            "delta": -4.499722
+          },
+          "phase_ridge": {
+            "ci95": [
+              -0.916906,
+              -0.199789
+            ],
+            "delta": -0.524622
+          },
+          "ridge": {
+            "ci95": [
+              -4.074972,
+              -2.937206
+            ],
+            "delta": -3.503044
+          },
+          "uncalibrated": {
+            "ci95": [
+              -0.299942,
+              0.069109
+            ],
+            "delta": -0.089782
+          },
+          "unordered": {
+            "ci95": [
+              -0.177353,
+              0.008847
+            ],
+            "delta": -0.084249
+          },
+          "v1": {
+            "ci95": [
+              -4.001882,
+              -2.932262
+            ],
+            "delta": -3.473291
+          },
+          "weekday_change": {
+            "ci95": [
+              -0.153966,
+              0.749056
+            ],
+            "delta": 0.292542
+          },
+          "weekly": {
+            "ci95": [
+              -30.467666,
+              -19.558764
+            ],
+            "delta": -24.727229
+          }
+        }
+      },
+      "sites": {
+        "er": {
+          "fractions": {
+            "full": 100,
+            "partial": 256
+          },
+          "issue_sha256": "96729c724049a42a112694b5141a4ac359ed559b0a94909bea0e5fcea18b4b98",
+          "issued": 356,
+          "legacy_config": [
+            "trend",
+            2,
+            3
+          ],
+          "mae": {
+            "boost": 12.371415,
+            "immediate": 10.547063,
+            "legacy11": 10.52633,
+            "no_weekly": 10.325143,
+            "persistence": 10.295129,
+            "phase_ridge": 10.108218,
+            "ridge": 10.431739,
+            "uncalibrated": 9.808364,
+            "unordered": 9.653327,
+            "v1": 10.325143,
+            "v2": 9.621851,
+            "weekday_change": 9.647564,
+            "weekly": 20.438395
+          },
+          "missing_truth": 9,
+          "paired": 349,
+          "planned": 365,
+          "repair_status": {
+            "full": 281,
+            "request_origin": 9,
+            "weekday_or_persistence": 75
+          },
+          "total_abs_thousandths": {
+            "boost": 4317624,
+            "immediate": 3680925,
+            "legacy11": 3673689,
+            "no_weekly": 3603475,
+            "persistence": 3593000,
+            "phase_ridge": 3527768,
+            "ridge": 3640677,
+            "uncalibrated": 3423119,
+            "unordered": 3369011,
+            "v1": 3603475,
+            "v2": 3358026,
+            "weekday_change": 3367000,
+            "weekly": 7133000
+          },
+          "truth_sha256": "935a3e5309234a965196ee13e163df02669a895c0da8fe61776fc1a17dc65d97",
+          "v1_status": {
+            "incomplete_lags": 75,
+            "issued": 281,
+            "request_origin": 9
+          }
+        },
+        "ner": {
+          "fractions": {
+            "full": 17,
+            "partial": 255,
+            "zero": 84
+          },
+          "issue_sha256": "1057c0a93413750f6ee2523285f55fc0bb3d24f9794b50118da2a28d3ce846b5",
+          "issued": 356,
+          "legacy_config": [
+            "trend",
+            10,
+            1
+          ],
+          "mae": {
+            "boost": 2.412384,
+            "immediate": 1.929479,
+            "legacy11": 2.002596,
+            "no_weekly": 1.86449,
+            "persistence": 1.848138,
+            "phase_ridge": 1.905831,
+            "ridge": 1.996034,
+            "uncalibrated": 1.908562,
+            "unordered": 1.817564,
+            "v1": 1.867355,
+            "v2": 1.807467,
+            "weekday_change": 1.813754,
+            "weekly": 3.541547
+          },
+          "missing_truth": 9,
+          "paired": 349,
+          "planned": 365,
+          "repair_status": {
+            "full": 281,
+            "request_origin": 9,
+            "weekday_or_persistence": 75
+          },
+          "total_abs_thousandths": {
+            "boost": 841922,
+            "immediate": 673388,
+            "legacy11": 698906,
+            "no_weekly": 650707,
+            "persistence": 645000,
+            "phase_ridge": 665135,
+            "ridge": 696616,
+            "uncalibrated": 666088,
+            "unordered": 634330,
+            "v1": 651707,
+            "v2": 630806,
+            "weekday_change": 633000,
+            "weekly": 1236000
+          },
+          "truth_sha256": "924c5f3806d441cd9690847170bd160329417ade949265c4f2061db49b2e1e08",
+          "v1_status": {
+            "incomplete_lags": 75,
+            "issued": 281,
+            "request_origin": 9
+          }
+        },
+        "nr": {
+          "fractions": {
+            "full": 163,
+            "partial": 193
+          },
+          "issue_sha256": "e789ef3e57066f1bfce82cb756fb41298298fb6783bebe8cf6db4ca6e0a63415",
+          "issued": 356,
+          "legacy_config": [
+            "trend",
+            2,
+            3
+          ],
+          "mae": {
+            "boost": 42.000166,
+            "immediate": 37.318576,
+            "legacy11": 36.030415,
+            "no_weekly": 36.643244,
+            "persistence": 37.226361,
+            "phase_ridge": 32.539923,
+            "ridge": 37.292679,
+            "uncalibrated": 31.302083,
+            "unordered": 31.347516,
+            "v1": 37.296539,
+            "v2": 31.216223,
+            "weekday_change": 31.299427,
+            "weekly": 78.727794
+          },
+          "missing_truth": 9,
+          "paired": 349,
+          "planned": 365,
+          "repair_status": {
+            "full": 281,
+            "request_origin": 9,
+            "weekday_or_persistence": 75
+          },
+          "total_abs_thousandths": {
+            "boost": 14658058,
+            "immediate": 13024183,
+            "legacy11": 12574615,
+            "no_weekly": 12788492,
+            "persistence": 12992000,
+            "phase_ridge": 11356433,
+            "ridge": 13015145,
+            "uncalibrated": 10924427,
+            "unordered": 10940283,
+            "v1": 13016492,
+            "v2": 10894462,
+            "weekday_change": 10923500,
+            "weekly": 27476000
+          },
+          "truth_sha256": "16552081eac55ecb33a09da89bbb88b6a067ab98c9c241b45204ccefa0715298",
+          "v1_status": {
+            "incomplete_lags": 75,
+            "issued": 281,
+            "request_origin": 9
+          }
+        },
+        "sr": {
+          "fractions": {
+            "full": 215,
+            "partial": 141
+          },
+          "issue_sha256": "7677664876d939f98afa000665a1f79a83d3ebc4b96dfbd436d26a604d886609",
+          "issued": 356,
+          "legacy_config": [
+            "trend",
+            2,
+            3
+          ],
+          "mae": {
+            "boost": 30.367911,
+            "immediate": 26.489223,
+            "legacy11": 26.122811,
+            "no_weekly": 26.875447,
+            "persistence": 31.475645,
+            "phase_ridge": 20.469966,
+            "ridge": 26.280725,
+            "uncalibrated": 20.38335,
+            "unordered": 20.433006,
+            "v1": 26.875447,
+            "v2": 20.462,
+            "weekday_change": 19.663324,
+            "weekly": 51.945559
+          },
+          "missing_truth": 9,
+          "paired": 349,
+          "planned": 365,
+          "repair_status": {
+            "full": 281,
+            "request_origin": 9,
+            "weekday_or_persistence": 75
+          },
+          "total_abs_thousandths": {
+            "boost": 10598401,
+            "immediate": 9244739,
+            "legacy11": 9116861,
+            "no_weekly": 9379531,
+            "persistence": 10985000,
+            "phase_ridge": 7144018,
+            "ridge": 9171973,
+            "uncalibrated": 7113789,
+            "unordered": 7131119,
+            "v1": 9379531,
+            "v2": 7141238,
+            "weekday_change": 6862500,
+            "weekly": 18129000
+          },
+          "truth_sha256": "ad40befc819b9b9ac27680d8e67b83f6f817a521e858ad147d64404f23af7a86",
+          "v1_status": {
+            "incomplete_lags": 75,
+            "issued": 281,
+            "request_origin": 9
+          }
+        },
+        "wr": {
+          "fractions": {
+            "full": 235,
+            "partial": 118,
+            "zero": 3
+          },
+          "issue_sha256": "73062dcaa5a4de32d3ae82b2e3223baa791fe5c267d4163a1a6142e0f8394098",
+          "issued": 356,
+          "legacy_config": [
+            "trend",
+            10,
+            3
+          ],
+          "mae": {
+            "boost": 28.982842,
+            "immediate": 23.716481,
+            "legacy11": 21.806401,
+            "no_weekly": 22.769837,
+            "persistence": 23.421203,
+            "phase_ridge": 19.36704,
+            "ridge": 23.281905,
+            "uncalibrated": 18.814418,
+            "unordered": 18.937699,
+            "v1": 22.769837,
+            "v2": 18.660324,
+            "weekday_change": 17.881089,
+            "weekly": 50.750716
+          },
+          "missing_truth": 9,
+          "paired": 349,
+          "planned": 365,
+          "repair_status": {
+            "full": 281,
+            "request_origin": 9,
+            "weekday_or_persistence": 75
+          },
+          "total_abs_thousandths": {
+            "boost": 10115012,
+            "immediate": 8277052,
+            "legacy11": 7610434,
+            "no_weekly": 7946673,
+            "persistence": 8174000,
+            "phase_ridge": 6759097,
+            "ridge": 8125385,
+            "uncalibrated": 6566232,
+            "unordered": 6609257,
+            "v1": 7946673,
+            "v2": 6512453,
+            "weekday_change": 6240500,
+            "weekly": 17712000
+          },
+          "truth_sha256": "c4fb399a0acac85c2a75c05b03fccf2bc4dfe7e4db20fe82638e8d2754fa8db0",
+          "v1_status": {
+            "incomplete_lags": 75,
+            "issued": 281,
+            "request_origin": 9
+          }
+        }
+      },
+      "unit": "MU energy met"
+    }
+  },
+  "passed": true,
+  "protocol_sha256": "be33c16e08b7f850b3362f9fd4eac6bdcba676965a9f5cf4d0964a0a3fc36949",
+  "scripts": {
+    "compare.py": "04a7fdcbe37886563a6f11b0b9393cfacc08a244d127968aba00cefa6541b2fe",
+    "diagnose.py": "55b0a1b482f9396224e62a7525d089ab304169a346e3e54048293da154976759",
+    "protocol.json": "d758d696a735eb8716064ff833aeaa87db56a5d2f1c20ff70242e3103e7ca48c",
+    "repair.py": "3e70853d9f56b759ad27f7cdec2535421242c1b7514bf33d76932da91c76abba"
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "ablated_mae": 24.469882,
+  "pairs": 1770,
+  "script_sha256": "55b0a1b482f9396224e62a7525d089ab304169a346e3e54048293da154976759",
+  "sites": {
+    "er": {
+      "ablated_mae": 15.715726,
+      "ablated_total": 5563367,
+      "by_route": {
+        "learned": {
+          "days": 196,
+          "vs_persistence": -222914,
+          "vs_ridge": -34733
+        },
+        "persistence": {
+          "days": 130,
+          "vs_persistence": 0,
+          "vs_ridge": -27632
+        },
+        "weekly": {
+          "days": 28,
+          "vs_persistence": 435060,
+          "vs_ridge": 446142
+        }
+      },
+      "changed_predictions": 28,
+      "weekly_blocks": [
+        {
+          "first": "2026-02-26",
+          "last": "2026-03-25",
+          "previous_losses": [
+            198913,
+            228720,
+            196000,
+            198739
+          ],
+          "previous_pairs": 28,
+          "vs_persistence": 435060,
+          "vs_ridge": 446142
+        }
+      ]
+    },
+    "ner": {
+      "ablated_mae": 2.141531,
+      "ablated_total": 758102,
+      "by_route": {
+        "learned": {
+          "days": 168,
+          "vs_persistence": 3133,
+          "vs_ridge": 14483
+        },
+        "persistence": {
+          "days": 130,
+          "vs_persistence": 0,
+          "vs_ridge": -7198
+        },
+        "weekly": {
+          "days": 56,
+          "vs_persistence": 81780,
+          "vs_ridge": 90297
+        }
+      },
+      "changed_predictions": 84,
+      "weekly_blocks": [
+        {
+          "first": "2026-01-01",
+          "last": "2026-01-28",
+          "previous_losses": [
+            36620,
+            36620,
+            22910,
+            28926
+          ],
+          "previous_pairs": 28,
+          "vs_persistence": 15950,
+          "vs_ridge": 19450
+        },
+        {
+          "first": "2026-02-26",
+          "last": "2026-03-25",
+          "previous_losses": [
+            26513,
+            32510,
+            25340,
+            25476
+          ],
+          "previous_pairs": 28,
+          "vs_persistence": 65830,
+          "vs_ridge": 70847
+        }
+      ]
+    },
+    "nr": {
+      "ablated_mae": 45.847551,
+      "ablated_total": 16230033,
+      "by_route": {
+        "learned": {
+          "days": 158,
+          "vs_persistence": -459867,
+          "vs_ridge": -274144
+        },
+        "persistence": {
+          "days": 196,
+          "vs_persistence": 0,
+          "vs_ridge": 99831
+        }
+      },
+      "changed_predictions": 0,
+      "weekly_blocks": []
+    },
+    "sr": {
+      "ablated_mae": 28.773184,
+      "ablated_total": 10185707,
+      "by_route": {
+        "learned": {
+          "days": 354,
+          "vs_persistence": -2933833,
+          "vs_ridge": 151714
+        }
+      },
+      "changed_predictions": 0,
+      "weekly_blocks": []
+    },
+    "wr": {
+      "ablated_mae": 29.871421,
+      "ablated_total": 10574483,
+      "by_route": {
+        "learned": {
+          "days": 270,
+          "vs_persistence": -424117,
+          "vs_ridge": -212696
+        },
+        "persistence": {
+          "days": 84,
+          "vs_persistence": 0,
+          "vs_ridge": 213993
+        }
+      },
+      "changed_predictions": 0,
+      "weekly_blocks": []
+    }
+  },
+  "units": "integer 0.001 MU except MAE in MU. Positive excess is a v1 loss.",
+  "v1_sha256": "656fb44a7cd3f39284900ff109940a63c6f79a6d8fa493bf02b5b634bcdcc3c8"
+}

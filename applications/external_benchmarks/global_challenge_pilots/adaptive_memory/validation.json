@@ -1,0 +1,32 @@
+{
+  "id": "grid-recognition-repair-v2",
+  "reason": "First panel used for diagnosis only. Replaying a decision without weekly promotion was motivated by its 2026 regional losses. No retrospective selection on either new test window.",
+  "first_certificate_sha256": "656fb44a7cd3f39284900ff109940a63c6f79a6d8fa493bf02b5b634bcdcc3c8",
+  "panels": {
+    "india": {
+      "unit": "MU energy met",
+      "sites": ["nr", "wr", "sr", "er", "ner"],
+      "history": "2021-01-01", "development": "2021-07-01", "first": "2022-01-01", "stop": "2023-01-01",
+      "input": "study1_daily.csv, pinned in protocol.json. Previously unscored dates from the same mirror. Calendar completeness already inspected."
+    },
+    "brazil": {
+      "unit": "daily mean MW, ONS load",
+      "sites": ["N", "NE", "S", "SE"],
+      "history": "2023-05-01", "development": "2023-09-01", "first": "2024-01-01", "stop": "2026-01-01",
+      "source": "Operador Nacional do Sistema Eletrico (ONS), Carga de Energia Diaria, CC BY https://dados.ons.org.br/dataset/carga-energia",
+      "base": "https://raw.githubusercontent.com/pemodest0/Assyntrax/d6580b777a45792a62e47953e2da2aca03453189/data/raw/ONS/ons_carga_diaria/",
+      "files": {
+        "CARGA_ENERGIA_2023.csv": "65eee344d63d5d503d639cd740aebd921c87edcb04fab971fdf2279f08876883",
+        "CARGA_ENERGIA_2024.csv": "e2efd55f73617e1e2f4195681e69677eb785b3b948becd1e92f4f98deb7585b0",
+        "CARGA_ENERGIA_2025.csv": "18d5f6ad9a8648c6758067fddd866ea5ab798a8e42b45679726b0d84a7ff91a6"
+      }
+    }
+  },
+  "target": "Forecast t from data through t-1. Dates are logical, measurements assumed available, no publication vintage. Later targets may use earlier released outcomes. No cross-site training or parameter selection. Separate panels.",
+  "candidate": "Subtract yesterday. Fit target weekday and centered 14-day lag contrasts on normalized daily changes, rolling 168 days, 84 complete minimum, refit every 7 days. Quadratic warm start then three Huber reweightings. When history is incomplete use median of previous 12 same-weekday changes if at least four are available, else yesterday. No unconditional promotion of weekly level.",
+  "calibration": "Daily estimate the supported fraction of the joint correction by a clipped weighted median over the previous 84 calendar days. Only matured observations. Half-life 28 days, double weight when past and current signs of agreement with weekday change match. Prior weight 0.05 on full correction. No labels at issue.",
+  "comparators": ["v1", "no_weekly", "persistence", "weekly", "immediate", "legacy11", "ridge", "boost", "weekday_change", "phase_ridge", "uncalibrated", "unordered"],
+  "controls": "Preserve the original v1 protocol and learner with local dates and renewed prehistory. Include restricted gate, matched weekday squared-loss ridge, raw robust fit and same median with uniform time and context weights. Every method runs on identical scheduled dates, start shadow 28 days before test. Missing origin means abstain for all, missing actual excluded for all. Count both.",
+  "decision": "Within each panel require >=95 percent paired coverage at each site. Compare mean daily error v2 minus v1 and v2 minus original Ridge. Require both upper 95 percent paired block limits strictly below zero in BOTH panels to claim general improvement. Report all losses regardless. Other controls, individual sites and component analyses descriptive.",
+  "uncertainty": "Panel daily differences use common paired dates only. Resample 2000 circular 14-calendar-day blocks sets with replacement, shared draws across all sites, seed 20261222, truncate to scheduled duration, exclude unpaired dates within each draw. No pooling across units. Descriptive percentile intervals conditional on issued predictions."
+}
