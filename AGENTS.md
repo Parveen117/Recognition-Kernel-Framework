@@ -47,7 +47,7 @@ has authorized access; never infer their contents from a name.
 | [Red-team-Challenge](https://github.com/Parveen117/Red-team-Challenge) | Adversarial challenges and bounded mathematical checks. |
 | [Bio-tech](https://github.com/Parveen117/Bio-tech) | Biotechnology research applications and their stated evidence boundaries. |
 | [Energy](https://github.com/Parveen117/Energy) | Energy research applications and their stated evidence boundaries. |
-| [extra-ideas](https://github.com/Parveen117/extra-ideas) | Exploratory mathematical and physical routes; follow each route's current status. |
+| [Recognition-Physics-Derivations](https://github.com/Parveen117/Recognition-Physics-Derivations) | Framework-based classical/quantum curvature, gravity interfaces, observer geometry, field dynamics, propagation and circuit derivations (formerly extra-ideas); follow each route's current status. |
 
 ### Evidence landmarks that must accompany the map
 

@@ -36,7 +36,7 @@ This is the public entry map for the **18 public repositories visible on 8 Decem
 | [Red-team-Challenge](https://github.com/Parveen117/Red-team-Challenge) | Adversarial challenges and bounded mathematical checks. |
 | [Bio-tech](https://github.com/Parveen117/Bio-tech) | Biotechnology research applications and their stated evidence boundaries. |
 | [Energy](https://github.com/Parveen117/Energy) | Energy research applications and their stated evidence boundaries. |
-| [extra-ideas](https://github.com/Parveen117/extra-ideas) | Exploratory mathematical and physical routes; follow each route's current status. |
+| [Recognition-Physics-Derivations](https://github.com/Parveen117/Recognition-Physics-Derivations) | Framework-based classical/quantum curvature, gravity interfaces, observer geometry, field dynamics, propagation and circuit derivations (formerly extra-ideas); follow each route's current status. |
 
 Morphic Algebra and Morphic Calculus, Pāṇini grammar, and the operator engine live inside [Recognition-Kernel-Framework](https://github.com/Parveen117/Recognition-Kernel-Framework). EMK recognition geometry, information-curvature, quantum gravity and other paper routes have source and scope records in [Publications](https://github.com/Parveen117/Publications). The domain repositories provide implementations, finite checks, or proposed applications rather than automatic validation of every framework claim.
 
@@ -65,7 +65,7 @@ for repo in \
   Red-team-Challenge \
   Bio-tech \
   Energy \
-  extra-ideas
+  Recognition-Physics-Derivations
 do
   git clone "https://github.com/Parveen117/${repo}.git"
 done
