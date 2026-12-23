@@ -20,6 +20,34 @@ All policies use 8,448,000 J of simulated input over 15,360 one-second cases. Re
 
 The learned rule delivered 2.760% more than always measuring, 0.617% more than the adapted feasibility rule and 6.345% more than never measuring. It skipped 8,912 measurements versus always measuring, and lost 1,031 comparisons to that policy. With a reversed sensor association it delivered 1.477% less than the feasibility rule. Both matched and discounted classical comparators tied on every short-run case. The unpooled learner falls back to the global mean on every unseen distance-power pair. Both make the same choices as always measuring here. No superiority to matched conventional learning follows.
 
+## Sustained two-hour run — 23 December 2026
+
+The [successful CPU Actions run](https://github.com/Parveen117/Recognition-Kernel-Framework/actions/runs/51241914396) at `061bcfd664c891e432a8ec4662ccd4b9d3862f1c` independently seeded the same training design and recorded **2,093,981,696 simulated updates**, **7,200.003429644 s** elapsed training and **0.170825205 s** frozen evaluation. All 12 ten-minute checkpoint records match the Actions logs; the final model hash matches the final checkpoint. The unchanged [model](sustained/model.json), [timing](sustained/timing.json) and [integer certificate](sustained/certificate.json) were retrieved from the run artifact. The archive and three file SHA-256 hashes match the logged digests. A separate Python 3.12 `check sustained` reproduced the certificate, and an independent implementation of the held-out calculation reproduced every reported cell, family, pooled total and exact macro efficiency. All 60 cells (5 families × 4 held-out distances × 3 held-out powers), with 256 cases per cell, were checked for all nine policies. No full training replay was performed; intermediate checkpoint hashes are log-confirmed, not independently recreated.
+
+| Policy | Received J (pooled) | Extra measurements | Cases below 1 mJ |
+|---|---:|---:|---:|
+| Recognition | 285.907417 | 6,574 | 2,956 |
+| Matched classical conditional mean | 285.907417 | 6,574 | 2,956 |
+| Discounted conditional mean | 284.158367 | 5,468 | 2,984 |
+| WPT-03 feasibility rule adapted to this budget | 284.185201 | 10,912 | 2,991 |
+| Always measure / global mean / unpooled fallback | 278.197854 | 15,360 | 3,064 |
+| Never measure | 267.725632 | 0 | 3,122 |
+| Hindsight oracle | 289.398088 | 5,762 | 2,941 |
+
+At the same 8,448,000 J modeled input, recognition delivers **6.791%** more than never measuring, **2.771%** more than always measuring, **0.606%** more than the adapted WPT-03 rule, and **0.616%** more than the discounted estimate. Matched classical learning ties on all 15,360 cases because the two decision rules are algebraically equivalent with the same sufficient statistics. Global and unpooled scores tie always measuring here; all test distance-power pairs are absent from the unpooled training table. Relative to always-measure, 8,786 (57.201%) probes are avoided, with 7,741 wins, 6,574 ties and 1,045 losses. The oracle leads recognition (recognition is 1.206% below it).
+
+| Family | Gain vs always | Gain vs adapted WPT-03 | Gain vs discounted |
+|---|---:|---:|---:|
+| Clear | 3.343% | 1.130% | 0.125% |
+| Variable | 3.148% | 1.008% | 0.026% |
+| Obstructed | 3.119% | 0.879% | 0.020% |
+| Fast change | 2.829% | 0.649% | 0.686% |
+| Reversed indicator | 1.465% | **−0.625%** | 2.053% |
+
+The reversed-indicator loss against the feasibility rule persists. At the illustrative 500 m / 1,000 W setting, mean useful power is 1.830 mW in clear conditions and 0.444 mW under obstruction (all 256 obstructed cases below 1 mJ per slot). The equal-cell mean efficiency gain versus always-measure is 2.863%, separate from pooled output gain. The short and sustained runs have different seeds and test realizations, so their numerical differences alone do not establish an improvement caused by elapsed training. The assumed distance, loss, conversion and measurement-cost adapter remains unchanged; physical range, thermal/exposure safety, full-system energy savings and new propagation laws are unverified.
+
+For reproduction of the published frozen results, run `python3.12 -IB learn.py check sustained`. The archived timing measures the original run; frozen replay verifies evaluation, not wall-time independently.
+
 ## What the model sees
 
 The synthetic passive response has equal diagonals 0.5 and nonnegative components a/100 and b/100 with a²+b² ≤ 2500. Real-axis capture is (50+a)%. The missing component is informed by a noisy binary indicator of a changing latent state. One additional observation has integer error between -3 and 3. The quadrature capture (50+b)% is used only if its lower bound beats the real option. Training remembers the sum and count of the resulting incremental capture in each indicator and real-capture group. A separate classical accumulator keeps both capture totals. The two sufficient statistics give algebraically equal decisions. A discounted estimate gives the latest outcome weight 1/32 after initialization. All estimates are frozen before evaluating separate seeded streams.
