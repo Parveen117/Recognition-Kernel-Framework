@@ -2,6 +2,8 @@
 
 **WPT-02 / WPT-02A · 23 December 2026 · Tested exact model and existing laboratory readouts.**
 
+**Next stage: [WPT-03 — budget-aware reach and link-loss audit](range_loss/README.md)** adds a paid-observation decision rule, exact validation lattice, and independently published 1–3.92 m measured-distance table. See the [new certificate](range_loss/range_certificate.json), including adverse outcomes and matched classical ties.
+
 The engineering question is how mathematics can tell a wireless-power system what it must observe next, what is already sufficient, and what energy is not captured by a receiver. We develop a bounded, passive response adapter rather than assume an entropy-driven replacement for Maxwell's equations. No private filing, physical prototype, new field law, new wireless range or measured end-to-end efficiency is disclosed or claimed.
 
 ## 1. Source and mathematical construction

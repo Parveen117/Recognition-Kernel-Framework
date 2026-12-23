@@ -1,0 +1,1375 @@
+{
+  "controls": {
+    "profitable_probe": true,
+    "reject_nonpassive": true,
+    "stop_at_optimum": true,
+    "sunk_cost_counterexample": true
+  },
+  "model": {
+    "delivery_units": "16",
+    "paid_capture_multiplier": "128/137",
+    "probe_and_auxiliary_units": "9/8",
+    "propagation": "illustrative normalized inverse square",
+    "threshold_fraction": "1/16"
+  },
+  "prior_carriers": {
+    "by_epsilon": {
+      "0": {
+        "energy_closure_checks": 7794,
+        "safe_skips": 20,
+        "scenario_count": 433,
+        "scores": {
+          "always_probe": {
+            "aggregate_budget_fraction": "35584/59321",
+            "comparisons": {
+              "always_probe": {
+                "losses": 0,
+                "ties": 433,
+                "wins": 0
+              },
+              "fixed": {
+                "losses": 140,
+                "ties": 0,
+                "wins": 293
+              },
+              "matched_interval": {
+                "losses": 20,
+                "ties": 413,
+                "wins": 0
+              },
+              "real_only": {
+                "losses": 271,
+                "ties": 0,
+                "wins": 162
+              }
+            },
+            "infeasible_reference_count": 0,
+            "mean_capture": "278/433",
+            "mean_net_fraction": "35584/59321",
+            "mean_oracle_regret": "6201/237284",
+            "mean_squared_reach_zero_if_infeasible": "569344/59321",
+            "pilot_count": 433
+          },
+          "budget_cut": {
+            "aggregate_budget_fraction": "35584/59141",
+            "comparisons": {
+              "always_probe": {
+                "losses": 0,
+                "ties": 413,
+                "wins": 20
+              },
+              "fixed": {
+                "losses": 130,
+                "ties": 10,
+                "wins": 293
+              },
+              "matched_interval": {
+                "losses": 0,
+                "ties": 433,
+                "wins": 0
+              },
+              "real_only": {
+                "losses": 251,
+                "ties": 20,
+                "wins": 162
+              }
+            },
+            "infeasible_reference_count": 0,
+            "mean_capture": "278/433",
+            "mean_net_fraction": "142831/237284",
+            "mean_oracle_regret": "2853/118642",
+            "mean_squared_reach_zero_if_infeasible": "571324/59321",
+            "pilot_count": 413
+          },
+          "fixed": {
+            "aggregate_budget_fraction": "1/2",
+            "comparisons": {
+              "always_probe": {
+                "losses": 293,
+                "ties": 0,
+                "wins": 140
+              },
+              "fixed": {
+                "losses": 0,
+                "ties": 433,
+                "wins": 0
+              },
+              "matched_interval": {
+                "losses": 293,
+                "ties": 10,
+                "wins": 130
+              },
+              "real_only": {
+                "losses": 185,
+                "ties": 248,
+                "wins": 0
+              }
+            },
+            "infeasible_reference_count": 0,
+            "mean_capture": "1/2",
+            "mean_net_fraction": "1/2",
+            "mean_oracle_regret": "29895/237284",
+            "mean_squared_reach_zero_if_infeasible": "8",
+            "pilot_count": 0
+          },
+          "matched_interval": {
+            "aggregate_budget_fraction": "35584/59141",
+            "comparisons": {
+              "always_probe": {
+                "losses": 0,
+                "ties": 413,
+                "wins": 20
+              },
+              "fixed": {
+                "losses": 130,
+                "ties": 10,
+                "wins": 293
+              },
+              "matched_interval": {
+                "losses": 0,
+                "ties": 433,
+                "wins": 0
+              },
+              "real_only": {
+                "losses": 251,
+                "ties": 20,
+                "wins": 162
+              }
+            },
+            "infeasible_reference_count": 0,
+            "mean_capture": "278/433",
+            "mean_net_fraction": "142831/237284",
+            "mean_oracle_regret": "2853/118642",
+            "mean_squared_reach_zero_if_infeasible": "571324/59321",
+            "pilot_count": 413
+          },
+          "oracle": {
+            "aggregate_budget_fraction": "17792/28441",
+            "comparisons": {
+              "always_probe": {
+                "losses": 0,
+                "ties": 162,
+                "wins": 271
+              },
+              "fixed": {
+                "losses": 0,
+                "ties": 140,
+                "wins": 293
+              },
+              "matched_interval": {
+                "losses": 0,
+                "ties": 182,
+                "wins": 251
+              },
+              "real_only": {
+                "losses": 0,
+                "ties": 271,
+                "wins": 162
+              }
+            },
+            "infeasible_reference_count": 0,
+            "mean_capture": "278/433",
+            "mean_net_fraction": "148537/237284",
+            "mean_oracle_regret": "0",
+            "mean_squared_reach_zero_if_infeasible": "594148/59321",
+            "pilot_count": 162
+          },
+          "real_only": {
+            "aggregate_budget_fraction": "1049/1732",
+            "comparisons": {
+              "always_probe": {
+                "losses": 162,
+                "ties": 0,
+                "wins": 271
+              },
+              "fixed": {
+                "losses": 0,
+                "ties": 248,
+                "wins": 185
+              },
+              "matched_interval": {
+                "losses": 162,
+                "ties": 20,
+                "wins": 251
+              },
+              "real_only": {
+                "losses": 0,
+                "ties": 433,
+                "wins": 0
+              }
+            },
+            "infeasible_reference_count": 0,
+            "mean_capture": "1049/1732",
+            "mean_net_fraction": "1049/1732",
+            "mean_oracle_regret": "1206/59321",
+            "mean_squared_reach_zero_if_infeasible": "4196/433",
+            "pilot_count": 0
+          }
+        },
+        "unsafe_skips": 0
+      },
+      "1/64": {
+        "energy_closure_checks": 23382,
+        "safe_skips": 60,
+        "scenario_count": 1299,
+        "scores": {
+          "always_probe": {
+            "aggregate_budget_fraction": "35584/59321",
+            "comparisons": {
+              "always_probe": {
+                "losses": 0,
+                "ties": 1299,
+                "wins": 0
+              },
+              "fixed": {
+                "losses": 420,
+                "ties": 0,
+                "wins": 879
+              },
+              "matched_interval": {
+                "losses": 60,
+                "ties": 1239,
+                "wins": 0
+              },
+              "real_only": {
+                "losses": 813,
+                "ties": 0,
+                "wins": 486
+              }
+            },
+            "infeasible_reference_count": 0,
+            "mean_capture": "278/433",
+            "mean_net_fraction": "35584/59321",
+            "mean_oracle_regret": "6201/237284",
+            "mean_squared_reach_zero_if_infeasible": "569344/59321",
+            "pilot_count": 1299
+          },
+          "budget_cut": {
+            "aggregate_budget_fraction": "35584/59141",
+            "comparisons": {
+              "always_probe": {
+                "losses": 0,
+                "ties": 1239,
+                "wins": 60
+              },
+              "fixed": {
+                "losses": 390,
+                "ties": 30,
+                "wins": 879
+              },
+              "matched_interval": {
+                "losses": 0,
+                "ties": 1299,
+                "wins": 0
+              },
+              "real_only": {
+                "losses": 753,
+                "ties": 60,
+                "wins": 486
+              }
+            },
+            "infeasible_reference_count": 0,
+            "mean_capture": "278/433",
+            "mean_net_fraction": "142831/237284",
+            "mean_oracle_regret": "2853/118642",
+            "mean_squared_reach_zero_if_infeasible": "571324/59321",
+            "pilot_count": 1239
+          },
+          "fixed": {
+            "aggregate_budget_fraction": "1/2",
+            "comparisons": {
+              "always_probe": {
+                "losses": 879,
+                "ties": 0,
+                "wins": 420
+              },
+              "fixed": {
+                "losses": 0,
+                "ties": 1299,
+                "wins": 0
+              },
+              "matched_interval": {
+                "losses": 879,
+                "ties": 30,
+                "wins": 390
+              },
+              "real_only": {
+                "losses": 555,
+                "ties": 744,
+                "wins": 0
+              }
+            },
+            "infeasible_reference_count": 0,
+            "mean_capture": "1/2",
+            "mean_net_fraction": "1/2",
+            "mean_oracle_regret": "29895/237284",
+            "mean_squared_reach_zero_if_infeasible": "8",
+            "pilot_count": 0
+          },
+          "matched_interval": {
+            "aggregate_budget_fraction": "35584/59141",
+            "comparisons": {
+              "always_probe": {
+                "losses": 0,
+                "ties": 1239,
+                "wins": 60
+              },
+              "fixed": {
+                "losses": 390,
+                "ties": 30,
+                "wins": 879
+              },
+              "matched_interval": {
+                "losses": 0,
+                "ties": 1299,
+                "wins": 0
+              },
+              "real_only": {
+                "losses": 753,
+                "ties": 60,
+                "wins": 486
+              }
+            },
+            "infeasible_reference_count": 0,
+            "mean_capture": "278/433",
+            "mean_net_fraction": "142831/237284",
+            "mean_oracle_regret": "2853/118642",
+            "mean_squared_reach_zero_if_infeasible": "571324/59321",
+            "pilot_count": 1239
+          },
+          "oracle": {
+            "aggregate_budget_fraction": "17792/28441",
+            "comparisons": {
+              "always_probe": {
+                "losses": 0,
+                "ties": 486,
+                "wins": 813
+              },
+              "fixed": {
+                "losses": 0,
+                "ties": 420,
+                "wins": 879
+              },
+              "matched_interval": {
+                "losses": 0,
+                "ties": 546,
+                "wins": 753
+              },
+              "real_only": {
+                "losses": 0,
+                "ties": 813,
+                "wins": 486
+              }
+            },
+            "infeasible_reference_count": 0,
+            "mean_capture": "278/433",
+            "mean_net_fraction": "148537/237284",
+            "mean_oracle_regret": "0",
+            "mean_squared_reach_zero_if_infeasible": "594148/59321",
+            "pilot_count": 486
+          },
+          "real_only": {
+            "aggregate_budget_fraction": "1049/1732",
+            "comparisons": {
+              "always_probe": {
+                "losses": 486,
+                "ties": 0,
+                "wins": 813
+              },
+              "fixed": {
+                "losses": 0,
+                "ties": 744,
+                "wins": 555
+              },
+              "matched_interval": {
+                "losses": 486,
+                "ties": 60,
+                "wins": 753
+              },
+              "real_only": {
+                "losses": 0,
+                "ties": 1299,
+                "wins": 0
+              }
+            },
+            "infeasible_reference_count": 0,
+            "mean_capture": "1049/1732",
+            "mean_net_fraction": "1049/1732",
+            "mean_oracle_regret": "1206/59321",
+            "mean_squared_reach_zero_if_infeasible": "4196/433",
+            "pilot_count": 0
+          }
+        },
+        "unsafe_skips": 0
+      }
+    },
+    "carrier_count": 433
+  },
+  "published_measurements": {
+    "calibration_count": 12,
+    "distance_holdout_count": 16,
+    "interval": {
+      "count": 16,
+      "covered": 5,
+      "threshold_decisions": {
+        "abstain": 1,
+        "correct_no": 66,
+        "correct_yes": 44,
+        "false_no": 0,
+        "false_yes": 1
+      }
+    },
+    "measured_link": {
+      "1241/500": {
+        "max_tested_distance_gain_m": "1/2",
+        "measurements": [
+          {
+            "distance_m": "1",
+            "focusing_W": "597/2000",
+            "focusing_uncaptured": "19403/20000",
+            "forming_W": "2541/10000",
+            "forming_uncaptured": "97459/100000",
+            "relative_gain": "148/847"
+          },
+          {
+            "distance_m": "3/2",
+            "focusing_W": "289/2000",
+            "focusing_uncaptured": "19711/20000",
+            "forming_W": "659/5000",
+            "forming_uncaptured": "49341/50000",
+            "relative_gain": "127/1318"
+          },
+          {
+            "distance_m": "2",
+            "focusing_W": "841/10000",
+            "focusing_uncaptured": "99159/100000",
+            "forming_W": "813/10000",
+            "forming_uncaptured": "99187/100000",
+            "relative_gain": "28/813"
+          },
+          {
+            "distance_m": "5/2",
+            "focusing_W": "537/10000",
+            "focusing_uncaptured": "99463/100000",
+            "forming_W": "513/10000",
+            "forming_uncaptured": "99487/100000",
+            "relative_gain": "8/171"
+          },
+          {
+            "distance_m": "3",
+            "focusing_W": "199/5000",
+            "focusing_uncaptured": "49801/50000",
+            "forming_W": "389/10000",
+            "forming_uncaptured": "99611/100000",
+            "relative_gain": "9/389"
+          },
+          {
+            "distance_m": "7/2",
+            "focusing_W": "141/5000",
+            "focusing_uncaptured": "49859/50000",
+            "forming_W": "257/10000",
+            "forming_uncaptured": "99743/100000",
+            "relative_gain": "25/257"
+          },
+          {
+            "distance_m": "98/25",
+            "focusing_W": "14/625",
+            "focusing_uncaptured": "3118/3125",
+            "forming_W": "14/625",
+            "forming_uncaptured": "3118/3125",
+            "relative_gain": "0"
+          }
+        ],
+        "reach_intervals": [
+          {
+            "exclusive_lower_W": "0",
+            "focusing_largest_tested_m": "98/25",
+            "forming_largest_tested_m": "98/25",
+            "inclusive_upper_W": "14/625",
+            "tested_distance_gain_m": "0"
+          },
+          {
+            "exclusive_lower_W": "14/625",
+            "focusing_largest_tested_m": "7/2",
+            "forming_largest_tested_m": "7/2",
+            "inclusive_upper_W": "257/10000",
+            "tested_distance_gain_m": "0"
+          },
+          {
+            "exclusive_lower_W": "257/10000",
+            "focusing_largest_tested_m": "7/2",
+            "forming_largest_tested_m": "3",
+            "inclusive_upper_W": "141/5000",
+            "tested_distance_gain_m": "1/2"
+          },
+          {
+            "exclusive_lower_W": "141/5000",
+            "focusing_largest_tested_m": "3",
+            "forming_largest_tested_m": "3",
+            "inclusive_upper_W": "389/10000",
+            "tested_distance_gain_m": "0"
+          },
+          {
+            "exclusive_lower_W": "389/10000",
+            "focusing_largest_tested_m": "3",
+            "forming_largest_tested_m": "5/2",
+            "inclusive_upper_W": "199/5000",
+            "tested_distance_gain_m": "1/2"
+          },
+          {
+            "exclusive_lower_W": "199/5000",
+            "focusing_largest_tested_m": "5/2",
+            "forming_largest_tested_m": "5/2",
+            "inclusive_upper_W": "513/10000",
+            "tested_distance_gain_m": "0"
+          },
+          {
+            "exclusive_lower_W": "513/10000",
+            "focusing_largest_tested_m": "5/2",
+            "forming_largest_tested_m": "2",
+            "inclusive_upper_W": "537/10000",
+            "tested_distance_gain_m": "1/2"
+          },
+          {
+            "exclusive_lower_W": "537/10000",
+            "focusing_largest_tested_m": "2",
+            "forming_largest_tested_m": "2",
+            "inclusive_upper_W": "813/10000",
+            "tested_distance_gain_m": "0"
+          },
+          {
+            "exclusive_lower_W": "813/10000",
+            "focusing_largest_tested_m": "2",
+            "forming_largest_tested_m": "3/2",
+            "inclusive_upper_W": "841/10000",
+            "tested_distance_gain_m": "1/2"
+          },
+          {
+            "exclusive_lower_W": "841/10000",
+            "focusing_largest_tested_m": "3/2",
+            "forming_largest_tested_m": "3/2",
+            "inclusive_upper_W": "659/5000",
+            "tested_distance_gain_m": "0"
+          },
+          {
+            "exclusive_lower_W": "659/5000",
+            "focusing_largest_tested_m": "3/2",
+            "forming_largest_tested_m": "1",
+            "inclusive_upper_W": "289/2000",
+            "tested_distance_gain_m": "1/2"
+          },
+          {
+            "exclusive_lower_W": "289/2000",
+            "focusing_largest_tested_m": "1",
+            "forming_largest_tested_m": "1",
+            "inclusive_upper_W": "2541/10000",
+            "tested_distance_gain_m": "0"
+          },
+          {
+            "exclusive_lower_W": "2541/10000",
+            "focusing_largest_tested_m": "1",
+            "forming_largest_tested_m": null,
+            "inclusive_upper_W": "597/2000",
+            "tested_distance_gain_m": null
+          },
+          {
+            "exclusive_lower_W": "597/2000",
+            "focusing_largest_tested_m": null,
+            "forming_largest_tested_m": null,
+            "inclusive_upper_W": null,
+            "tested_distance_gain_m": null
+          }
+        ]
+      },
+      "573/100": {
+        "max_tested_distance_gain_m": "1/2",
+        "measurements": [
+          {
+            "distance_m": "1",
+            "focusing_W": "841/10000",
+            "focusing_uncaptured": "99159/100000",
+            "forming_W": "181/2500",
+            "forming_uncaptured": "24819/25000",
+            "relative_gain": "117/724"
+          },
+          {
+            "distance_m": "3/2",
+            "focusing_W": "19/500",
+            "focusing_uncaptured": "4981/5000",
+            "forming_W": "93/2500",
+            "forming_uncaptured": "24907/25000",
+            "relative_gain": "2/93"
+          },
+          {
+            "distance_m": "2",
+            "focusing_W": "211/10000",
+            "focusing_uncaptured": "99789/100000",
+            "forming_W": "1/50",
+            "forming_uncaptured": "499/500",
+            "relative_gain": "11/200"
+          },
+          {
+            "distance_m": "5/2",
+            "focusing_W": "69/5000",
+            "focusing_uncaptured": "49931/50000",
+            "forming_W": "27/2000",
+            "forming_uncaptured": "19973/20000",
+            "relative_gain": "1/45"
+          },
+          {
+            "distance_m": "3",
+            "focusing_W": "17/2000",
+            "focusing_uncaptured": "19983/20000",
+            "forming_W": "81/10000",
+            "forming_uncaptured": "99919/100000",
+            "relative_gain": "4/81"
+          },
+          {
+            "distance_m": "7/2",
+            "focusing_W": "63/10000",
+            "focusing_uncaptured": "99937/100000",
+            "forming_W": "63/10000",
+            "forming_uncaptured": "99937/100000",
+            "relative_gain": "0"
+          },
+          {
+            "distance_m": "98/25",
+            "focusing_W": "1/200",
+            "focusing_uncaptured": "1999/2000",
+            "forming_W": "3/625",
+            "forming_uncaptured": "6247/6250",
+            "relative_gain": "1/24"
+          }
+        ],
+        "reach_intervals": [
+          {
+            "exclusive_lower_W": "0",
+            "focusing_largest_tested_m": "98/25",
+            "forming_largest_tested_m": "98/25",
+            "inclusive_upper_W": "3/625",
+            "tested_distance_gain_m": "0"
+          },
+          {
+            "exclusive_lower_W": "3/625",
+            "focusing_largest_tested_m": "98/25",
+            "forming_largest_tested_m": "7/2",
+            "inclusive_upper_W": "1/200",
+            "tested_distance_gain_m": "21/50"
+          },
+          {
+            "exclusive_lower_W": "1/200",
+            "focusing_largest_tested_m": "7/2",
+            "forming_largest_tested_m": "7/2",
+            "inclusive_upper_W": "63/10000",
+            "tested_distance_gain_m": "0"
+          },
+          {
+            "exclusive_lower_W": "63/10000",
+            "focusing_largest_tested_m": "3",
+            "forming_largest_tested_m": "3",
+            "inclusive_upper_W": "81/10000",
+            "tested_distance_gain_m": "0"
+          },
+          {
+            "exclusive_lower_W": "81/10000",
+            "focusing_largest_tested_m": "3",
+            "forming_largest_tested_m": "5/2",
+            "inclusive_upper_W": "17/2000",
+            "tested_distance_gain_m": "1/2"
+          },
+          {
+            "exclusive_lower_W": "17/2000",
+            "focusing_largest_tested_m": "5/2",
+            "forming_largest_tested_m": "5/2",
+            "inclusive_upper_W": "27/2000",
+            "tested_distance_gain_m": "0"
+          },
+          {
+            "exclusive_lower_W": "27/2000",
+            "focusing_largest_tested_m": "5/2",
+            "forming_largest_tested_m": "2",
+            "inclusive_upper_W": "69/5000",
+            "tested_distance_gain_m": "1/2"
+          },
+          {
+            "exclusive_lower_W": "69/5000",
+            "focusing_largest_tested_m": "2",
+            "forming_largest_tested_m": "2",
+            "inclusive_upper_W": "1/50",
+            "tested_distance_gain_m": "0"
+          },
+          {
+            "exclusive_lower_W": "1/50",
+            "focusing_largest_tested_m": "2",
+            "forming_largest_tested_m": "3/2",
+            "inclusive_upper_W": "211/10000",
+            "tested_distance_gain_m": "1/2"
+          },
+          {
+            "exclusive_lower_W": "211/10000",
+            "focusing_largest_tested_m": "3/2",
+            "forming_largest_tested_m": "3/2",
+            "inclusive_upper_W": "93/2500",
+            "tested_distance_gain_m": "0"
+          },
+          {
+            "exclusive_lower_W": "93/2500",
+            "focusing_largest_tested_m": "3/2",
+            "forming_largest_tested_m": "1",
+            "inclusive_upper_W": "19/500",
+            "tested_distance_gain_m": "1/2"
+          },
+          {
+            "exclusive_lower_W": "19/500",
+            "focusing_largest_tested_m": "1",
+            "forming_largest_tested_m": "1",
+            "inclusive_upper_W": "181/2500",
+            "tested_distance_gain_m": "0"
+          },
+          {
+            "exclusive_lower_W": "181/2500",
+            "focusing_largest_tested_m": "1",
+            "forming_largest_tested_m": null,
+            "inclusive_upper_W": "841/10000",
+            "tested_distance_gain_m": null
+          },
+          {
+            "exclusive_lower_W": "841/10000",
+            "focusing_largest_tested_m": null,
+            "forming_largest_tested_m": null,
+            "inclusive_upper_W": null,
+            "tested_distance_gain_m": null
+          }
+        ]
+      }
+    },
+    "metrics": {
+      "cut_calibrated": {
+        "MAE_mW": "5678657781220852358161374943/6780663716716919674612195200",
+        "max_error_mW": "38039311/12617060",
+        "threshold_decisions": {
+          "correct": 111,
+          "false_no": 0,
+          "false_yes": 1
+        }
+      },
+      "inverse_square": {
+        "MAE_mW": "8036403709/4148928000",
+        "max_error_mW": "1163/180",
+        "threshold_decisions": {
+          "correct": 108,
+          "false_no": 3,
+          "false_yes": 1
+        }
+      },
+      "ordinary_ratio": {
+        "MAE_mW": "5678657781220852358161374943/6780663716716919674612195200",
+        "max_error_mW": "38039311/12617060",
+        "threshold_decisions": {
+          "correct": 111,
+          "false_no": 0,
+          "false_yes": 1
+        }
+      },
+      "paper_calculated": {
+        "MAE_mW": "161/80",
+        "max_error_mW": "51/10",
+        "threshold_decisions": {
+          "correct": 109,
+          "false_no": 0,
+          "false_yes": 3
+        }
+      }
+    },
+    "predictions": [
+      {
+        "band_ghz": "1241/500",
+        "cut_calibrated": "644846157/12617060000",
+        "distance_m": "5/2",
+        "inverse_square": "5839/125000",
+        "lower": "987/20000",
+        "measured_W": "513/10000",
+        "mode": "forming",
+        "ordinary_ratio": "644846157/12617060000",
+        "paper_calculated": "141/2500",
+        "upper": "114633/2157500"
+      },
+      {
+        "band_ghz": "1241/500",
+        "cut_calibrated": "452764323/12617060000",
+        "distance_m": "3",
+        "inverse_square": "5839/180000",
+        "lower": "693/20000",
+        "measured_W": "389/10000",
+        "mode": "forming",
+        "ordinary_ratio": "452764323/12617060000",
+        "paper_calculated": "99/2500",
+        "upper": "80487/2157500"
+      },
+      {
+        "band_ghz": "1241/500",
+        "cut_calibrated": "1339999461/50468240000",
+        "distance_m": "7/2",
+        "inverse_square": "5839/245000",
+        "lower": "2051/80000",
+        "measured_W": "257/10000",
+        "mode": "forming",
+        "ordinary_ratio": "1339999461/50468240000",
+        "paper_calculated": "293/10000",
+        "upper": "238209/8630000"
+      },
+      {
+        "band_ghz": "1241/500",
+        "cut_calibrated": "214948719/10093648000",
+        "distance_m": "98/25",
+        "inverse_square": "5839/307328",
+        "lower": "329/16000",
+        "measured_W": "14/625",
+        "mode": "forming",
+        "ordinary_ratio": "214948719/10093648000",
+        "paper_calculated": "47/2000",
+        "upper": "38211/1726000"
+      },
+      {
+        "band_ghz": "1241/500",
+        "cut_calibrated": "21321137791/397732567500",
+        "distance_m": "5/2",
+        "inverse_square": "38401/750000",
+        "lower": "57113/1086000",
+        "measured_W": "537/10000",
+        "mode": "focusing",
+        "ordinary_ratio": "21321137791/397732567500",
+        "paper_calculated": "287/5000",
+        "upper": "34481/635000"
+      },
+      {
+        "band_ghz": "1241/500",
+        "cut_calibrated": "34841859317/928042657500",
+        "distance_m": "3",
+        "inverse_square": "38401/1080000",
+        "lower": "13333/362000",
+        "measured_W": "199/5000",
+        "mode": "focusing",
+        "ordinary_ratio": "34841859317/928042657500",
+        "paper_calculated": "201/5000",
+        "upper": "169041/4445000"
+      },
+      {
+        "band_ghz": "1241/500",
+        "cut_calibrated": "19241026787/696031993125",
+        "distance_m": "7/2",
+        "inverse_square": "38401/1470000",
+        "lower": "7363/271500",
+        "measured_W": "141/5000",
+        "mode": "focusing",
+        "ordinary_ratio": "19241026787/696031993125",
+        "paper_calculated": "37/1250",
+        "upper": "31117/1111250"
+      },
+      {
+        "band_ghz": "1241/500",
+        "cut_calibrated": "41082192329/1856085315000",
+        "distance_m": "98/25",
+        "inverse_square": "38401/1843968",
+        "lower": "15721/724000",
+        "measured_W": "14/625",
+        "mode": "focusing",
+        "ordinary_ratio": "41082192329/1856085315000",
+        "paper_calculated": "237/10000",
+        "upper": "199317/8890000"
+      },
+      {
+        "band_ghz": "573/100",
+        "cut_calibrated": "8222951/610650000",
+        "distance_m": "5/2",
+        "inverse_square": "787/62500",
+        "lower": "153/11800",
+        "measured_W": "27/2000",
+        "mode": "forming",
+        "ordinary_ratio": "8222951/610650000",
+        "paper_calculated": "153/10000",
+        "upper": "527/37500"
+      },
+      {
+        "band_ghz": "573/100",
+        "cut_calibrated": "51756221/5495850000",
+        "distance_m": "3",
+        "inverse_square": "787/90000",
+        "lower": "107/11800",
+        "measured_W": "81/10000",
+        "mode": "forming",
+        "ordinary_ratio": "51756221/5495850000",
+        "paper_calculated": "107/10000",
+        "upper": "3317/337500"
+      },
+      {
+        "band_ghz": "573/100",
+        "cut_calibrated": "38212537/5495850000",
+        "distance_m": "7/2",
+        "inverse_square": "787/122500",
+        "lower": "79/11800",
+        "measured_W": "63/10000",
+        "mode": "forming",
+        "ordinary_ratio": "38212537/5495850000",
+        "paper_calculated": "79/10000",
+        "upper": "2449/337500"
+      },
+      {
+        "band_ghz": "573/100",
+        "cut_calibrated": "3385921/610650000",
+        "distance_m": "98/25",
+        "inverse_square": "787/153664",
+        "lower": "63/11800",
+        "measured_W": "3/625",
+        "mode": "forming",
+        "ordinary_ratio": "3385921/610650000",
+        "paper_calculated": "63/10000",
+        "upper": "217/37500"
+      },
+      {
+        "band_ghz": "573/100",
+        "cut_calibrated": "3526793521/259305550000",
+        "distance_m": "5/2",
+        "inverse_square": "127/9375",
+        "lower": "33127/2450000",
+        "measured_W": "69/5000",
+        "mode": "focusing",
+        "ordinary_ratio": "3526793521/259305550000",
+        "paper_calculated": "157/10000",
+        "upper": "2983/218000"
+      },
+      {
+        "band_ghz": "573/100",
+        "cut_calibrated": "22463653/2378950000",
+        "distance_m": "3",
+        "inverse_square": "127/13500",
+        "lower": "22999/2450000",
+        "measured_W": "17/2000",
+        "mode": "focusing",
+        "ordinary_ratio": "22463653/2378950000",
+        "paper_calculated": "109/10000",
+        "upper": "19/2000"
+      },
+      {
+        "band_ghz": "573/100",
+        "cut_calibrated": "22463653/3241319375",
+        "distance_m": "7/2",
+        "inverse_square": "127/18375",
+        "lower": "211/30625",
+        "measured_W": "63/10000",
+        "mode": "focusing",
+        "ordinary_ratio": "22463653/3241319375",
+        "paper_calculated": "1/125",
+        "upper": "19/2725"
+      },
+      {
+        "band_ghz": "573/100",
+        "cut_calibrated": "89854612/16206596875",
+        "distance_m": "98/25",
+        "inverse_square": "635/115248",
+        "lower": "844/153125",
+        "measured_W": "1/200",
+        "mode": "focusing",
+        "ordinary_ratio": "89854612/16206596875",
+        "paper_calculated": "4/625",
+        "upper": "76/13625"
+      }
+    ],
+    "source_doi": "10.3390/en14133803",
+    "source_sha256": "b926cd0c055a3a9e7be5b5f1c24cdf03f8ba109dca7205126e4d0308146f8d95"
+  },
+  "schema": "WPT-03-exact-1",
+  "validation_carriers": {
+    "by_epsilon": {
+      "0": {
+        "energy_closure_checks": 28800,
+        "safe_skips": 334,
+        "scenario_count": 1600,
+        "scores": {
+          "always_probe": {
+            "aggregate_budget_fraction": "10924/17125",
+            "comparisons": {
+              "always_probe": {
+                "losses": 0,
+                "ties": 1600,
+                "wins": 0
+              },
+              "fixed": {
+                "losses": 502,
+                "ties": 0,
+                "wins": 1098
+              },
+              "matched_interval": {
+                "losses": 334,
+                "ties": 1266,
+                "wins": 0
+              },
+              "real_only": {
+                "losses": 982,
+                "ties": 0,
+                "wins": 618
+              }
+            },
+            "infeasible_reference_count": 0,
+            "mean_capture": "2731/4000",
+            "mean_net_fraction": "10924/17125",
+            "mean_oracle_regret": "112547/4384000",
+            "mean_squared_reach_zero_if_infeasible": "174784/17125",
+            "pilot_count": 1600
+          },
+          "budget_cut": {
+            "aggregate_budget_fraction": "349504/540485",
+            "comparisons": {
+              "always_probe": {
+                "losses": 0,
+                "ties": 1266,
+                "wins": 334
+              },
+              "fixed": {
+                "losses": 335,
+                "ties": 167,
+                "wins": 1098
+              },
+              "matched_interval": {
+                "losses": 0,
+                "ties": 1600,
+                "wins": 0
+              },
+              "real_only": {
+                "losses": 648,
+                "ties": 334,
+                "wins": 618
+              }
+            },
+            "infeasible_reference_count": 0,
+            "mean_capture": "5461/8000",
+            "mean_net_fraction": "2839889/4384000",
+            "mean_oracle_regret": "34601/2192000",
+            "mean_squared_reach_zero_if_infeasible": "2839889/274000",
+            "pilot_count": 1266
+          },
+          "fixed": {
+            "aggregate_budget_fraction": "1/2",
+            "comparisons": {
+              "always_probe": {
+                "losses": 1098,
+                "ties": 0,
+                "wins": 502
+              },
+              "fixed": {
+                "losses": 0,
+                "ties": 1600,
+                "wins": 0
+              },
+              "matched_interval": {
+                "losses": 1098,
+                "ties": 167,
+                "wins": 335
+              },
+              "real_only": {
+                "losses": 716,
+                "ties": 884,
+                "wins": 0
+              }
+            },
+            "infeasible_reference_count": 9,
+            "mean_capture": "1/2",
+            "mean_net_fraction": "1/2",
+            "mean_oracle_regret": "717091/4384000",
+            "mean_squared_reach_zero_if_infeasible": "6397/800",
+            "pilot_count": 0
+          },
+          "matched_interval": {
+            "aggregate_budget_fraction": "349504/540485",
+            "comparisons": {
+              "always_probe": {
+                "losses": 0,
+                "ties": 1266,
+                "wins": 334
+              },
+              "fixed": {
+                "losses": 335,
+                "ties": 167,
+                "wins": 1098
+              },
+              "matched_interval": {
+                "losses": 0,
+                "ties": 1600,
+                "wins": 0
+              },
+              "real_only": {
+                "losses": 648,
+                "ties": 334,
+                "wins": 618
+              }
+            },
+            "infeasible_reference_count": 0,
+            "mean_capture": "5461/8000",
+            "mean_net_fraction": "2839889/4384000",
+            "mean_oracle_regret": "34601/2192000",
+            "mean_squared_reach_zero_if_infeasible": "2839889/274000",
+            "pilot_count": 1266
+          },
+          "oracle": {
+            "aggregate_budget_fraction": "348576/525905",
+            "comparisons": {
+              "always_probe": {
+                "losses": 0,
+                "ties": 618,
+                "wins": 982
+              },
+              "fixed": {
+                "losses": 0,
+                "ties": 502,
+                "wins": 1098
+              },
+              "matched_interval": {
+                "losses": 0,
+                "ties": 952,
+                "wins": 648
+              },
+              "real_only": {
+                "losses": 0,
+                "ties": 982,
+                "wins": 618
+              }
+            },
+            "infeasible_reference_count": 0,
+            "mean_capture": "10893/16000",
+            "mean_net_fraction": "2909091/4384000",
+            "mean_oracle_regret": "0",
+            "mean_squared_reach_zero_if_infeasible": "2909091/274000",
+            "pilot_count": 618
+          },
+          "real_only": {
+            "aggregate_budget_fraction": "1263/2000",
+            "comparisons": {
+              "always_probe": {
+                "losses": 618,
+                "ties": 0,
+                "wins": 982
+              },
+              "fixed": {
+                "losses": 0,
+                "ties": 884,
+                "wins": 716
+              },
+              "matched_interval": {
+                "losses": 618,
+                "ties": 334,
+                "wins": 648
+              },
+              "real_only": {
+                "losses": 0,
+                "ties": 1600,
+                "wins": 0
+              }
+            },
+            "infeasible_reference_count": 0,
+            "mean_capture": "1263/2000",
+            "mean_net_fraction": "1263/2000",
+            "mean_oracle_regret": "28119/876800",
+            "mean_squared_reach_zero_if_infeasible": "1263/125",
+            "pilot_count": 0
+          }
+        },
+        "unsafe_skips": 0
+      },
+      "1/64": {
+        "energy_closure_checks": 86400,
+        "safe_skips": 1002,
+        "scenario_count": 4800,
+        "scores": {
+          "always_probe": {
+            "aggregate_budget_fraction": "10924/17125",
+            "comparisons": {
+              "always_probe": {
+                "losses": 0,
+                "ties": 4800,
+                "wins": 0
+              },
+              "fixed": {
+                "losses": 1506,
+                "ties": 0,
+                "wins": 3294
+              },
+              "matched_interval": {
+                "losses": 1002,
+                "ties": 3798,
+                "wins": 0
+              },
+              "real_only": {
+                "losses": 2946,
+                "ties": 0,
+                "wins": 1854
+              }
+            },
+            "infeasible_reference_count": 0,
+            "mean_capture": "2731/4000",
+            "mean_net_fraction": "10924/17125",
+            "mean_oracle_regret": "112547/4384000",
+            "mean_squared_reach_zero_if_infeasible": "174784/17125",
+            "pilot_count": 4800
+          },
+          "budget_cut": {
+            "aggregate_budget_fraction": "349504/540485",
+            "comparisons": {
+              "always_probe": {
+                "losses": 0,
+                "ties": 3798,
+                "wins": 1002
+              },
+              "fixed": {
+                "losses": 1005,
+                "ties": 501,
+                "wins": 3294
+              },
+              "matched_interval": {
+                "losses": 0,
+                "ties": 4800,
+                "wins": 0
+              },
+              "real_only": {
+                "losses": 1944,
+                "ties": 1002,
+                "wins": 1854
+              }
+            },
+            "infeasible_reference_count": 0,
+            "mean_capture": "5461/8000",
+            "mean_net_fraction": "2839889/4384000",
+            "mean_oracle_regret": "34601/2192000",
+            "mean_squared_reach_zero_if_infeasible": "2839889/274000",
+            "pilot_count": 3798
+          },
+          "fixed": {
+            "aggregate_budget_fraction": "1/2",
+            "comparisons": {
+              "always_probe": {
+                "losses": 3294,
+                "ties": 0,
+                "wins": 1506
+              },
+              "fixed": {
+                "losses": 0,
+                "ties": 4800,
+                "wins": 0
+              },
+              "matched_interval": {
+                "losses": 3294,
+                "ties": 501,
+                "wins": 1005
+              },
+              "real_only": {
+                "losses": 2148,
+                "ties": 2652,
+                "wins": 0
+              }
+            },
+            "infeasible_reference_count": 27,
+            "mean_capture": "1/2",
+            "mean_net_fraction": "1/2",
+            "mean_oracle_regret": "717091/4384000",
+            "mean_squared_reach_zero_if_infeasible": "6397/800",
+            "pilot_count": 0
+          },
+          "matched_interval": {
+            "aggregate_budget_fraction": "349504/540485",
+            "comparisons": {
+              "always_probe": {
+                "losses": 0,
+                "ties": 3798,
+                "wins": 1002
+              },
+              "fixed": {
+                "losses": 1005,
+                "ties": 501,
+                "wins": 3294
+              },
+              "matched_interval": {
+                "losses": 0,
+                "ties": 4800,
+                "wins": 0
+              },
+              "real_only": {
+                "losses": 1944,
+                "ties": 1002,
+                "wins": 1854
+              }
+            },
+            "infeasible_reference_count": 0,
+            "mean_capture": "5461/8000",
+            "mean_net_fraction": "2839889/4384000",
+            "mean_oracle_regret": "34601/2192000",
+            "mean_squared_reach_zero_if_infeasible": "2839889/274000",
+            "pilot_count": 3798
+          },
+          "oracle": {
+            "aggregate_budget_fraction": "348576/525905",
+            "comparisons": {
+              "always_probe": {
+                "losses": 0,
+                "ties": 1854,
+                "wins": 2946
+              },
+              "fixed": {
+                "losses": 0,
+                "ties": 1506,
+                "wins": 3294
+              },
+              "matched_interval": {
+                "losses": 0,
+                "ties": 2856,
+                "wins": 1944
+              },
+              "real_only": {
+                "losses": 0,
+                "ties": 2946,
+                "wins": 1854
+              }
+            },
+            "infeasible_reference_count": 0,
+            "mean_capture": "10893/16000",
+            "mean_net_fraction": "2909091/4384000",
+            "mean_oracle_regret": "0",
+            "mean_squared_reach_zero_if_infeasible": "2909091/274000",
+            "pilot_count": 1854
+          },
+          "real_only": {
+            "aggregate_budget_fraction": "1263/2000",
+            "comparisons": {
+              "always_probe": {
+                "losses": 1854,
+                "ties": 0,
+                "wins": 2946
+              },
+              "fixed": {
+                "losses": 0,
+                "ties": 2652,
+                "wins": 2148
+              },
+              "matched_interval": {
+                "losses": 1854,
+                "ties": 1002,
+                "wins": 1944
+              },
+              "real_only": {
+                "losses": 0,
+                "ties": 4800,
+                "wins": 0
+              }
+            },
+            "infeasible_reference_count": 0,
+            "mean_capture": "1263/2000",
+            "mean_net_fraction": "1263/2000",
+            "mean_oracle_regret": "28119/876800",
+            "mean_squared_reach_zero_if_infeasible": "1263/125",
+            "pilot_count": 0
+          }
+        },
+        "unsafe_skips": 0
+      }
+    },
+    "carrier_count": 1600
+  }
+}
