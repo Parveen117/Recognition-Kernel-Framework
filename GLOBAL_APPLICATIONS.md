@@ -10,6 +10,8 @@
 
 **[WPT-03 — budget-aware wireless reach and link-loss audit](applications/external_benchmarks/wireless_energy_transmission/range_loss/README.md).** Exact 4,800-case validation lattice: 1,002 (20.875%) new pilot observations safely avoided vs always-probe; net useful energy 64.7785% vs 63.7898% (+1.55% relative); normalized model RMS reach +0.772%. Matched conventional interval control ties exactly; prior lattice loses to real-only. External 1–3.92 m published RF measurements: fixed 16-point distance holdout MAE 0.837478 vs 2.012500 mW source predictions (58.386% lower, tied with ordinary ratio calibration); attenuation envelope covers only 5/16, one false admission. [Exact certificate](applications/external_benchmarks/wireless_energy_transmission/range_loss/range_certificate.json). No new physical range, propagation loss reduction or hardware claim.
 
+**[WPT-04 | Learning when to measure](applications/external_benchmarks/wireless_energy_transmission/self_learning/README.md)** — 7,200 short-run updates, 15,360 frozen simulation cases at 60–500 m and 150–1,000 W scenario inputs. At equal modeled input the learner delivered 2.760% more energy than always measuring and 0.617% more than the adapted WPT-03 rule. Matched and discounted classical learners tied. Reversing the sensor association gave a 1.477% deficit vs the rule. [Exact scores](applications/external_benchmarks/wireless_energy_transmission/self_learning/short/certificate.json). Physical range and energy savings remain unverified.
+
 ## First experiment
 
 Review [global_applications.py](global_applications.py) and run it from the repository root with Python 3.12. No internet, installation or write access is needed for this command.

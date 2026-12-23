@@ -4,6 +4,8 @@
 
 **Next stage: [WPT-03 — budget-aware reach and link-loss audit](range_loss/README.md)** adds a paid-observation decision rule, exact validation lattice, and independently published 1–3.92 m measured-distance table. See the [new certificate](range_loss/range_certificate.json), including adverse outcomes and matched classical ties.
 
+**[WPT-04 | Learning when to measure](self_learning/README.md)** — 7,200 short-run updates, 15,360 frozen simulation cases at 60–500 m and 150–1,000 W scenario inputs. At equal modeled input the learner delivered 2.760% more energy than always measuring and 0.617% more than the adapted WPT-03 rule. Matched and discounted classical learners tied. Reversing the sensor association gave a 1.477% deficit vs the rule. [Exact scores](self_learning/short/certificate.json). Physical range and energy savings remain unverified.
+
 The engineering question is how mathematics can tell a wireless-power system what it must observe next, what is already sufficient, and what energy is not captured by a receiver. We develop a bounded, passive response adapter rather than assume an entropy-driven replacement for Maxwell's equations. No private filing, physical prototype, new field law, new wireless range or measured end-to-end efficiency is disclosed or claimed.
 
 ## 1. Source and mathematical construction

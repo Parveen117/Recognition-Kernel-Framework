@@ -16,6 +16,8 @@ Read [the applications](GLOBAL_APPLICATIONS.md) and inspect [the offline replay]
 
 **Wireless reach and energy budget:** read [WPT-03](applications/external_benchmarks/wireless_energy_transmission/range_loss/README.md) and [exact certificate](applications/external_benchmarks/wireless_energy_transmission/range_loss/range_certificate.json). Distinguish paid-observation modeled gains (1,002/4,800 safe skips; matched comparator tie and real-only losses on prior lattice) from third-party 1–3.92 m measurements (calibration tie and interval 5/16 coverage; one false admission). Normalized reach is not metres; no universal advantage or new hardware validation.
 
+**Self-learning wireless power.** See [WPT-04](applications/external_benchmarks/wireless_energy_transmission/self_learning/README.md) and its [short certificate](applications/external_benchmarks/wireless_energy_transmission/self_learning/short/certificate.json). Distinguish 7,200 simulated updates from elapsed hours. Include the matched and discounted classical ties, reversed indicator loss and assumed distance and power scaling.
+
 
 **Required foundation for a whole-programme review: [EMK Topology (Cut Topology)](https://github.com/Parveen117/Publications/blob/main/EMK_CUT_TOPOLOGY.md).** After the application-first review, read the zero-as-cut model, recognition-seam topology (RST-1/RST-2, EMK-TOP-1) and recognition topology (winding, lifted holonomy and seam events). Trace the cut, carrier, visible quotient, complementary memory, and any added topology/metric hypotheses before relating these to algebra, calculus, EMK geometry or UGD. Cite the precise source and revision; do not treat a finite topological certificate as a universal derivation or physical validation.
 
