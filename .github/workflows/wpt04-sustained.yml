@@ -1,0 +1,32 @@
+name: WPT-04 bounded sustained learning
+on:
+  push:
+    branches: [main]
+    paths: ['applications/external_benchmarks/wireless_energy_transmission/self_learning/start-once.txt']
+permissions:
+  contents: read
+jobs:
+  learn:
+    if: github.repository == 'Parveen117/Recognition-Kernel-Framework' && github.event.repository.private == false && github.event.head_commit.message == 'Run WPT-04 bounded two-hour simulation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 135
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: applications/external_benchmarks/wireless_energy_transmission/self_learning
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Train for 7200 elapsed seconds then freeze and evaluate
+        working-directory: applications/external_benchmarks/wireless_energy_transmission/self_learning
+        run: |
+          python3.12 -IB learn.py sustained sustained
+          python3.12 -IB learn.py check sustained
+          sha256sum sustained/*.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wpt04-frozen-evaluation
+          path: applications/external_benchmarks/wireless_energy_transmission/self_learning/sustained/*.json
+          if-no-files-found: error
+          retention-days: 7
