@@ -1,0 +1,495 @@
+{
+  "bounded_noise": {
+    "case_count": 35073,
+    "channel_count": 433,
+    "method_results": {
+      "classical_four_sweep": {
+        "budgeted_useful_fraction": {
+          "decimal": 0.5004224638,
+          "exact": "8884/17753"
+        },
+        "maximum_regret": {
+          "decimal": 0.0625,
+          "exact": "1/16"
+        },
+        "mean_received_fraction": {
+          "decimal": 0.6411662818,
+          "exact": "2221/3464"
+        },
+        "oracle_ties": 34587,
+        "pilot_count": 4,
+        "strictly_better_than_fixed": 23247,
+        "worse_than_fixed": 0
+      },
+      "classical_two_pilot": {
+        "budgeted_useful_fraction": {
+          "decimal": 0.562118384,
+          "exact": "17768/31609"
+        },
+        "maximum_regret": {
+          "decimal": 0.0625,
+          "exact": "1/16"
+        },
+        "mean_received_fraction": {
+          "decimal": 0.6411662818,
+          "exact": "2221/3464"
+        },
+        "oracle_ties": 34587,
+        "pilot_count": 2,
+        "strictly_better_than_fixed": 23247,
+        "worse_than_fixed": 0
+      },
+      "codebook_oracle": {
+        "budgeted_useful_fraction": null,
+        "maximum_regret": {
+          "decimal": 0.0,
+          "exact": "0"
+        },
+        "mean_received_fraction": {
+          "decimal": 0.6420323326,
+          "exact": "278/433"
+        },
+        "oracle_ties": 35073,
+        "pilot_count": null,
+        "strictly_better_than_fixed": 23733,
+        "worse_than_fixed": 0
+      },
+      "cut_two_pilot": {
+        "budgeted_useful_fraction": {
+          "decimal": 0.562118384,
+          "exact": "17768/31609"
+        },
+        "maximum_regret": {
+          "decimal": 0.0625,
+          "exact": "1/16"
+        },
+        "mean_received_fraction": {
+          "decimal": 0.6411662818,
+          "exact": "2221/3464"
+        },
+        "oracle_ties": 34587,
+        "pilot_count": 2,
+        "strictly_better_than_fixed": 23247,
+        "worse_than_fixed": 0
+      },
+      "fixed": {
+        "budgeted_useful_fraction": {
+          "decimal": 0.5,
+          "exact": "1/2"
+        },
+        "maximum_regret": {
+          "decimal": 0.375,
+          "exact": "3/8"
+        },
+        "mean_received_fraction": {
+          "decimal": 0.5,
+          "exact": "1/2"
+        },
+        "oracle_ties": 11340,
+        "pilot_count": 0,
+        "strictly_better_than_fixed": 0,
+        "worse_than_fixed": 0
+      }
+    },
+    "noise_bound": "1/64"
+  },
+  "budget": {
+    "calibration_cost": "excluded; preexisting shared diagonal calibration",
+    "delivery_units": 16,
+    "per_pilot_illustrative_auxiliary": "1/8",
+    "per_pilot_input": "1"
+  },
+  "evidence_type": {
+    "measured": "reanalysis of external recorded readouts, condition holdout",
+    "phase": "exact synthetic rational positive contractions"
+  },
+  "implementation_sha256": "3aa47ff9edb230eec3f62b1b1962f2e05e3237888df871b77582946727013973",
+  "measured": {
+    "development_conditions": [
+      "Gain100_Distance10",
+      "Gain100_Distance15",
+      "Gain100_Distance20",
+      "Gain75_Distance10",
+      "Gain75_Distance15",
+      "Gain75_Distance20"
+    ],
+    "development_maximin_scores": {
+      "16": {
+        "decimal": 0.1343115917,
+        "exact": "1913/14243"
+      },
+      "2": {
+        "decimal": 1.0,
+        "exact": "1"
+      },
+      "32": {
+        "decimal": 0.0749607995,
+        "exact": "3203/42729"
+      },
+      "4": {
+        "decimal": 0.5228065248,
+        "exact": "22339/42729"
+      },
+      "8": {
+        "decimal": 0.2618830303,
+        "exact": "3730/14243"
+      }
+    },
+    "holdout_conditions": [
+      "Gain90_Distance25",
+      "Gain90_Distance30",
+      "Gain90_Distance35",
+      "Gain65_Distance25",
+      "Gain65_Distance30",
+      "Gain65_Distance35"
+    ],
+    "holdout_oracle_tones": {
+      "Gain65_Distance25": 2,
+      "Gain65_Distance30": 2,
+      "Gain65_Distance35": 2,
+      "Gain90_Distance25": 2,
+      "Gain90_Distance30": 2,
+      "Gain90_Distance35": 2
+    },
+    "holdout_scalar_readout_collisions": {
+      "Gain65_Distance25": {
+        "distinct_readouts": 32,
+        "distinct_readouts_shared_across_classes": 14,
+        "rows": 750,
+        "rows_with_cross_label_collision": 321
+      },
+      "Gain65_Distance30": {
+        "distinct_readouts": 28,
+        "distinct_readouts_shared_across_classes": 15,
+        "rows": 750,
+        "rows_with_cross_label_collision": 381
+      },
+      "Gain65_Distance35": {
+        "distinct_readouts": 28,
+        "distinct_readouts_shared_across_classes": 13,
+        "rows": 750,
+        "rows_with_cross_label_collision": 345
+      },
+      "Gain90_Distance25": {
+        "distinct_readouts": 45,
+        "distinct_readouts_shared_across_classes": 16,
+        "rows": 750,
+        "rows_with_cross_label_collision": 311
+      },
+      "Gain90_Distance30": {
+        "distinct_readouts": 39,
+        "distinct_readouts_shared_across_classes": 19,
+        "rows": 750,
+        "rows_with_cross_label_collision": 346
+      },
+      "Gain90_Distance35": {
+        "distinct_readouts": 32,
+        "distinct_readouts_shared_across_classes": 17,
+        "rows": 750,
+        "rows_with_cross_label_collision": 402
+      }
+    },
+    "methods": {
+      "classical_pooled_mean": {
+        "condition_readouts_mW": {
+          "Gain65_Distance25": {
+            "decimal": 0.8812,
+            "exact": "2203/2500"
+          },
+          "Gain65_Distance30": {
+            "decimal": 0.5984666667,
+            "exact": "8977/15000"
+          },
+          "Gain65_Distance35": {
+            "decimal": 0.5166666667,
+            "exact": "31/60"
+          },
+          "Gain90_Distance25": {
+            "decimal": 1.3638,
+            "exact": "6819/5000"
+          },
+          "Gain90_Distance30": {
+            "decimal": 0.8998666667,
+            "exact": "6749/7500"
+          },
+          "Gain90_Distance35": {
+            "decimal": 0.7954666667,
+            "exact": "2983/3750"
+          }
+        },
+        "mean_fraction_of_condition_oracle": {
+          "decimal": 1.0,
+          "exact": "1"
+        },
+        "mean_readout_mW": {
+          "decimal": 0.8425777778,
+          "exact": "9479/11250"
+        },
+        "selected_tones": 2,
+        "worst_condition_fraction_of_oracle_mean": {
+          "decimal": 1.0,
+          "exact": "1"
+        }
+      },
+      "fixed_two_tone": {
+        "condition_readouts_mW": {
+          "Gain65_Distance25": {
+            "decimal": 0.8812,
+            "exact": "2203/2500"
+          },
+          "Gain65_Distance30": {
+            "decimal": 0.5984666667,
+            "exact": "8977/15000"
+          },
+          "Gain65_Distance35": {
+            "decimal": 0.5166666667,
+            "exact": "31/60"
+          },
+          "Gain90_Distance25": {
+            "decimal": 1.3638,
+            "exact": "6819/5000"
+          },
+          "Gain90_Distance30": {
+            "decimal": 0.8998666667,
+            "exact": "6749/7500"
+          },
+          "Gain90_Distance35": {
+            "decimal": 0.7954666667,
+            "exact": "2983/3750"
+          }
+        },
+        "mean_fraction_of_condition_oracle": {
+          "decimal": 1.0,
+          "exact": "1"
+        },
+        "mean_readout_mW": {
+          "decimal": 0.8425777778,
+          "exact": "9479/11250"
+        },
+        "selected_tones": 2,
+        "worst_condition_fraction_of_oracle_mean": {
+          "decimal": 1.0,
+          "exact": "1"
+        }
+      },
+      "matched_classical_maximin": {
+        "condition_readouts_mW": {
+          "Gain65_Distance25": {
+            "decimal": 0.8812,
+            "exact": "2203/2500"
+          },
+          "Gain65_Distance30": {
+            "decimal": 0.5984666667,
+            "exact": "8977/15000"
+          },
+          "Gain65_Distance35": {
+            "decimal": 0.5166666667,
+            "exact": "31/60"
+          },
+          "Gain90_Distance25": {
+            "decimal": 1.3638,
+            "exact": "6819/5000"
+          },
+          "Gain90_Distance30": {
+            "decimal": 0.8998666667,
+            "exact": "6749/7500"
+          },
+          "Gain90_Distance35": {
+            "decimal": 0.7954666667,
+            "exact": "2983/3750"
+          }
+        },
+        "mean_fraction_of_condition_oracle": {
+          "decimal": 1.0,
+          "exact": "1"
+        },
+        "mean_readout_mW": {
+          "decimal": 0.8425777778,
+          "exact": "9479/11250"
+        },
+        "selected_tones": 2,
+        "worst_condition_fraction_of_oracle_mean": {
+          "decimal": 1.0,
+          "exact": "1"
+        }
+      },
+      "recognition_maximin": {
+        "condition_readouts_mW": {
+          "Gain65_Distance25": {
+            "decimal": 0.8812,
+            "exact": "2203/2500"
+          },
+          "Gain65_Distance30": {
+            "decimal": 0.5984666667,
+            "exact": "8977/15000"
+          },
+          "Gain65_Distance35": {
+            "decimal": 0.5166666667,
+            "exact": "31/60"
+          },
+          "Gain90_Distance25": {
+            "decimal": 1.3638,
+            "exact": "6819/5000"
+          },
+          "Gain90_Distance30": {
+            "decimal": 0.8998666667,
+            "exact": "6749/7500"
+          },
+          "Gain90_Distance35": {
+            "decimal": 0.7954666667,
+            "exact": "2983/3750"
+          }
+        },
+        "mean_fraction_of_condition_oracle": {
+          "decimal": 1.0,
+          "exact": "1"
+        },
+        "mean_readout_mW": {
+          "decimal": 0.8425777778,
+          "exact": "9479/11250"
+        },
+        "selected_tones": 2,
+        "worst_condition_fraction_of_oracle_mean": {
+          "decimal": 1.0,
+          "exact": "1"
+        }
+      }
+    },
+    "source": {
+      "commit": "6f460263b0f29ccb707e3d4441c91f0cd1848472",
+      "doi": "10.71728/senscience.gk8g-g8p8",
+      "license": "ODC-By-1.0",
+      "measurement": "receiver-side RSSI/power readout (mW), not calibrated end-to-end efficiency",
+      "path": "data/multisine_signals_v1.0.0.csv",
+      "repository": "https://github.com/EliioF/Multisine-signal-dataset",
+      "rows": 750,
+      "sha256": "d90989fff95426e45dfb30d42a0f3020920b27235a72c8dfbb8883390135cb80"
+    }
+  },
+  "negative_controls": {
+    "diagonal_blindness": {
+      "opposite_cross_terms": [
+        "1/4",
+        "-1/4"
+      ],
+      "optimal_commands": [
+        0,
+        2
+      ],
+      "same_diagonal": [
+        "1/2",
+        "1/2"
+      ]
+    },
+    "invalid_nonpassive_carrier_rejected": true,
+    "one_real_pilot_blindness": {
+      "optimal_commands": [
+        3,
+        1
+      ],
+      "same_first_pilot": "1/2"
+    },
+    "stale_channel_counterexample": {
+      "fixed_command_received": "3/4",
+      "received_with_old_command": "1/4",
+      "stationarity_required": true
+    }
+  },
+  "noiseless": {
+    "case_count": 433,
+    "channel_count": 433,
+    "method_results": {
+      "classical_four_sweep": {
+        "budgeted_useful_fraction": {
+          "decimal": 0.5010984059,
+          "exact": "8896/17753"
+        },
+        "maximum_regret": {
+          "decimal": 0.0,
+          "exact": "0"
+        },
+        "mean_received_fraction": {
+          "decimal": 0.6420323326,
+          "exact": "278/433"
+        },
+        "oracle_ties": 433,
+        "pilot_count": 4,
+        "strictly_better_than_fixed": 293,
+        "worse_than_fixed": 0
+      },
+      "classical_two_pilot": {
+        "budgeted_useful_fraction": {
+          "decimal": 0.5628776614,
+          "exact": "17792/31609"
+        },
+        "maximum_regret": {
+          "decimal": 0.0,
+          "exact": "0"
+        },
+        "mean_received_fraction": {
+          "decimal": 0.6420323326,
+          "exact": "278/433"
+        },
+        "oracle_ties": 433,
+        "pilot_count": 2,
+        "strictly_better_than_fixed": 293,
+        "worse_than_fixed": 0
+      },
+      "codebook_oracle": {
+        "budgeted_useful_fraction": null,
+        "maximum_regret": {
+          "decimal": 0.0,
+          "exact": "0"
+        },
+        "mean_received_fraction": {
+          "decimal": 0.6420323326,
+          "exact": "278/433"
+        },
+        "oracle_ties": 433,
+        "pilot_count": null,
+        "strictly_better_than_fixed": 293,
+        "worse_than_fixed": 0
+      },
+      "cut_two_pilot": {
+        "budgeted_useful_fraction": {
+          "decimal": 0.5628776614,
+          "exact": "17792/31609"
+        },
+        "maximum_regret": {
+          "decimal": 0.0,
+          "exact": "0"
+        },
+        "mean_received_fraction": {
+          "decimal": 0.6420323326,
+          "exact": "278/433"
+        },
+        "oracle_ties": 433,
+        "pilot_count": 2,
+        "strictly_better_than_fixed": 293,
+        "worse_than_fixed": 0
+      },
+      "fixed": {
+        "budgeted_useful_fraction": {
+          "decimal": 0.5,
+          "exact": "1/2"
+        },
+        "maximum_regret": {
+          "decimal": 0.375,
+          "exact": "3/8"
+        },
+        "mean_received_fraction": {
+          "decimal": 0.5,
+          "exact": "1/2"
+        },
+        "oracle_ties": 140,
+        "pilot_count": 0,
+        "strictly_better_than_fixed": 0,
+        "worse_than_fixed": 0
+      }
+    },
+    "noise_bound": "0"
+  },
+  "protocol_sha256": "7c66ec38be066f65ddb2fee2f5106f63ebf414436841a98a805970b4707dfd57",
+  "python": "3.12",
+  "schema": "WPT-02-exact-passive-observer-v1"
+}

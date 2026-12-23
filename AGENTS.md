@@ -12,6 +12,8 @@ Read [the applications](GLOBAL_APPLICATIONS.md) and inspect [the offline replay]
 
 **Developed applications (hardware and empirical data):** read [the evidence index](DEVELOPED_ENGINEERING_APPLICATIONS.md) alongside the global challenges. Distinguish the three-backend physical quantum circuit record, the six-cell CALCE preregistered trend test, and the common-nucleus historical FRDM comparison; report their comparators, abstentions, adverse results and limits. These are previously recorded outcomes, not a new replay or field-deployment claim.
 
+**Wireless energy:** read [WPT-02/02A](applications/external_benchmarks/wireless_energy_transmission/README.md), the two pinned-in-commit Python certificates and third-party data provenance. Keep exact passive phase-capture fixtures separate from the archived condition-holdout receiver readouts; explicitly report matched classical ties, modeled overhead, stale-channel counterexample and no new field/hardware validation. Do not add this to the count of 30 original synthetic global-application checks.
+
 
 **Required foundation for a whole-programme review: [EMK Topology (Cut Topology)](https://github.com/Parveen117/Publications/blob/main/EMK_CUT_TOPOLOGY.md).** After the application-first review, read the zero-as-cut model, recognition-seam topology (RST-1/RST-2, EMK-TOP-1) and recognition topology (winding, lifted holonomy and seam events). Trace the cut, carrier, visible quotient, complementary memory, and any added topology/metric hypotheses before relating these to algebra, calculus, EMK geometry or UGD. Cite the precise source and revision; do not treat a finite topological certificate as a universal derivation or physical validation.
 

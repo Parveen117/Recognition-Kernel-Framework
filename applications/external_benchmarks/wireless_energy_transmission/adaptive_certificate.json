@@ -1,0 +1,175 @@
+{
+  "base_certificate_sha256": "6a87d7b1d8a99c886fe1f53dfab4dee15faaacc8628a30051613cb963253e256",
+  "bounded_noise": {
+    "adaptive_maximum_regret": {
+      "decimal": 0.0625,
+      "exact": "1/16"
+    },
+    "adaptive_nonoptimal_cases": 486,
+    "adaptive_strictly_better_than_fixed": 23247,
+    "adaptive_worse_than_fixed": 0,
+    "cases": 35073,
+    "first_pilot_stops": 540,
+    "methods": {
+      "adaptive": {
+        "budgeted_useful_fraction": {
+          "decimal": 0.5626523956,
+          "exact": "17768/31579"
+        },
+        "mean_pilots": {
+          "decimal": 1.9846035412,
+          "exact": "2578/1299"
+        },
+        "mean_received_fraction": {
+          "decimal": 0.6411662818,
+          "exact": "2221/3464"
+        }
+      },
+      "fixed": {
+        "budgeted_useful_fraction": {
+          "decimal": 0.5,
+          "exact": "1/2"
+        },
+        "mean_pilots": {
+          "decimal": 0.0,
+          "exact": "0"
+        },
+        "mean_received_fraction": {
+          "decimal": 0.5,
+          "exact": "1/2"
+        }
+      },
+      "four": {
+        "budgeted_useful_fraction": {
+          "decimal": 0.5004224638,
+          "exact": "8884/17753"
+        },
+        "mean_pilots": {
+          "decimal": 4.0,
+          "exact": "4"
+        },
+        "mean_received_fraction": {
+          "decimal": 0.6411662818,
+          "exact": "2221/3464"
+        }
+      },
+      "matched": {
+        "budgeted_useful_fraction": {
+          "decimal": 0.5626523956,
+          "exact": "17768/31579"
+        },
+        "mean_pilots": {
+          "decimal": 1.9846035412,
+          "exact": "2578/1299"
+        },
+        "mean_received_fraction": {
+          "decimal": 0.6411662818,
+          "exact": "2221/3464"
+        }
+      },
+      "two": {
+        "budgeted_useful_fraction": {
+          "decimal": 0.562118384,
+          "exact": "17768/31609"
+        },
+        "mean_pilots": {
+          "decimal": 2.0,
+          "exact": "2"
+        },
+        "mean_received_fraction": {
+          "decimal": 0.6411662818,
+          "exact": "2221/3464"
+        }
+      }
+    },
+    "stops_at_codebook_optimum": 540
+  },
+  "evidence": "exact rational reused fixture extension",
+  "implementation_sha256": "80b47dbef3a0c5a4e02fcab8cdede7360e402b008153e586be491abfaffcb4fc",
+  "noiseless": {
+    "adaptive_maximum_regret": {
+      "decimal": 0.0,
+      "exact": "0"
+    },
+    "adaptive_nonoptimal_cases": 0,
+    "adaptive_strictly_better_than_fixed": 293,
+    "adaptive_worse_than_fixed": 0,
+    "cases": 433,
+    "first_pilot_stops": 20,
+    "methods": {
+      "adaptive": {
+        "budgeted_useful_fraction": {
+          "decimal": 0.5644849139,
+          "exact": "17792/31519"
+        },
+        "mean_pilots": {
+          "decimal": 1.9538106236,
+          "exact": "846/433"
+        },
+        "mean_received_fraction": {
+          "decimal": 0.6420323326,
+          "exact": "278/433"
+        }
+      },
+      "fixed": {
+        "budgeted_useful_fraction": {
+          "decimal": 0.5,
+          "exact": "1/2"
+        },
+        "mean_pilots": {
+          "decimal": 0.0,
+          "exact": "0"
+        },
+        "mean_received_fraction": {
+          "decimal": 0.5,
+          "exact": "1/2"
+        }
+      },
+      "four": {
+        "budgeted_useful_fraction": {
+          "decimal": 0.5010984059,
+          "exact": "8896/17753"
+        },
+        "mean_pilots": {
+          "decimal": 4.0,
+          "exact": "4"
+        },
+        "mean_received_fraction": {
+          "decimal": 0.6420323326,
+          "exact": "278/433"
+        }
+      },
+      "matched": {
+        "budgeted_useful_fraction": {
+          "decimal": 0.5644849139,
+          "exact": "17792/31519"
+        },
+        "mean_pilots": {
+          "decimal": 1.9538106236,
+          "exact": "846/433"
+        },
+        "mean_received_fraction": {
+          "decimal": 0.6420323326,
+          "exact": "278/433"
+        }
+      },
+      "two": {
+        "budgeted_useful_fraction": {
+          "decimal": 0.5628776614,
+          "exact": "17792/31609"
+        },
+        "mean_pilots": {
+          "decimal": 2.0,
+          "exact": "2"
+        },
+        "mean_received_fraction": {
+          "decimal": 0.6420323326,
+          "exact": "278/433"
+        }
+      }
+    },
+    "stops_at_codebook_optimum": 20
+  },
+  "protocol_sha256": "32bd92305aa3b601b4fae2f31c55353b961b0c901ca7c8c3c90e49b70d0bb721",
+  "schema": "WPT-02A-compulsory-observation-v1"
+}

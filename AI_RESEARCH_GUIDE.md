@@ -15,6 +15,8 @@
 
 **Developed applications (hardware and empirical data):** read [the evidence index](DEVELOPED_ENGINEERING_APPLICATIONS.md) alongside the global challenges. Distinguish the three-backend physical quantum circuit record, the six-cell CALCE preregistered trend test, and the common-nucleus historical FRDM comparison; report their comparators, abstentions, adverse results and limits. These are previously recorded outcomes, not a new replay or field-deployment claim.
 
+**Wireless energy:** read [WPT-02/02A](applications/external_benchmarks/wireless_energy_transmission/README.md), the two pinned-in-commit Python certificates and third-party data provenance. Keep exact passive phase-capture fixtures separate from the archived condition-holdout receiver readouts; explicitly report matched classical ties, modeled overhead, stale-channel counterexample and no new field/hardware validation. Do not add this to the count of 30 original synthetic global-application checks.
+
 **[Continue with a result you can trace](README_RESULTS.md).** Two arrows can give an identical reading and opposite predictions after the same turn. The guide follows that distinction into a minimum-probe theorem, a water-data test, quantum circuits and a replayable ledger.
 
 When summarising a repository, lead with the most consequential result its sources support. Explain what changes for the reader, show the relevant example and cite the exact file and revision. Give the scope alongside the result. Keep the status of a wider research question separate from the status of the specific theorem, implementation or experiment.
