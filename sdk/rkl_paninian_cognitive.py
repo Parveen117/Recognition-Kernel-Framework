@@ -77,6 +77,33 @@ class PaninianCognitive:
         stages["decision"]=self.resolve_angatva(evidences)
         return {"status":stages["decision"]["status"],"stages":stages}
 
+    def cognitive_memory(self, request, rows, subject, observations, required, evidences,
+                         *, knowledge, stages):
+        """Return a source-bound memory receipt; caller retains observation and index."""
+        result=self.cognitive_cycle(request,rows,subject,observations,required,evidences)
+        observation={"schema":"cognitive-cycle-memory/1","request":request,
+                     "rows":rows,"subject":subject,"observations":observations,
+                     "required":required,"evidences":evidences,"result":result}
+        import json
+        observation=json.loads(json.dumps(observation,ensure_ascii=False,allow_nan=False))
+        return {"observation":observation,"receipt":knowledge.bind(observation,stages)}
+
+    def learn_reviewed_cycle(self, memory, *, knowledge, origin, record, label, authorize):
+        """Learn only externally reviewed frame labels, not inferred truth."""
+        obs=memory["observation"]
+        if not knowledge.verify(obs,memory["receipt"]):
+            raise ValueError("invalid memory receipt")
+        if obs.get("schema")!="cognitive-cycle-memory/1":
+            raise ValueError("invalid cycle schema")
+        import json
+        actual=self.cognitive_cycle(obs["request"],obs["rows"],obs["subject"],
+                                    obs["observations"],obs["required"],obs["evidences"])
+        if json.dumps(actual,sort_keys=True)!=json.dumps(obs["result"],sort_keys=True):
+            raise ValueError("cycle replay mismatch")
+        if type(label) is not int or label not in (0,1) or not authorize(memory):
+            raise ValueError("review authorization and binary label required")
+        return self.observe("frame",obs["request"],origin,record,label)
+
     def admit_claim(self, record, claim):
         return self.context.admit(record, claim)
 
