@@ -93,7 +93,7 @@ def main():
         raise RuntimeError("cycle failed to retain perspective difference")
     from sdk.paninian_knowledge_receipt import PreparedKnowledge
     index={"schema":"pg-written-index/1","latest":1,"stages":[
-        {"stage":1,"path":"fixture.md","sha256":"a"*64,"title":"fixture"}]}
+        {"stage":1,"path":"fixture.md","sha256":"a"*64,"title":"fixture","state":None}]}
     knowledge=PreparedKnowledge(index)
     memory=c.cognitive_memory(*args,knowledge=knowledge,stages=[1])
     if not knowledge.verify(memory["observation"],memory["receipt"]):
@@ -113,6 +113,10 @@ def main():
         pass
     else:
         raise RuntimeError("tampered cycle accepted")
+    cert=c.export_cognitive_memory(index,memory,"local","cycle",evaluate=lambda events:events,
+                                   authorize=lambda _:True)
+    if len(cert)!=1 or cert[0]["receipt_sha256"]!=memory["receipt"]["sha256"]:
+        raise RuntimeError("cycle IEL dispatch mismatch")
     print("PASS: Paninian cognitive SDK, 18 historical frames and frame learning")
 
 if __name__=="__main__":
