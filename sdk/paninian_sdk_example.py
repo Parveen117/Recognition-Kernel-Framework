@@ -91,6 +91,28 @@ def main():
     bad=c.cognitive_cycle(*args[:3],[("a",True),("b",False)],*args[4:])
     if bad["status"]!="HOLD" or "decision" in bad["stages"]:
         raise RuntimeError("cycle failed to retain perspective difference")
+    from sdk.paninian_knowledge_receipt import PreparedKnowledge
+    index={"schema":"pg-written-index/1","latest":1,"stages":[
+        {"stage":1,"path":"fixture.md","sha256":"a"*64,"title":"fixture"}]}
+    knowledge=PreparedKnowledge(index)
+    memory=c.cognitive_memory(*args,knowledge=knowledge,stages=[1])
+    if not knowledge.verify(memory["observation"],memory["receipt"]):
+        raise RuntimeError("cycle receipt mismatch")
+    c.learn_reviewed_cycle(memory,knowledge=knowledge,origin="local",record="review-cycle",
+                           label=1,authorize=lambda m:True)
+    _,prob=c.predict("frame",args[0],"after-review")
+    if prob!=(Fraction(1,4),Fraction(3,4)):
+        raise RuntimeError("review feedback mismatch")
+    import copy
+    bad=copy.deepcopy(memory)
+    bad["observation"]["subject"]="altered"
+    try:
+        c.learn_reviewed_cycle(bad,knowledge=knowledge,origin="local",record="bad",
+                               label=1,authorize=lambda m:True)
+    except ValueError:
+        pass
+    else:
+        raise RuntimeError("tampered cycle accepted")
     print("PASS: Paninian cognitive SDK, 18 historical frames and frame learning")
 
 if __name__=="__main__":
