@@ -26,6 +26,8 @@ For curvature prediction install the optional rkl-curvature dependency (NumPy).
 | Grammar and typed semantic comparison | PaninianCognitive.inspect |
 | Context memory | admit_claim |
 | Historical grammar frames | generate_frame |
+| Adaptive role recognition | recognize_role |
+| Mantra trace and replay | mantra_trace / verify_mantra_trace |
 | Frame learning | observe / receive / predict with domain frame |
 | Grammar, semantic and context evidence | observe / receive / predict |
 | Adaptive numeric execution | execute |
@@ -80,3 +82,7 @@ Commitments protect integrity against a retained head; they do not establish sem
 Release scope: 18 executable historical frames, four scoped learning domains,
 written-stage lookup, provenance and native IEL commitment. Full natural-language
 parsing, automatic historical reference selection and full grammar execution are outside this release.
+
+## Historical credit
+
+See [historical intellectual attributions](HISTORICAL_ATTRIBUTIONS.md) for primary work references and the distinction between historical inspiration and modern mathematical contributions.
