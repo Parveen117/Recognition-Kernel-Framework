@@ -17,13 +17,18 @@ jobs:
           mkdir -p "$RUNNER_TEMP/paninian-outside"
           cd "$RUNNER_TEMP/paninian-outside"
           unset PYTHONPATH
-          "$RUNNER_TEMP/paninian-venv/bin/python" -I -m sdk.paninian_sdk_example
+          /usr/bin/time -f "installed example elapsed_seconds=%e" -o "$RUNNER_TEMP/cognitive-timing.txt" "$RUNNER_TEMP/paninian-venv/bin/python" -I -m sdk.paninian_sdk_example
           "$RUNNER_TEMP/paninian-venv/bin/python" -I -O -m sdk.paninian_sdk_example
           "$RUNNER_TEMP/paninian-venv/bin/python" -I -c 'import json,sys; from sdk.paninian_knowledge_receipt import PreparedKnowledge; p=PreparedKnowledge(json.load(open(sys.argv[1]))); o={"record":"wheel"}; r=p.bind(o,[1001]); sys.exit(0 if p.verify(o,r) else 1)' "$RUNNER_TEMP/pg-index.json"
+      - run: |
+          cd "$RUNNER_TEMP"
+          sha256sum paninian-dist/*.whl pg-index.json > cognitive-SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
           name: paninian-cognitive-sdk
           path: |
             ${{ runner.temp }}/paninian-dist/*.whl
             ${{ runner.temp }}/pg-index.json
+            ${{ runner.temp }}/cognitive-timing.txt
+            ${{ runner.temp }}/cognitive-SHA256SUMS.txt
           if-no-files-found: error
