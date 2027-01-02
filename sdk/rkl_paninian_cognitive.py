@@ -22,6 +22,19 @@ class PaninianCognitive:
         from research.panini_grammar.vertical_slice import generate
         return generate(request)
 
+    def recognize_role(self, readings, *, available=("kartari","karmaṇi")):
+        from research.panini_grammar.recognition_upgrade.purpose_query import recognize
+        return recognize(readings, available=available)
+
+    def mantra_trace(self, line):
+        from research.panini_grammar.recognition_upgrade.verify import trace_line, ledger
+        record=trace_line(line)
+        return {"record":record,"receipt":ledger(record)}
+
+    def verify_mantra_trace(self, line, receipt, expected_head):
+        from research.panini_grammar.recognition_upgrade.verify import trace_line, replay
+        return replay(trace_line(line),receipt,expected_head)
+
     def admit_claim(self, record, claim):
         return self.context.admit(record, claim)
 
