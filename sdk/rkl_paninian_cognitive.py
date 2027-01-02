@@ -104,6 +104,22 @@ class PaninianCognitive:
             raise ValueError("review authorization and binary label required")
         return self.observe("frame",obs["request"],origin,record,label)
 
+    def export_cognitive_memory(self, index, memory, origin, event, *, evaluate, authorize):
+        from sdk.paninian_knowledge_iel import export_links
+        return export_links(index,[(memory["observation"],memory["receipt"],origin,event)],
+                            evaluate=evaluate,authorize=authorize)
+
+    def verify_cognitive_memory(self, index, memory, origin, event, certificate, expected_head,
+                                *, replay, evaluate, authorize):
+        from sdk.paninian_knowledge_iel import verify_links
+        return verify_links(index,[(memory["observation"],memory["receipt"],origin,event)],
+                            certificate,expected_head,replay=replay,evaluate=evaluate,authorize=authorize)
+
+    def cognitive_curvature(self, memory, *, knowledge, record):
+        if not knowledge.verify(memory["observation"],memory["receipt"]):
+            raise ValueError("invalid memory receipt")
+        return self.predict("frame",memory["observation"]["request"],record,curvature=True)
+
     def admit_claim(self, record, claim):
         return self.context.admit(record, claim)
 
