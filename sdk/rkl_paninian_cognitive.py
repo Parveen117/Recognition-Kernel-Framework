@@ -58,6 +58,25 @@ class PaninianCognitive:
         from sdk.rkl_nyaya import infer
         return infer(rows,subject)
 
+    def recognize_perspectives(self, observations, required):
+        from sdk.rkl_perspective import recognize
+        return recognize(observations,required)
+
+    def cognitive_cycle(self, request, rows, subject, observations, required, evidences):
+        """Caller supplies aligned typed inputs; no automatic semantic mapping."""
+        stages={}
+        stages["grammar"]=self.generate_frame(request)
+        if stages["grammar"]["status"]!="licensed":
+            return {"status":"HOLD","stages":stages}
+        stages["inference"]=self.infer_finite(rows,subject)
+        if stages["inference"]["status"]!="SUPPORTED":
+            return {"status":stages["inference"]["status"],"stages":stages}
+        stages["perspectives"]=self.recognize_perspectives(observations,required)
+        if stages["perspectives"]["status"]!="SUPPORTED" or stages["perspectives"]["uniform_value"] is not True:
+            return {"status":"HOLD","stages":stages}
+        stages["decision"]=self.resolve_angatva(evidences)
+        return {"status":stages["decision"]["status"],"stages":stages}
+
     def admit_claim(self, record, claim):
         return self.context.admit(record, claim)
 
