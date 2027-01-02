@@ -41,6 +41,21 @@ def main():
     frame,prob=c.predict("frame",dict(DEFAULT_REQUEST),"frame-two")
     if frame["status"]!="licensed" or prob!=(Fraction(1,3),Fraction(2,3)):
         raise RuntimeError("frame learning mismatch")
+    role=c.recognize_role({"karmaṇi":3})
+    if role["status"]!="REQUEST_EVIDENCE" or role["requested_contexts"]!=["kartari"]:
+        raise RuntimeError("adaptive query mismatch")
+    if c.recognize_role({"karmaṇi":3,"kartari":1})!={"status":"SUPPORTED","role":"agent","requested_contexts":[]}:
+        raise RuntimeError("role resolution mismatch")
+    if c.recognize_role({"kartari":1,"karmaṇi":2})["status"]!="CONTRADICTION":
+        raise RuntimeError("contradiction control failed")
+    from proof_lab.pada_to_line_external_sandhi import LINES
+    for line in LINES:
+        result=c.mantra_trace(line)
+        receipt=result["receipt"]
+        if not c.verify_mantra_trace(line,receipt,receipt["head"]):
+            raise RuntimeError("mantra replay mismatch")
+        if c.verify_mantra_trace(line,receipt,"0"*64):
+            raise RuntimeError("wrong head accepted")
     print("PASS: Paninian cognitive SDK, 18 historical frames and frame learning")
 
 if __name__=="__main__":
