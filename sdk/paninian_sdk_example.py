@@ -65,6 +65,15 @@ def main():
         raise RuntimeError("equal evidence must retain options")
     if c.resolve_angatva([("liṅga","A"),("śruti","B")])["angin"]!="B":
         raise RuntimeError("evidence precedence failed")
+    views=("a","b")
+    for obs,status in [
+        ([("a",True),("b",False)],"PERSPECTIVE_DEPENDENT"),
+        ([("a",True),("a",False),("b",False)],"CONTRADICTION"),
+        ([("a",True)],"REQUEST_EVIDENCE"),
+        ([("a",True),("b",True)],"SUPPORTED")]:
+        result=c.recognize_perspectives(obs,views)
+        if result["status"]!=status or result!=c.recognize_perspectives(list(reversed(obs)),views):
+            raise RuntimeError("standpoint recognition mismatch")
     print("PASS: Paninian cognitive SDK, 18 historical frames and frame learning")
 
 if __name__=="__main__":
