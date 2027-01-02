@@ -62,6 +62,8 @@ def build(destination):
             "research/panini_grammar/recognition_upgrade/verify.py",
             "research/panini_grammar/recognition_upgrade/purpose_query.py",
             "proof_lab/karaka_vibhakti_carrier.py",
+            "proof_lab/mimamsa_obligation_closure.py",
+            "proof_lab/angatva_pramana_ladder.py",
             "proof_lab/lat_atmanepada.py",
             "proof_lab/pada_to_line_external_sandhi.py",
             "proof_lab/sup_vibhakti_resolver_ladder.py",
