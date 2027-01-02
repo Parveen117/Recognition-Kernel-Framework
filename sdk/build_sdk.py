@@ -57,7 +57,7 @@ def build(destination):
             "sdk/rkl_paninian_semantic.py",
             "sdk/rkl_paninian_context.py",
             "sdk/rkl_paninian_context_learning.py",
-            "sdk/rkl_paninian_cognitive.py", "sdk/rkl_paninian_frame_learning.py", "sdk/paninian_sdk_example.py", "sdk/paninian_knowledge.py", "sdk/paninian_knowledge_receipt.py", "sdk/paninian_knowledge_iel.py",
+            "sdk/rkl_paninian_cognitive.py", "sdk/rkl_nyaya.py", "sdk/rkl_paninian_frame_learning.py", "sdk/paninian_sdk_example.py", "sdk/paninian_knowledge.py", "sdk/paninian_knowledge_receipt.py", "sdk/paninian_knowledge_iel.py",
             "research/panini_grammar/vertical_slice.py",
             "research/panini_grammar/recognition_upgrade/verify.py",
             "research/panini_grammar/recognition_upgrade/purpose_query.py",
