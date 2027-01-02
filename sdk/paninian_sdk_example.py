@@ -72,6 +72,25 @@ def main():
         raise RuntimeError("counterexample ignored")
     if c.infer_finite(dict(bank,other=(True,None)),"subject")["status"]!="REQUEST_EVIDENCE":
         raise RuntimeError("missing evidence ignored")
+    views=("a","b")
+    for obs,status in [
+        ([("a",True),("b",False)],"PERSPECTIVE_DEPENDENT"),
+        ([("a",True),("a",False),("b",False)],"CONTRADICTION"),
+        ([("a",True)],"REQUEST_EVIDENCE"),
+        ([("a",True),("b",True)],"SUPPORTED")]:
+        result=c.recognize_perspectives(obs,views)
+        if result["status"]!=status or result!=c.recognize_perspectives(list(reversed(obs)),views):
+            raise RuntimeError("standpoint recognition mismatch")
+    args=(dict(DEFAULT_REQUEST),bank,"subject",[("a",True),("b",True)],views,[("śruti","B")])
+    result=c.cognitive_cycle(*args)
+    if result["status"]!="SUPPORTED" or len(result["stages"])!=4:
+        raise RuntimeError("cycle composition failed")
+    bad=c.cognitive_cycle(args[0],dict(bank,other=(True,False)),*args[2:])
+    if bad["status"]!="CONTRADICTION" or "decision" in bad["stages"]:
+        raise RuntimeError("cycle failed to stop on counterexample")
+    bad=c.cognitive_cycle(*args[:3],[("a",True),("b",False)],*args[4:])
+    if bad["status"]!="HOLD" or "decision" in bad["stages"]:
+        raise RuntimeError("cycle failed to retain perspective difference")
     print("PASS: Paninian cognitive SDK, 18 historical frames and frame learning")
 
 if __name__=="__main__":
