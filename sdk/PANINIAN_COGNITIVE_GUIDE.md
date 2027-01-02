@@ -86,3 +86,23 @@ parsing, automatic historical reference selection and full grammar execution are
 ## Historical credit
 
 See [historical intellectual attributions](HISTORICAL_ATTRIBUTIONS.md) for primary work references and the distinction between historical inspiration and modern mathematical contributions.
+
+## Unified cognitive cycle
+
+The installed example exercises grammar, finite Nyaya-inspired inference, Jain-inspired standpoint recognition, Mimamsa evidence priority, historical receipts and reviewed frame learning in one run.
+
+| API | Scope |
+|---|---|
+| infer_finite | Declared finite comparison bank |
+| recognize_perspectives | Declared standpoint observations |
+| resolve_angatva | Supplied evidence priority |
+| cognitive_cycle | Ordered gates; caller aligns all inputs |
+| cognitive_memory / learn_reviewed_cycle | Replayable observation and authorized external label |
+| export_cognitive_memory / verify_cognitive_memory | Native IEL commitment and retained-head verification |
+| cognitive_curvature | Optional frame curvature readout |
+
+Keep the full observation, receipt, historical index and independently retained IEL head. A commitment is not storage of the observation or proof of its truth. The example uses synthetic aligned inputs; it does not infer alignment or historical relevance. Learning does not rewrite grammar or infer its own labels.
+
+Download the wheel and historical index from the successful **Paninian installed SDK** workflow artifact at the desired commit. Run the isolated normal and optimized examples above. Native IEL integration is tested separately against the pinned public IEL checkout. The optional curvature path requires NumPy; it is not part of the dependency-free wheel smoke test.
+
+The installed workflow also records elapsed wall-clock time for the full example, including interpreter startup; this is a smoke-test timing, not a comparative speedup claim.
