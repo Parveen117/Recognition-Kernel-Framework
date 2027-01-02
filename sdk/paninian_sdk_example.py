@@ -65,6 +65,13 @@ def main():
         raise RuntimeError("equal evidence must retain options")
     if c.resolve_angatva([("liṅga","A"),("śruti","B")])["angin"]!="B":
         raise RuntimeError("evidence precedence failed")
+    bank={"subject":(True,None),"example":(True,True),"other":(False,False)}
+    if c.infer_finite(bank,"subject")["status"]!="SUPPORTED":
+        raise RuntimeError("finite inference failed")
+    if c.infer_finite(dict(bank,other=(True,False)),"subject")["status"]!="CONTRADICTION":
+        raise RuntimeError("counterexample ignored")
+    if c.infer_finite(dict(bank,other=(True,None)),"subject")["status"]!="REQUEST_EVIDENCE":
+        raise RuntimeError("missing evidence ignored")
     print("PASS: Paninian cognitive SDK, 18 historical frames and frame learning")
 
 if __name__=="__main__":
