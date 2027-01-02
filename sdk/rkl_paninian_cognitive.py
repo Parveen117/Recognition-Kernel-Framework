@@ -54,6 +54,10 @@ class PaninianCognitive:
         return {**result,"status":("REQUEST_EVIDENCE" if not evidences else
                                   "OPTION" if result["vikalpa"] else "SUPPORTED")}
 
+    def recognize_perspectives(self, observations, required):
+        from sdk.rkl_perspective import recognize
+        return recognize(observations,required)
+
     def admit_claim(self, record, claim):
         return self.context.admit(record, claim)
 
