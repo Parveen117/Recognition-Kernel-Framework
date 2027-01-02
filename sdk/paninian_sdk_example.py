@@ -72,6 +72,51 @@ def main():
         raise RuntimeError("counterexample ignored")
     if c.infer_finite(dict(bank,other=(True,None)),"subject")["status"]!="REQUEST_EVIDENCE":
         raise RuntimeError("missing evidence ignored")
+    views=("a","b")
+    for obs,status in [
+        ([("a",True),("b",False)],"PERSPECTIVE_DEPENDENT"),
+        ([("a",True),("a",False),("b",False)],"CONTRADICTION"),
+        ([("a",True)],"REQUEST_EVIDENCE"),
+        ([("a",True),("b",True)],"SUPPORTED")]:
+        result=c.recognize_perspectives(obs,views)
+        if result["status"]!=status or result!=c.recognize_perspectives(list(reversed(obs)),views):
+            raise RuntimeError("standpoint recognition mismatch")
+    args=(dict(DEFAULT_REQUEST),bank,"subject",[("a",True),("b",True)],views,[("śruti","B")])
+    result=c.cognitive_cycle(*args)
+    if result["status"]!="SUPPORTED" or len(result["stages"])!=4:
+        raise RuntimeError("cycle composition failed")
+    bad=c.cognitive_cycle(args[0],dict(bank,other=(True,False)),*args[2:])
+    if bad["status"]!="CONTRADICTION" or "decision" in bad["stages"]:
+        raise RuntimeError("cycle failed to stop on counterexample")
+    bad=c.cognitive_cycle(*args[:3],[("a",True),("b",False)],*args[4:])
+    if bad["status"]!="HOLD" or "decision" in bad["stages"]:
+        raise RuntimeError("cycle failed to retain perspective difference")
+    from sdk.paninian_knowledge_receipt import PreparedKnowledge
+    index={"schema":"pg-written-index/1","latest":1,"stages":[
+        {"stage":1,"path":"fixture.md","sha256":"a"*64,"title":"fixture","state":None}]}
+    knowledge=PreparedKnowledge(index)
+    memory=c.cognitive_memory(*args,knowledge=knowledge,stages=[1])
+    if not knowledge.verify(memory["observation"],memory["receipt"]):
+        raise RuntimeError("cycle receipt mismatch")
+    c.learn_reviewed_cycle(memory,knowledge=knowledge,origin="local",record="review-cycle",
+                           label=1,authorize=lambda m:True)
+    _,prob=c.predict("frame",args[0],"after-review")
+    if prob!=(Fraction(1,4),Fraction(3,4)):
+        raise RuntimeError("review feedback mismatch")
+    import copy
+    bad=copy.deepcopy(memory)
+    bad["observation"]["subject"]="altered"
+    try:
+        c.learn_reviewed_cycle(bad,knowledge=knowledge,origin="local",record="bad",
+                               label=1,authorize=lambda m:True)
+    except ValueError:
+        pass
+    else:
+        raise RuntimeError("tampered cycle accepted")
+    cert=c.export_cognitive_memory(index,memory,"local","cycle",evaluate=lambda events:events,
+                                   authorize=lambda _:True)
+    if len(cert)!=1 or cert[0]["receipt_sha256"]!=memory["receipt"]["sha256"]:
+        raise RuntimeError("cycle IEL dispatch mismatch")
     print("PASS: Paninian cognitive SDK, 18 historical frames and frame learning")
 
 if __name__=="__main__":
