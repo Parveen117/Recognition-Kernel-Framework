@@ -56,6 +56,15 @@ def main():
             raise RuntimeError("mantra replay mismatch")
         if c.verify_mantra_trace(line,receipt,"0"*64):
             raise RuntimeError("wrong head accepted")
+    cert=c.mimamsa_reference_cases()
+    if not all(cert["checks"].values()) or cert["closures"]["T4"]["K_M"]!=1:
+        raise RuntimeError("Mimamsa reference replay failed")
+    if c.resolve_angatva([])["status"]!="REQUEST_EVIDENCE":
+        raise RuntimeError("empty evidence must abstain")
+    if c.resolve_angatva([("liṅga","A"),("liṅga","B")])["status"]!="OPTION":
+        raise RuntimeError("equal evidence must retain options")
+    if c.resolve_angatva([("liṅga","A"),("śruti","B")])["angin"]!="B":
+        raise RuntimeError("evidence precedence failed")
     print("PASS: Paninian cognitive SDK, 18 historical frames and frame learning")
 
 if __name__=="__main__":
