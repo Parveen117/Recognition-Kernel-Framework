@@ -35,6 +35,25 @@ class PaninianCognitive:
         from research.panini_grammar.recognition_upgrade.verify import trace_line, replay
         return replay(trace_line(line),receipt,expected_head)
 
+    def mimamsa_reference_cases(self):
+        """Replay the existing declared finite obligation bank, not a general policy engine."""
+        from proof_lab.mimamsa_obligation_closure import build_certificate
+        return build_certificate()
+
+    def resolve_angatva(self, evidences):
+        """Resolve supplied evidence categories using the existing T70 ladder."""
+        from proof_lab.angatva_pramana_ladder import DELAY, resolve
+        if type(evidences) not in (list, tuple) or len(evidences)>256:
+            raise ValueError("bounded evidence sequence required")
+        for e in evidences:
+            if (type(e) not in (list, tuple) or len(e)!=2
+                    or type(e[0]) is not str or e[0] not in DELAY
+                    or type(e[1]) is not str or not 1<=len(e[1])<=256):
+                raise ValueError("invalid evidence category or candidate")
+        result=resolve(evidences)
+        return {**result,"status":("REQUEST_EVIDENCE" if not evidences else
+                                  "OPTION" if result["vikalpa"] else "SUPPORTED")}
+
     def admit_claim(self, record, claim):
         return self.context.admit(record, claim)
 
